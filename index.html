@@ -1,399 +1,452 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Geolocation</title>
-    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
-    <meta charset="utf-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.3.1/semantic.css">
-    <link rel="stylesheet" href="fab.css">
-<link href="https://www.jqueryscript.net/css/jquerysctipttop.css" rel="stylesheet" type="text/css">
- 
-   <link rel="stylesheet" href="./src/css/index.css">
-      <link rel="stylesheet" href="./intro.js-2.9.3/introjs.css">
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intishaar | إنتشار في كل مكان — On-Vehicle Advertising, Geomarketing &amp; Field Data</title>
+  <meta name="description" content="Intishaar GIS Ltd. connects brands and drivers for GPS-tracked on-vehicle advertising, smart digital taxi-tops, geomarketing spatial intelligence, and field data collection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-page="home" data-nav-theme="gold">
+  <header id="siteHeader"></header>
 
+  <!-- ==================== HERO (Iconic Original Intishaar Design Elevated to Material 3) ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-watermark" aria-hidden="true">Intishaar</div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span data-en="Est. 2018 • On-Vehicle Ads • Geomarketing • Field Data" data-ar="تأسست 2018 • إعلانات المركبات • التسويق الجغرافي • جمع البيانات">Est. 2018 &bull; On-Vehicle Ads &bull; Geomarketing &bull; Field Data</span>
+        </div>
 
-  <link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
-  <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <style>
-@import url(//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css);
-}
-@import url(https://fonts.googleapis.com/css?family=Titillium+Web:300);
-.fa-2x {
-font-size: 2em;
-}
- @import url(//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css);
-}
-@import url(https://fonts.googleapis.com/css?family=Titillium+Web:300);
-.fa-2x {
-font-size: 2em;
-}
-.fa{
-position: relative;
-display: table-cell;
-width: 60px;
-height: 36px;
-text-align: center;
-vertical-align: middle;
-font-size:20px;
-}
+        <h1 class="hero-title-ar">إنتشار في كل مكان</h1>
+        <p class="hero-subtitle" data-en="Intishaar connects brands with everyday drivers to turn city traffic into GPS-measured moving billboards — powered by GIS geomarketing intelligence and verified field data collection." data-ar="تربط إنتشار العلامات التجارية بالسائقين لتحويل حركة المدينة إلى لوحات إعلانية متحركة مقاسة بالـ GPS — مدعومة بخدمات التسويق الجغرافي وجمع البيانات الميدانية.">
+          Intishaar connects brands with everyday drivers to turn city traffic into GPS-measured moving billboards &mdash; powered by GIS geomarketing intelligence and verified field data collection.
+        </p>
 
+        <!-- Signature Dual-Pill Lead Form -->
+        <form class="hero-pill-form" id="heroLeadForm" novalidate>
+          <input type="email" id="heroEmail" class="hero-email-pill" placeholder="name@company.com" data-en="name@company.com" data-ar="name@company.com" required />
+          <button type="submit" class="hero-cta-pill" data-en="Get Started" data-ar="ابدأ حملتك">Get Started</button>
+        </form>
 
-.main-menu:hover,nav.main-menu.expanded {
-width:250px;
-overflow:visible;
-}
+        <!-- Google Sign-In One-Click Registration + Quick Links -->
+        <div class="hero-google-row">
+          <button type="button" class="btn-google-hero" id="heroGoogleBtn">
+            <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            <span data-en="Register with Google" data-ar="سجّل بحساب Google">Register with Google</span>
+          </button>
+          <a href="brand-portal.html" class="hero-quick-link" data-en="Live Brand Portal →" data-ar="لوحة الشركات المباشرة ←">Live Brand Portal &rarr;</a>
+          <a href="gis-services.html" class="hero-quick-link" data-en="Geomarketing &amp; Data →" data-ar="التسويق الجغرافي ←">Geomarketing &amp; Data &rarr;</a>
+        </div>
 
-.main-menu {
-background:#2c3e50;
-border-right:3px solid #e5e5e5;
-position:absolute;
-top:120px;
-bottom:0;
-height:60%;
-left:13px;
-width:60px;
-overflow:hidden;
--webkit-transition:width .05s linear;
-transition:width .05s linear;
--webkit-transform:translateZ(0) scale(1,1);
-z-index:1000;
-}
+        <div class="hero-kpi-bar">
+          <div class="mini-stat">
+            <strong>Est. 2018</strong>
+            <span data-en="Proven Heritage" data-ar="خبرة منذ 2018">Proven Heritage</span>
+          </div>
+          <div class="mini-stat">
+            <strong>96%</strong>
+            <span data-en="OOH Ad Recall" data-ar="معدل التذكر">OOH Ad Recall</span>
+          </div>
+          <div class="mini-stat">
+            <strong>$1.45</strong>
+            <span data-en="Verified CPM" data-ar="تكلفة الألف ظهور">Verified CPM</span>
+          </div>
+          <div class="mini-stat">
+            <strong>GPS + BLE</strong>
+            <span data-en="Live Telemetry" data-ar="تتبع لحظي موثق">Live Telemetry</span>
+          </div>
+        </div>
+      </div>
 
-.main-menu>ul {
-margin:7px 0;
-}
-
-.main-menu li {
-position:relative;
-display:block;
-width:250px;
-}
-
-.main-menu li>a {
-position:relative;
-display:table;
-border-collapse:collapse;
-border-spacing:0;
-color:#ecf0f1;
- font-family: arial;
-font-size: 14px;
-text-decoration:none;
--webkit-transform:translateZ(0) scale(1,1);
--webkit-transition:all .1s linear;
-transition:all .1s linear;
-  
-}
-
-.main-menu .nav-icon {
-position:relative;
-display:table-cell;
-width:60px;
-height:36px;
-text-align:center;
-vertical-align:middle;
-font-size:18px;
-}
-
-.main-menu .nav-text {
-position:relative;
-display:table-cell;
-vertical-align:middle;
-width:190px;
-  font-family: 'Titillium Web', sans-serif;
-}
-
-.main-menu>ul.logout {
-position:absolute;
-left:0;
-bottom:0;
-}
-
-.no-touch .scrollable.hover {
-overflow-y:hidden;
-}
-
-.no-touch .scrollable.hover:hover {
-overflow-y:auto;
-overflow:visible;
-}
-
-a:hover,a:focus {
-text-decoration:none;
-}
-
-nav {
--webkit-user-select:none;
--moz-user-select:none;
--ms-user-select:none;
--o-user-select:none;
-user-select:none;
-}
-
-nav ul,nav li {
-outline:0;
-margin:0;
-padding:0;
-}
-.main-menu li:hover>a,nav.main-menu li.active>a,.dropdown-menu>li>a:hover,.dropdown-menu>li>a:focus,.dropdown-menu>.active>a,.dropdown-menu>.active>a:hover,.dropdown-menu>.active>a:focus,.no-touch .dashboard-page nav.dashboard-menu ul li:hover a,.dashboard-page nav.dashboard-menu ul li.active a {
-color:#fff;
-background-color:#5fa2db;
-}
-.area {
-float: left;
-background: #e2e2e2;
-width: 100%;
-height: 100%;
-}
-@font-face {
-  font-family: 'Titillium Web';
-  font-style: normal;
-  font-weight: 300;
-  src: local('Titillium WebLight'), local('TitilliumWeb-Light'), url(http://themes.googleusercontent.com/static/fonts/titilliumweb/v2/anMUvcNT0H1YN4FII8wpr24bNCNEoFTpS2BTjF6FB5E.woff) format('woff');
-}
-
-      /* Always set the map height explicitly to define the size of the div
-       * element that contains the map. */
-      #map {
-        height: 100%;
-      }
-
-
-      /* Optional: Makes the sample page fill the window. */
-      html, body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-      }
-
-      #goCenterUI, #setCenterUI {
-        background-color: #fff;
-        border: 2px solid #fff;
-        border-radius: 3px;
-        box-shadow: 0 2px 6px rgba(0,0,0,.3);
-        cursor: pointer;
-        float: left;
-        margin-bottom: 22px;
-        text-align: center;
-      }
-      #goCenterText, #setCenterText {
-        color: rgb(25,25,25);
-        font-family: Roboto,Arial,sans-serif;
-        font-size: 15px;
-        line-height: 25px;
-        padding-left: 5px;
-        padding-right: 5px;
-      }
-      #setCenterUI {
-        margin-left: 12px;
-      }
-    </style>
-    <script src="https://cdn.klokantech.com/maptilerlayer/v1/index.js"></script>
-
-  </head>
-  <body>
-    <div id="map"></div>
-
-    <script>
-      // Note: This example requires that you consent to location sharing when
-      // prompted by your browser. If you see the error "The Geolocation service
-      // failed.", it means you probably did not give permission for the browser to
-      // locate you.
-      var map, infoWindow;
-
-      function initMap() {
-
-        map = new google.maps.Map(document.getElementById('map'), {
-          center: {lat: -34.397, lng: 150.644},
-              disableDefaultUI: true,
-  mapTypeControl: true,
-          mapTypeControlOptions: {
-              style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
-              position: google.maps.ControlPosition.TOP_CENTER
-          },
-          zoomControl: true,
-          zoomControlOptions: {
-
-              position: google.maps.ControlPosition.RIGHT_CENTER
-          },
-          zoom: 13
-        });
-        infoWindow = new google.maps.InfoWindow;
-
-        // Try HTML5 geolocation.
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(function(position) {
-            var pos = {
-              lat: position.coords.latitude,
-              lng: position.coords.longitude
-            };
-
-            infoWindow.setPosition(pos);
-            infoWindow.setContent('Start with intishaar');
-            infoWindow.open(map);
-            map.setCenter(pos);
-          }, function() {
-            handleLocationError(true, infoWindow, map.getCenter());
-          });
-        } else {
-          // Browser doesn't support Geolocation
-          handleLocationError(false, infoWindow, map.getCenter());
-        }
-      }
-
-      function handleLocationError(browserHasGeolocation, infoWindow, pos) {
-        infoWindow.setPosition(pos);
-        infoWindow.setContent(browserHasGeolocation ?
-                              'Error: The Geolocation service failed.' :
-                              'Error: Your browser doesn\'t support geolocation.');
-        infoWindow.open(map);
-      }
-    </script>
-
-    <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC-dFHYjTqEVLndbN2gdvXsx09jfJHmNc8&callback=initMap">
-    </script>
-        <div id="cont"></div>
-<script src="./intro.js-2.9.3/intro.js"></script>
-
-  </body>    
-
-<script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha384-tsQFqpEReu7ZLhBV2VZlAu7zcOV+rXbYlF2cqB8txI/8aZajjp4Bqd+V6D5IgvKT" crossorigin="anonymous"></script>
-
-</script>
- </div>
-  <div class="zoom">
-    <a class="zoom-fab zoom-btn-large" id="zoomBtn" style="background:#2c3e50;
-"><i class="fas fa-bars" style="font-size: 20px"></i></a>
-    <ul class="zoom-menu" >
-      <li><a   style="background:#2c3e50;
-"class="zoom-fab zoom-btn-sm zoom-btn-person scale-transition scale-out"><i class="fa fa-user" ></i></a></li>
-      <li><a  style="background:#2c3e50;
-"class="zoom-fab zoom-btn-sm zoom-btn-doc scale-transition scale-out"><i class="fa fa-book"></i></a></li>
-      <li><a style="background:#2c3e50;
-" class="zoom-fab zoom-btn-sm zoom-btn-tangram scale-transition scale-out"><i class="fa fa-dashboard"></i></a></li>
-      <li><a  style="background:#2c3e50;
-"class="zoom-fab zoom-btn-sm zoom-btn-report scale-transition scale-out"><i class="fa fa-edit"></i></a></li>
-      <li><a  style="background:#2c3e50;
-" class="zoom-fab zoom-btn-sm zoom-btn-feedback scale-transition scale-out"><i class="fa fa-bell"></i></a></li>
-    </ul>
-    <div class="zoom-card scale-transition scale-out">
-      <ul class="zoom-card-content">
-      <li>Content</li>
-      <li>Content</li>
-      <li>Content</li>
-      <li>Content</li>
-      <li>Content</li>
-      </ul>
+      <div class="hero-visual">
+        <div class="hero-car-stage">
+          <img src="assets/hero-car.jpg" alt="Intishaar branded vehicle with blue and yellow vinyl wrap" class="hero-car-img" />
+          <div class="telemetry-card telemetry-top">
+            <span class="telemetry-icon-badge">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <strong data-en="Khartoum Airport → Nile St" data-ar="مطار الخرطوم ← شارع النيل">Khartoum Airport &rarr; Nile St</strong>
+              <span data-en="BLE D15N Verified • 42,800 views today" data-ar="موثق بـ BLE D15N • 42,800 مشاهدة اليوم">BLE D15N Verified &bull; 42,800 views today</span>
+            </div>
+          </div>
+          <div class="telemetry-card telemetry-bottom">
+            <span class="tele-dot"></span>
+            <span data-en="115 wrapped vehicles &amp; field agents active" data-ar="115 مركبة إعلانية وباحث ميداني نشط الآن">115 wrapped vehicles &amp; field agents active</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/velocity/1.5.0/velocity.min.js"></script>
-  <script src="./src/js/index.js"></script>
+    <div class="hero-floor-strip" aria-hidden="true"></div>
+  </section>
+
+  <!-- ==================== MOBILITY & GIS TRUST STRIP ==================== -->
+  <section class="trust-strip">
+    <div class="container trust-inner">
+      <div class="trust-label" data-en="INTISHAAR GIS LTD. • FULL-SPECTRUM MOBILITY &amp; LOCATION INTELLIGENCE" data-ar="إنتشار لتقنيات المعلومات الجغرافية • إعلانات المركبات والذكاء المكاني">INTISHAAR GIS LTD. &bull; FULL-SPECTRUM MOBILITY &amp; LOCATION INTELLIGENCE</div>
+      <div class="trust-pills">
+        <span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FDC632" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> <strong data-en="Vehicle Wraps &amp; LED Tops" data-ar="التغليف وشاشات التاكسي">Vehicle Wraps &amp; LED Tops</strong></span>
+        <span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FDC632" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> <strong data-en="Geomarketing &amp; Site Selection" data-ar="التسويق الجغرافي">Geomarketing &amp; Site Selection</strong></span>
+        <span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FDC632" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> <strong data-en="Field Data Collection" data-ar="جمع البيانات الميدانية">Field Data Collection</strong></span>
+        <span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FDC632" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> <strong data-en="Event Swarms" data-ar="مواكب الفعاليات">Event Swarms</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPLETE SERVICE ECOSYSTEM (OOH + GEOMARKETING + DATA COLLECTION) ==================== -->
+  <section class="section section-light" id="ecosystem">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow" data-en="COMPLETE STARTUP ECOSYSTEM" data-ar="منظومة خدمات إنتشار المتكاملة">COMPLETE STARTUP ECOSYSTEM</span>
+        <h2 class="section-title" data-en="On-Vehicle Advertising, Geomarketing &amp; Field Data Intelligence" data-ar="إعلانات المركبات، التسويق الجغرافي، وجمع البيانات الميدانية">On-Vehicle Advertising, Geomarketing &amp; Field Data Intelligence</h2>
+        <p class="section-desc" data-en="One unified GIS &amp; mobility platform bridging high-recall moving billboards with spatial analytics and verified ground-truth datasets." data-ar="منصة واحدة متكاملة تجمع بين الإعلانات المتحركة عالية الأثر والتحليلات المكانية وجمع البيانات الميدانية الموثقة.">
+          One unified GIS &amp; mobility platform bridging high-recall moving billboards with spatial analytics and verified ground-truth datasets.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- 1. Wraps -->
+        <article class="card">
+          <img src="assets/intishaar.png" alt="Intishaar 360 vehicle wrap" class="service-card-img" style="object-fit: contain; background: #FFFDF5;" />
+          <span class="badge-pill" data-en="On-Vehicle Media" data-ar="إعلانات المركبات">On-Vehicle Media</span>
+          <h3 data-en="360°, 270° &amp; 180° Vehicle Wraps" data-ar="تغليف السيارات 360° و 270° و 180°">360&deg;, 270&deg; &amp; 180&deg; Vehicle Wraps</h3>
+          <p data-en="Paint-safe 3M vinyl wraps across airport taxis, private commuters, delivery vans, and transit fleets — tracked live by GPS." data-ar="تغليف فينيل 3M آمن للطلاء على سيارات التاكسي والسيارات الخاصة وفانات التوصيل مع تتبع GPS لحظي.">Paint-safe 3M vinyl wraps across airport taxis, private commuters, delivery vans, and transit fleets &mdash; tracked live by GPS.</p>
+          <a href="services.html#wraps" class="card-link" data-en="Explore Wrap Specs →" data-ar="استعرض مستويات التغليف ←">Explore Wrap Specs &rarr;</a>
+        </article>
+
+        <!-- 2. Digital LED Tops -->
+        <article class="card">
+          <img src="assets/digital-top.jpg" alt="Intishaar Smart Digital LED Taxi-Top" class="service-card-img" />
+          <span class="badge-pill blue" data-en="Programmatic DOOH" data-ar="شاشات رقمية ذكية">Programmatic DOOH</span>
+          <h3 data-en="Smart Digital Taxi-Tops &amp; Airport LEDs" data-ar="شاشات التاكسي الذكية وشاشات المطار">Smart Digital Taxi-Tops &amp; Airport LEDs</h3>
+          <p data-en="Double-sided digital rooftop screens &amp; airport arrival hall displays that switch ads automatically by GPS zone, hour, or weather." data-ar="شاشات LED مزدوجة فوق سيارات التاكسي وشاشات صالات الوصول بالمطار تتغير تلقائياً حسب الموقع والوقت والطقس.">Double-sided digital rooftop screens &amp; airport arrival hall displays that switch ads automatically by GPS zone, hour, or weather.</p>
+          <a href="services.html#digital-top" class="card-link" data-en="Try Dayparting Simulator →" data-ar="جرّب محاكي الشاشات الذكية ←">Try Dayparting Simulator &rarr;</a>
+        </article>
+
+        <!-- 3. Swarms -->
+        <article class="card">
+          <img src="assets/swarm-fleet.jpg" alt="Intishaar Swarm Convoy Activation" class="service-card-img" />
+          <span class="badge-pill pink" data-en="Event Takeovers" data-ar="مواكب الفعاليات">Event Takeovers</span>
+          <h3 data-en="Swarm &amp; Flash Convoy Activations" data-ar="مواكب الفعاليات والحملات الخاطفة">Swarm &amp; Flash Convoy Activations</h3>
+          <p data-en="Dispatch 20–60 branded vehicles simultaneously around trade expos (like SITEX), stadiums, and launches with driver surge bonuses." data-ar="حرّك 20 إلى 60 سيارة إعلانية في توقيت واحد حول المعارض الكبرى وافتتاحات الفروع مع مكافآت فورية للسائقين.">Dispatch 20&ndash;60 branded vehicles simultaneously around trade expos (like SITEX), stadiums, and launches with driver surge bonuses.</p>
+          <a href="services.html#swarm" class="card-link" data-en="Explore Swarms →" data-ar="تعرّف على المواكب ←">Explore Swarms &rarr;</a>
+        </article>
+
+        <!-- 4. GEOMARKETING SERVICES (NEW!) -->
+        <article class="card" style="border-top: 3px solid var(--blue);">
+          <img src="assets/geomarketing-gis.jpg" alt="Intishaar Geomarketing GIS Spatial Intelligence" class="service-card-img" />
+          <span class="badge-pill blue" data-en="Spatial Intelligence" data-ar="الذكاء المكاني GIS">Spatial Intelligence</span>
+          <h3 data-en="Geomarketing &amp; Site Selection Services" data-ar="خدمات التسويق الجغرافي واختيار المواقع">Geomarketing &amp; Site Selection Services</h3>
+          <p data-en="Data-backed retail site selection, 10-min catchment isochrones, traffic density modeling, sales territory mapping, and competitor white-space analysis." data-ar="اختيار مواقع الفروع وتحليل نطاقات الجذب وخرائط الكثافة المرورية وتوزيع مناطق المبيعات وتحليل المنافسين.">Data-backed retail site selection, 10-min catchment isochrones, traffic density modeling, sales territory mapping, and competitor white-space analysis.</p>
+          <a href="gis-services.html#geomarketing" class="card-link" data-en="Open GIS Layer Explorer →" data-ar="افتح مستكشف الطبقات الجغرافية ←">Open GIS Layer Explorer &rarr;</a>
+        </article>
+
+        <!-- 5. FIELD DATA COLLECTION SERVICES (NEW!) -->
+        <article class="card" style="border-top: 3px solid var(--green);">
+          <div class="icon-box green">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <span class="badge-pill green" data-en="Ground-Truth Data" data-ar="جمع البيانات الميدانية">Ground-Truth Data</span>
+          <h3 data-en="Field Data Collection &amp; POI Mapping" data-ar="جمع البيانات الميدانية ومسح نقاط البيع">Field Data Collection &amp; POI Mapping</h3>
+          <p data-en="Crowdsourced commercial censuses, retail shelf &amp; price audits, street-level road imagery, and GPS-verified surveys delivered as GeoJSON, Shapefile, or API." data-ar="مسح شامل لنقاط البيع والمحال، تدقيق المتاجر والأسعار، تصوير الشوارع، واستبيانات موثقة بالـ GPS بصيغ GeoJSON و Shapefile و API.">Crowdsourced commercial censuses, retail shelf &amp; price audits, street-level road imagery, and GPS-verified surveys delivered as GeoJSON, Shapefile, or API.</p>
+          <a href="gis-services.html#data-collection" class="card-link" data-en="Commission Field Data →" data-ar="اطلب جمع بيانات ميدانية ←">Commission Field Data &rarr;</a>
+        </article>
+
+        <!-- 6. BLE & Attribution Portal -->
+        <article class="card" style="border-top: 3px solid var(--purple-pill);">
+          <div class="icon-box purple">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          <span class="badge-pill purple" data-en="Live SaaS &amp; BLE" data-ar="لوحة التحكم و BLE">Live SaaS &amp; BLE</span>
+          <h3 data-en="Brand Ad Dash &amp; BLE Retargeting" data-ar="لوحة الشركات وإعادة الاستهداف">Brand Ad Dash &amp; BLE Retargeting</h3>
+          <p data-en="Real-time GPS route proof, BLE D15N anti-fraud verification, WiFi/WiMAX hotspot ads, exposed-vs-control lift analytics, and CSV exports." data-ar="إثبات مباشر للمسارات، تحقق عبر BLE D15N، إعلانات نقاط الواي فاي، وقياس أثر الحملة مع تصدير تقارير فورية.">Real-time GPS route proof, BLE D15N anti-fraud verification, WiFi/WiMAX hotspot ads, exposed-vs-control lift analytics, and CSV exports.</p>
+          <a href="brand-portal.html" class="card-link" data-en="Launch Brand Ad Dash →" data-ar="افتح لوحة التحكم المباشرة ←">Launch Brand Ad Dash &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOBILE APP "COMING SOON" — APP STORE & GOOGLE PLAY SHOWCASE ==================== -->
+  <section class="section section-white" id="mobile-app">
+    <div class="container">
+      <div class="app-showcase-shell">
+        <div style="position: relative; z-index: 2;">
+          <span class="coming-soon-chip">
+            <span class="pulse-dot" style="background: var(--gold);"></span>
+            <span data-en="MOBILE APP • COMING SOON TO iOS &amp; ANDROID" data-ar="تطبيق الجوال • قريباً على App Store و Google Play">MOBILE APP &bull; COMING SOON TO iOS &amp; ANDROID</span>
+          </span>
+
+          <h2 class="section-title" style="color: #FFFFFF;" data-en="The Intishaar Driver &amp; Field Agent App" data-ar="تطبيق إنتشار للسائقين والباحثين الميدانيين">The Intishaar Driver &amp; Field Agent App</h2>
+          <p style="color: rgba(255,255,255,0.82); font-size: 1rem; margin-bottom: 18px;" data-en="Browse paid car-wrap offers, accept Event Swarm surge bonuses, complete geotagged Field Data Collection missions, verify BLE D15N mileage automatically, and withdraw monthly earnings from one Material 3 app." data-ar="تصفح حملات تغليف السيارات، استلم إشعارات مكافآت المواكب، نفّذ مهام جمع البيانات الميدانية المدفوعة، وتابع أرباحك الشهرية تلقائياً في تطبيق واحد متكامل.">
+            Browse paid car-wrap offers, accept Event Swarm surge bonuses, complete geotagged Field Data Collection missions, verify BLE D15N mileage automatically, and withdraw monthly earnings from one Material 3 app.
+          </p>
+
+          <!-- Official-Style App Store & Google Play Coming Soon Badges -->
+          <div class="store-badges-row">
+            <button type="button" class="store-badge-btn app-waitlist-trigger">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+              <div>
+                <small data-en="Coming Soon on the" data-ar="قريباً على">Coming Soon on the</small>
+                <strong>App Store</strong>
+              </div>
+            </button>
+
+            <button type="button" class="store-badge-btn app-waitlist-trigger">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#FBBC05" d="M16 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#EA4335" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#4285F4" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.3-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
+              <div>
+                <small data-en="Coming Soon on" data-ar="قريباً على">Coming Soon on</small>
+                <strong>Google Play</strong>
+              </div>
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-gold app-waitlist-trigger" data-en="Reserve Early Access with Google" data-ar="احجز الوصول المبكر بحساب Google">Reserve Early Access with Google</button>
+            <a href="drivers.html" style="font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.88); border-bottom: 1.5px solid rgba(255,255,255,0.4);" data-en="Try Live Web App Simulator →" data-ar="جرّب محاكي التطبيق على الويب ←">Try Live Web App Simulator &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Real High-Resolution Mobile App Screenshots -->
+        <div class="app-phones-stage">
+          <div class="device-mockup">
+            <img src="assets/app-driver-screen.jpg" alt="Intishaar Mobile App — Live GPS & BLE Driver Tracking Screenshot" />
+            <div class="device-caption" data-en="Live GPS Trip &amp; Earnings" data-ar="تتبع الرحلة والأرباح">Live GPS Trip &amp; Earnings</div>
+          </div>
+          <div class="device-mockup secondary">
+            <img src="assets/app-missions-screen.jpg" alt="Intishaar Mobile App — Wrap Campaigns & Field Data Missions Screenshot" />
+            <div class="device-caption" data-en="Wraps &amp; Field Data Missions" data-ar="حملات التغليف ومهام البيانات">Wraps &amp; Field Data Missions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE DUAL-AUDIENCE ESTIMATOR ==================== -->
+  <section class="section section-light" id="estimator">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow" data-en="INTERACTIVE CALCULATOR" data-ar="الحاسبة التفاعلية">INTERACTIVE CALCULATOR</span>
+        <h2 class="section-title" data-en="Preview Wrap Coverage, Reach &amp; Driver Earnings" data-ar="عاين مستويات التغليف واحسب المشاهدات أو الأرباح">Preview Wrap Coverage, Reach &amp; Driver Earnings</h2>
+      </div>
+
+      <div class="audience-switcher" role="tablist">
+        <button class="aud-btn active" data-aud="brand" type="button" data-en="For Brands &amp; Agencies" data-ar="للعلامات التجارية والشركات">For Brands &amp; Agencies</button>
+        <button class="aud-btn" data-aud="driver" type="button" data-en="For Drivers &amp; Data Agents" data-ar="للسائقين ومندوبي البيانات">For Drivers &amp; Data Agents</button>
+      </div>
+
+      <div class="estimator-card">
+        <div style="text-align: center;">
+          <div class="wrap-stage">
+            <svg viewBox="0 0 560 225" style="width: 100%; max-width: 470px; margin: 0 auto;" aria-label="Wrap coverage diagram">
+              <ellipse cx="280" cy="195" rx="225" ry="13" fill="rgba(14,34,68,0.12)" />
+              <path d="M55,152 Q58,115 98,105 L168,68 Q218,50 315,52 Q395,54 445,95 L495,110 Q515,116 515,146 L510,166 L62,166 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5" />
+              <path id="homeWrapFront" d="M55,152 Q58,115 98,105 L158,74 L158,166 L62,166 Z" fill="#1E4B8F" opacity="0.92" style="transition: opacity 0.3s;" />
+              <path id="homeWrapSide" d="M158,74 L372,70 L372,166 L158,166 Z" fill="#1E4B8F" opacity="0.92" />
+              <path id="homeWrapRear" d="M372,70 Q415,74 445,95 L495,110 Q515,116 515,146 L510,166 L372,166 Z" fill="#2A72C8" opacity="0.92" style="transition: opacity 0.3s;" />
+              <path d="M162,146 Q265,118 385,132 L375,150 Q265,138 162,160 Z" fill="#FDC632" />
+              <path d="M174,74 Q216,60 276,60 L276,100 L145,100 Z" fill="#0F172A" opacity="0.88" />
+              <path d="M286,60 Q346,60 394,96 L286,100 Z" fill="#0F172A" opacity="0.88" />
+              <text x="266" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="27">intishaar</text>
+              <circle cx="148" cy="166" r="29" fill="#1E293B" /><circle cx="148" cy="166" r="16" fill="#CBD5E1" />
+              <circle cx="426" cy="166" r="29" fill="#1E293B" /><circle cx="426" cy="166" r="16" fill="#CBD5E1" />
+            </svg>
+          </div>
+          <div class="coverage-pills">
+            <button class="cov-pill active" data-cov="360" type="button">360&deg; Full</button>
+            <button class="cov-pill" data-cov="270" type="button">270&deg; Partial</button>
+            <button class="cov-pill" data-cov="180" type="button">180&deg; Doors</button>
+          </div>
+          <p id="homeCovDesc" style="font-size: 0.86rem; color: var(--md-on-surface-variant);"></p>
+        </div>
+
+        <div>
+          <div id="homeBrandPanel">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="hCars" data-en="Wrapped Vehicles" data-ar="عدد السيارات الإعلانية">Wrapped Vehicles</label>
+                <strong id="hCarsVal">30</strong>
+              </div>
+              <input type="range" id="hCars" min="10" max="100" step="5" value="30" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="hMonths" data-en="Campaign Duration (Months)" data-ar="مدة الحملة (بالأشهر)">Campaign Duration (Months)</label>
+                <strong id="hMonthsVal">3</strong>
+              </div>
+              <input type="range" id="hMonths" min="1" max="12" step="1" value="3" />
+            </div>
+            <div class="est-output-grid">
+              <div class="est-metric">
+                <span data-en="Est. Impressions" data-ar="المشاهدات التقديرية">Est. Impressions</span>
+                <strong id="hEstImp">4.1M</strong>
+              </div>
+              <div class="est-metric">
+                <span data-en="Est. Budget" data-ar="التكلفة التقديرية">Est. Budget</span>
+                <strong id="hEstCost" style="color: var(--blue);">$14.4K</strong>
+              </div>
+            </div>
+            <a href="campaign-builder.html" class="btn btn-primary btn-full" data-en="Customize &amp; Launch in Campaign Builder →" data-ar="خصّص وأطلق حملتك الآن ←">Customize &amp; Launch in Campaign Builder &rarr;</a>
+          </div>
+
+          <div id="homeDriverPanel" class="hidden">
+            <div style="text-align: center; border: 2px solid var(--blue); border-radius: 18px; padding: 20px; background: var(--blue-soft); margin-bottom: 18px;">
+              <span style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--navy);" data-en="Estimated Monthly Payout (Wraps + Data Missions)" data-ar="الدخل الشهري التقديري (تغليف + مهام بيانات)">Estimated Monthly Payout (Wraps + Data Missions)</span>
+              <strong id="hDriverPay" style="display: block; font-size: 2rem; font-weight: 900; color: var(--blue); margin: 4px 0;">$280 – $480*</strong>
+              <small style="font-size: 0.76rem; color: var(--md-on-surface-variant);" data-en="*Plus optional Field Data Collection &amp; Swarm bonuses • $0 upfront cost" data-ar="*بالإضافة لمكافآت المواكب وجمع البيانات الميدانية • مجاناً 100%">*Plus optional Field Data Collection &amp; Swarm bonuses &bull; $0 upfront cost</small>
+            </div>
+            <a href="drivers.html" class="btn btn-primary btn-full" data-en="Open Driver Portal &amp; Browse Active Offers →" data-ar="افتح بوابة السائقين وتصفح الحملات ←">Open Driver Portal &amp; Browse Active Offers &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OFFICIAL PACKAGES ==================== -->
+  <section class="section section-white" id="pricing">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow" data-en="MANAGED &amp; ENTERPRISE PACKAGES" data-ar="باقات خدمات إنتشار">MANAGED &amp; ENTERPRISE PACKAGES</span>
+        <h2 class="section-title" data-en="Transparent Packages Built to Scale" data-ar="باقات مصممة لنمو علامتك التجارية">Transparent Packages Built to Scale</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier" data-en="Starter City Fleet" data-ar="باقة الانطلاق المحلية">Starter City Fleet</div>
+          <div class="price-fleet">15 <span data-en="Wrapped Vehicles" data-ar="سيارة إعلانية">Wrapped Vehicles</span></div>
+          <p style="font-size: 0.88rem; color: var(--md-on-surface-variant);" data-en="Fast local awareness for store openings, apps, and neighborhood launches." data-ar="انتشار محلي سريع للافتتاحات والتطبيقات الجديدة.">Fast local awareness for store openings, apps, and neighborhood launches.</p>
+          <ul class="price-features">
+            <li data-en="15 wrapped taxis or commuters (180° / 270°)" data-ar="15 سيارة مغلفة (180° أو 270°)">15 wrapped taxis or commuters (180&deg; / 270&deg;)</li>
+            <li data-en="Live Brand Portal GPS tracking &amp; daily caps" data-ar="تتبع GPS لحظي وسقف يومي للمشاهدات">Live Brand Portal GPS tracking &amp; daily caps</li>
+            <li data-en="BLE D15N wrap verification + mileage audit" data-ar="تحقق BLE D15N وتقارير مسافات موثقة">BLE D15N wrap verification + mileage audit</li>
+            <li data-en="Free wrap design &amp; certified installation" data-ar="تصميم وتركيب احترافي مجاني لدى مراكزنا">Free wrap design &amp; certified installation</li>
+          </ul>
+          <a href="campaign-builder.html?plan=starter" class="btn btn-outline btn-full" data-en="Configure Starter Fleet" data-ar="خصّص باقة الانطلاق">Configure Starter Fleet</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="popular-tag" data-en="Most Popular" data-ar="الأكثر طلباً">Most Popular</div>
+          <div class="price-tier" data-en="Golden Campaign • الحملة الذهبية" data-ar="الحملة الذهبية • Golden Campaign">Golden Campaign &bull; الحملة الذهبية</div>
+          <div class="price-fleet">30 <span data-en="Airport &amp; City Taxis" data-ar="سيارة تاكسي بالمطار والمدينة">Airport &amp; City Taxis</span></div>
+          <p style="font-size: 0.88rem; color: var(--md-on-surface-variant);" data-en="Our flagship omnichannel package uniting prime airport taxis with GIS targeting." data-ar="باقتنا المتكاملة التي تجمع أسطول مطار الخرطوم بالتسويق الجغرافي والرقمي.">Our flagship omnichannel package uniting prime airport taxis with GIS targeting.</p>
+          <ul class="price-features">
+            <li data-en="30 wrapped taxis at prime Khartoum Airport &amp; CBD spots" data-ar="30 سيارة تاكسي أمام صالات مطار الخرطوم والمحاور التجارية">30 wrapped taxis at prime Khartoum Airport &amp; CBD spots</li>
+            <li data-en="Digital retargeting + social media amplification" data-ar="تسويق إلكتروني وإعادة استهداف عبر وسائل التواصل">Digital retargeting + social media amplification</li>
+            <li data-en="Geomarketing catchment report + audience impact study" data-ar="تقرير تسويق جغرافي ودراسة لأثر الحملة">Geomarketing catchment report + audience impact study</li>
+            <li data-en="1 promotional video + dedicated campaign landing page" data-ar="فيديو ترويجي احترافي + صفحة هبوط خاصة لحملتك">1 promotional video + dedicated campaign landing page</li>
+            <li data-en="Live convoy command &amp; direct field activations" data-ar="تحكم كامل في الموكب وإعلانات مباشرة في مناطق التجمعات">Live convoy command &amp; direct field activations</li>
+          </ul>
+          <a href="campaign-builder.html?plan=golden" class="btn btn-primary btn-full" data-en="Build Golden Campaign" data-ar="ابدأ الحملة الذهبية">Build Golden Campaign</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tier" data-en="Diamond Campaign • الحملة الماسية" data-ar="الحملة الماسية • Diamond Campaign">Diamond Campaign &bull; الحملة الماسية</div>
+          <div class="price-fleet">60 <span data-en="Taxis + Airport LED + GIS" data-ar="سيارة + شاشات + GIS">Taxis + Airport LED + GIS</span></div>
+          <p style="font-size: 0.88rem; color: var(--md-on-surface-variant);" data-en="Full metro takeover with airport screens, WiFi hotspots, swarms &amp; field data." data-ar="انتشار شامل على مستوى الولاية مع شاشات المطار ونقاط الواي فاي وجمع البيانات.">Full metro takeover with airport screens, WiFi hotspots, swarms &amp; field data.</p>
+          <ul class="price-features">
+            <li data-en="60 wrapped taxis + optional Smart Digital LED Rooftops" data-ar="60 سيارة تاكسي مع خيار شاشات LED الرقمية الذكية">60 wrapped taxis + optional Smart Digital LED Rooftops</li>
+            <li data-en="Everything in Golden + 3 professional promo videos" data-ar="كل مميزات الحملة الذهبية + 3 فيديوهات ترويجية">Everything in Golden + 3 professional promo videos</li>
+            <li data-en="Ads on Intishaar WiFi/WiMAX hotspots &amp; Airport halls" data-ar="إعلانات على نقاط الواي فاي وداخل صالات مطار الخرطوم">Ads on Intishaar WiFi/WiMAX hotspots &amp; Airport halls</li>
+            <li data-en="Custom POI Field Data Census &amp; GeoJSON Spatial Pack" data-ar="مسح ميداني مخصص لنقاط البيع وتسليم بيانات GeoJSON">Custom POI Field Data Census &amp; GeoJSON Spatial Pack</li>
+            <li data-en="2 coordinated Event Swarms + Footfall Lift Attribution" data-ar="موكبان إعلانيان (Swarm) + دراسة شاملة للأثر والزيارات">2 coordinated Event Swarms + Footfall Lift Attribution</li>
+          </ul>
+          <a href="campaign-builder.html?plan=diamond" class="btn btn-outline btn-full" data-en="Configure Diamond Takeover" data-ar="خصّص الحملة الماسية">Configure Diamond Takeover</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section class="section section-gold">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;">
+      <div style="max-width: 640px;">
+        <span class="eyebrow navy" data-en="GET STARTED IN SECONDS" data-ar="ابدأ خلال ثوانٍ">GET STARTED IN SECONDS</span>
+        <h2 class="section-title" data-en="Guarantee Your Reach With Intishaar" data-ar="إضمن إنتشارك مع إنتشار">Guarantee Your Reach With Intishaar</h2>
+        <p style="font-weight: 600; opacity: 0.9;" data-en="Sign in with your Google account to create a campaign, commission a geomarketing study, or register as a driver &amp; field data agent." data-ar="سجّل دخولك بحساب Google لإطلاق حملتك الإعلانية أو طلب دراسة تسويق جغرافي أو التسجيل كسائق.">
+          Sign in with your Google account to create a campaign, commission a geomarketing study, or register as a driver &amp; field data agent.
+        </p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-navy" id="ctaGoogleSignBtn" data-en="Continue with Google" data-ar="المتابعة بحساب Google">Continue with Google</button>
+        <a href="campaign-builder.html" class="btn btn-primary" data-en="Open Campaign Builder" data-ar="افتح أداة بناء الحملة">Open Campaign Builder</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    (() => {
+      document.getElementById('heroLeadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('heroEmail').value.trim();
+        window.location.href = email ? `campaign-builder.html?email=${encodeURIComponent(email)}` : 'campaign-builder.html';
+      });
+
+      document.getElementById('heroGoogleBtn').addEventListener('click', () => {
+        IntishaarAuth.openAuthModal('Brand / Advertiser', 'signin');
+      });
+      document.getElementById('ctaGoogleSignBtn').addEventListener('click', () => {
+        IntishaarAuth.openAuthModal('Brand / Advertiser', 'signin');
+      });
+      document.querySelectorAll('.app-waitlist-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist'));
+      });
+
+      // Dual estimator
+      let cov = '360';
+      const covCfg = {
+        '360': { imp: 45000, rate: 160, pay: '$280 – $480*', f: 0.92, r: 0.92, en: 'Full bumper-to-bumper wrap — highest recall and road dominance.', ar: 'تغليف كامل 360° لأعلى حضور بصري وأقوى تذكر للعلامة التجارية.' },
+        '270': { imp: 34000, rate: 125, pay: '$200 – $310*', f: 0.08, r: 0.92, en: 'Doors + rear quarter coverage — optimal balance of reach and budget.', ar: 'تغطية الأبواب والجزء الخلفي — توازن مثالي بين الانتشار والتكلفة.' },
+        '180': { imp: 25000, rate: 95, pay: '$165 – $255*', f: 0.08, r: 0.08, en: 'Side-door panels — fast turnaround for high-volume taxi fleets.', ar: 'الأبواب الجانبية — تركيب سريع ومثالي لحملات التاكسي الواسعة.' },
+      };
+
+      const hCars = document.getElementById('hCars');
+      const hMonths = document.getElementById('hMonths');
+      function updateEst() {
+        const c = covCfg[cov];
+        const cars = +hCars.value, m = +hMonths.value;
+        document.getElementById('hCarsVal').textContent = cars;
+        document.getElementById('hMonthsVal').textContent = m;
+        const tot = cars * m * c.imp;
+        document.getElementById('hEstImp').textContent = tot >= 1e6 ? (tot / 1e6).toFixed(1) + 'M' : Math.round(tot / 1e3) + 'K';
+        const cost = cars * m * c.rate;
+        document.getElementById('hEstCost').textContent = '$' + (cost >= 1000 ? (cost / 1000).toFixed(1) + 'K' : cost);
+        document.getElementById('hDriverPay').textContent = c.pay;
+        document.getElementById('homeWrapFront').style.opacity = c.f;
+        document.getElementById('homeWrapRear').style.opacity = c.r;
+        const isAr = IntishaarUI.getLang() === 'ar';
+        document.getElementById('homeCovDesc').textContent = isAr ? c.ar : c.en;
+      }
+
+      document.querySelectorAll('.cov-pill').forEach((p) => p.addEventListener('click', () => {
+        document.querySelectorAll('.cov-pill').forEach((x) => x.classList.remove('active'));
+        p.classList.add('active');
+        cov = p.dataset.cov;
+        updateEst();
+      }));
+
+      document.querySelectorAll('.aud-btn').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('.aud-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        const isBrand = b.dataset.aud === 'brand';
+        document.getElementById('homeBrandPanel').classList.toggle('hidden', !isBrand);
+        document.getElementById('homeDriverPanel').classList.toggle('hidden', isBrand);
+      }));
+
+      hCars.addEventListener('input', updateEst);
+      hMonths.addEventListener('input', updateEst);
+      window.addEventListener('intishaar:langchange', updateEst);
+      updateEst();
+    })();
+  </script>
 </body>
-<script type="text/javascript">
-
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-36251023-1']);
-  _gaq.push(['_setDomainName', 'jqueryscript.net']);
-  _gaq.push(['_trackPageview']);
-
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-
-</script>
- <nav class="main-menu">
-            <ul>
-                <li>
-                    <a href="#">
-                        <i class="fa fa-home fa-2x"></i>
-                        <span class="nav-text">
-                            Dashboard
-                        </span>
-                    </a>
-                  
-                </li>
-                <li class="has-subnav">
-                    <a href="#">
-                        <i class="fa fa-laptop fa-2x"></i>
-                        <span class="nav-text">
-                            UI Components
-                        </span>
-                    </a>
-                    
-                </li>
-                <li class="has-subnav">
-                    <a href="#">
-                       <i class="fa fa-list fa-2x"></i>
-                        <span class="nav-text">
-                            Forms
-                        </span>
-                    </a>
-                    
-                </li>
-                <li class="has-subnav">
-                    <a href="#">
-                       <i class="fa fa-folder-open fa-2x"></i>
-                        <span class="nav-text">
-                            Pages
-                        </span>
-                    </a>
-                   
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fa fa-bar-chart-o fa-2x"></i>
-                        <span class="nav-text">
-                            Graphs and Statistics
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fa fa-font fa-2x"></i>
-                        <span class="nav-text">
-                            Typography and Icons
-                        </span>
-                    </a>
-                </li>
-                <li>
-                   <a href="#">
-                       <i class="fa fa-table fa-2x"></i>
-                        <span class="nav-text">
-                            Tables
-                        </span>
-                    </a>
-                </li>
-                <li>
-                   <a href="#">
-                        <i class="fa fa-map-marker fa-2x"></i>
-                        <span class="nav-text">
-                            Maps
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                       <i class="fa fa-info fa-2x"></i>
-                        <span class="nav-text">
-                            Documentation
-                        </span>
-                    </a>
-                </li>
-            </ul>
-
-            <ul class="logout">
-                <li>
-                   <a href="#">
-                         <i class="fa fa-power-off fa-2x"></i>
-                        <span class="nav-text">
-                            Logout
-                        </span>
-                    </a>
-                </li>  
-            </ul>
-        </nav>
 </html>

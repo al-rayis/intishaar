@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geomarketing &amp; Field Data Collection Services | Intishaar GIS Ltd.</title>
+  <meta name="description" content="Enterprise geomarketing, retail site selection, mobility intelligence, and GPS-verified field data collection powered by Intishaar GIS Ltd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-page="gis">
+  <header id="siteHeader"></header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="page-hero">
+    <div class="container led-sim-grid">
+      <div>
+        <span class="eyebrow gold" data-en="INTISHAAR GIS LTD. • MAPPING THE FUTURE" data-ar="إنتشار لنظم المعلومات الجغرافية • نرسم المستقبل">INTISHAAR GIS LTD. &bull; MAPPING THE FUTURE</span>
+        <h1 data-en="Geomarketing Intelligence &amp; Field Data Collection" data-ar="خدمات التسويق الجغرافي وجمع البيانات الميدانية">Geomarketing Intelligence &amp; Field Data Collection</h1>
+        <p data-en="Beyond on-vehicle advertising, Intishaar leverages our live GPS mobility network and GIS engineering team to deliver site selection, audience spatial analytics, POI commercial censuses, and street-level ground-truth data." data-ar="إلى جانب إعلانات المركبات، تسخّر إنتشار شبكة التتبع الحية وفريق نظم المعلومات الجغرافية لتقديم دراسات اختيار المواقع وتحليلات الحركة ومسح نقاط البيع وجمع البيانات الميدانية الموثقة بالـ GPS.">
+          Beyond on-vehicle advertising, Intishaar leverages our live GPS mobility network and GIS engineering team to deliver site selection, audience spatial analytics, POI commercial censuses, and street-level ground-truth data.
+        </p>
+        <div class="hero-actions-row">
+          <a href="#gis-explorer" class="btn btn-gold" data-en="Explore Interactive GIS Layers" data-ar="جرّب خريطة الطبقات الجغرافية">Explore Interactive GIS Layers</a>
+          <a href="#gis-proposal" class="btn btn-outline-light" data-en="Request Spatial Data Proposal" data-ar="اطلب عرضاً لخدمات GIS والبيانات">Request Spatial Data Proposal</a>
+        </div>
+      </div>
+      <div class="led-stage" style="border: 1px solid rgba(255,255,255,0.14);">
+        <img src="assets/geomarketing-gis.jpg" alt="Intishaar GIS 3D Spatial Intelligence & Geomarketing Map" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE GEOMARKETING LAYER EXPLORER ==================== -->
+  <section class="section section-dark" id="gis-explorer">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow gold" data-en="INTERACTIVE SPATIAL SANDBOX" data-ar="مستكشف الطبقات الجغرافية التفاعلي">INTERACTIVE SPATIAL SANDBOX</span>
+        <h2 class="section-title" data-en="Toggle Live Geomarketing &amp; Field Intelligence Layers" data-ar="تفاعل مع طبقات التسويق الجغرافي والبيانات الميدانية">Toggle Live Geomarketing &amp; Field Intelligence Layers</h2>
+        <p class="section-desc" data-en="Combine traffic corridors, 10-minute retail catchments, verified commercial POIs, and demographic spending indices to pinpoint optimal branch locations and OOH territories." data-ar="ادمج محاور الكثافة المرورية ونطاقات الجذب التجاري ونقاط الاهتمام الموثقة ومؤشرات القوة الشرائية لاختيار أفضل المواقع لفروعك وحملاتك.">
+          Combine traffic corridors, 10-minute retail catchments, verified commercial POIs, and demographic spending indices to pinpoint optimal branch locations and OOH territories.
+        </p>
+      </div>
+
+      <div class="gis-explorer-grid">
+        <div class="gis-map-card">
+          <div class="layer-toggle-bar" id="gisLayerBar">
+            <button type="button" class="layer-chip active" data-layer="traffic">Traffic Density Corridors</button>
+            <button type="button" class="layer-chip active" data-layer="catchment">10-Min Retail Catchments</button>
+            <button type="button" class="layer-chip active" data-layer="pois">Verified Commercial POIs</button>
+            <button type="button" class="layer-chip" data-layer="spending">Spending Power Heatmap</button>
+          </div>
+          <canvas id="gisCanvas" width="780" height="400" style="width: 100%; height: auto; border-radius: 12px; background: #060F1E;"></canvas>
+        </div>
+
+        <div class="dark-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="badge-pill" style="margin-bottom: 10px;">Live Spatial Readout</span>
+            <h3 style="color: #FFFFFF; font-size: 1.25rem; margin-bottom: 6px;" id="gisSiteName">Site Candidate: Khartoum Airport &amp; Nile Corridor</h3>
+            <p style="font-size: 0.84rem; color: rgba(255,255,255,0.72); margin-bottom: 18px;" id="gisSiteSummary">High-density commercial catchment with strong daily commuter dwell and low competitor saturation.</p>
+
+            <div class="kpi-strip" style="grid-template-columns: 1fr 1fr; margin-bottom: 18px;">
+              <div class="dark-kpi" style="background: rgba(255,255,255,0.04);">
+                <span>SITE SCORE</span>
+                <strong id="gisScore" style="color: var(--gold);">94 / 100</strong>
+                <em>Tier-A Location</em>
+              </div>
+              <div class="dark-kpi" style="background: rgba(255,255,255,0.04);">
+                <span>MAPPED POIs</span>
+                <strong id="gisPois">1,284</strong>
+                <em>GPS Photo Verified</em>
+              </div>
+              <div class="dark-kpi" style="background: rgba(255,255,255,0.04);">
+                <span>DAILY FOOTFALL</span>
+                <strong id="gisFootfall">68,400</strong>
+                <em>Peak 8–10am &amp; 4–8pm</em>
+              </div>
+              <div class="dark-kpi" style="background: rgba(255,255,255,0.04);">
+                <span>ACTIVE LAYERS</span>
+                <strong id="gisActiveLayers">3 / 4</strong>
+                <em>Real-time GIS blend</em>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="exportGeoJsonBtn" class="btn btn-gold btn-full">Export Sample GeoJSON Dataset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 1. GEOMARKETING SERVICES ==================== -->
+  <section class="section section-light" id="geomarketing">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow" data-en="01 • GEOMARKETING SOLUTIONS" data-ar="01 • حلول التسويق الجغرافي">01 &bull; GEOMARKETING SOLUTIONS</span>
+        <h2 class="section-title" data-en="Make Every Expansion &amp; Media Decision Spatial" data-ar="قرارات التوسع والتسويق المبنية على الذكاء المكاني">Make Every Expansion &amp; Media Decision Spatial</h2>
+        <p class="section-desc" data-en="Built for banks, telecom operators, retail chains, FMCG distributors, and real estate developers seeking verified ground intelligence." data-ar="مصممة للبنوك وشركات الاتصالات وسلاسل التجزئة وشركات التوزيع والتطوير العقاري التي تحتاج إلى بيانات مكانية دقيقة.">
+          Built for banks, telecom operators, retail chains, FMCG distributors, and real estate developers seeking verified ground intelligence.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box blue">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 data-en="Site Selection &amp; Catchment Analysis" data-ar="اختيار المواقع وتحليل نطاقات الجذب">Site Selection &amp; Catchment Analysis</h3>
+          <p data-en="Identify high-yield locations for new branches, ATMs, pharmacies, or flagship stores using 5/10/15-minute drive-time isochrones and competitor white-space maps." data-ar="حدّد أفضل المواقع للفروع الجديدة والصرافات والصيدليات والمتاجر باستخدام خرائط زمن الوصول وتحليل فجوات المنافسين.">Identify high-yield locations for new branches, ATMs, pharmacies, or flagship stores using 5/10/15-minute drive-time isochrones and competitor white-space maps.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box gold">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          </div>
+          <h3 data-en="Sales Territory &amp; Distribution Optimization" data-ar="تحسين مناطق المبيعات والتوزيع">Sales Territory &amp; Distribution Optimization</h3>
+          <p data-en="Balance sales rep territories, optimize FMCG delivery routing, and map retail outlet density across neighborhoods to cut logistics waste." data-ar="وازن مناطق مناديب المبيعات وحسّن مسارات التوزيع وارسم كثافة نقاط البيع عبر الأحياء لتقليل تكاليف التشغيل.">Balance sales rep territories, optimize FMCG delivery routing, and map retail outlet density across neighborhoods to cut logistics waste.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box pink">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h3 data-en="Audience Mobility &amp; OOH Planning" data-ar="تحليل حركة الجمهور وتخطيط الإعلان">Audience Mobility &amp; OOH Planning</h3>
+          <p data-en="Understand origin-destination commuter flows, rush-hour bottlenecks, and dwell intensity to allocate both vehicle wraps and static media budgets scientifically." data-ar="افهم تدفقات الحركة اليومية ومناطق الازدحام لتوجيه ميزانية إعلانات السيارات واللوحات بأعلى عائد.">Understand origin-destination commuter flows, rush-hour bottlenecks, and dwell intensity to allocate both vehicle wraps and static media budgets scientifically.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. FIELD DATA COLLECTION SERVICES ==================== -->
+  <section class="section section-white" id="data-collection">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow" data-en="02 • FIELD DATA COLLECTION SERVICES" data-ar="02 • خدمات جمع البيانات الميدانية">02 &bull; FIELD DATA COLLECTION SERVICES</span>
+        <h2 class="section-title" data-en="Crowdsourced, GPS-Verified Ground Truth at City Scale" data-ar="جمع بيانات ميدانية موثقة بالـ GPS على مستوى المدينة">Crowdsourced, GPS-Verified Ground Truth at City Scale</h2>
+        <p class="section-desc" data-en="Our vetted driver &amp; mobile field-agent network captures structured, geotagged, photo-audited datasets across entire cities in days instead of months." data-ar="تقوم شبكتنا من السائقين والباحثين الميدانيين المعتمدين بجمع بيانات جغرافية وصور موثقة ومراجعة الجودة في أيام بدلاً من أشهر.">
+          Our vetted driver &amp; mobile field-agent network captures structured, geotagged, photo-audited datasets across entire cities in days instead of months.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card card-tonal">
+          <span class="badge-pill blue">Commercial Census</span>
+          <h3 data-en="POI &amp; Business Mapping" data-ar="مسح نقاط الاهتمام والمحال">POI &amp; Business Mapping</h3>
+          <p data-en="Complete geotagged inventories of shops, restaurants, pharmacies, telecom agents, fuel stations, and signage with storefront photos." data-ar="حصر جغرافي شامل للمتاجر والمطاعم والصيدليات ومراكز الخدمة مع صور موثقة للواجهات.">Complete geotagged inventories of shops, restaurants, pharmacies, telecom agents, fuel stations, and signage with storefront photos.</p>
+        </article>
+        <article class="card card-tonal">
+          <span class="badge-pill">Mobile Fleet Sensing</span>
+          <h3 data-en="Street-Level &amp; Road Audits" data-ar="تصوير الشوارع ومسح الطرق">Street-Level &amp; Road Audits</h3>
+          <p data-en="Fleet-mounted smartphone/dashcam imagery capturing road conditions, urban infrastructure, billboard audits, and construction changes." data-ar="تصوير مستمر لحالة الطرق والبنية التحتية وتوثيق اللوحات الإعلانية والتغيرات العمرانية عبر أسطولنا.">Fleet-mounted smartphone/dashcam imagery capturing road conditions, urban infrastructure, billboard audits, and construction changes.</p>
+        </article>
+        <article class="card card-tonal">
+          <span class="badge-pill green">FMCG &amp; Retail</span>
+          <h3 data-en="Retail &amp; Price Merchandising" data-ar="تدقيق المتاجر والأسعار">Retail &amp; Price Merchandising</h3>
+          <p data-en="Shelf-share checks, stock availability, price indexing, and point-of-sale promotional compliance verified inside geofenced outlets." data-ar="فحص توفر المنتجات وحصص الأرفف والأسعار والالتزام بالمواد الترويجية داخل نقاط البيع.">Shelf-share checks, stock availability, price indexing, and point-of-sale promotional compliance verified inside geofenced outlets.</p>
+        </article>
+        <article class="card card-tonal">
+          <span class="badge-pill purple">Offline Mobile QA</span>
+          <h3 data-en="Geotagged Market Surveys" data-ar="استبيانات ميدانية موثقة">Geotagged Market Surveys</h3>
+          <p data-en="Structured Arabic/English mobile questionnaires with automatic GPS coordinates, timestamps, audio/photo validation, and anti-spoofing." data-ar="استبيانات رقمية تعمل دون إنترنت مع توثيق تلقائي للإحداثيات والوقت ومراجعة فورية للجودة.">Structured Arabic/English mobile questionnaires with automatic GPS coordinates, timestamps, audio/photo validation, and anti-spoofing.</p>
+        </article>
+      </div>
+
+      <div class="card card-flat" style="margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--md-surface-container-low);">
+        <div>
+          <strong style="color: var(--navy); font-size: 1rem; display: block; margin-bottom: 4px;" data-en="Enterprise GIS Deliverables &amp; API Integration" data-ar="صيغ تسليم احترافية وتكامل عبر API">Enterprise GIS Deliverables &amp; API Integration</strong>
+          <p style="font-size: 0.86rem;" data-en="Every project ships cleanly in industry-standard geospatial formats ready for QGIS, ArcGIS, BigQuery GIS, or your internal BI tools." data-ar="نسلّم جميع المشاريع بصيغ قياسية جاهزة للاستخدام المباشر في QGIS و ArcGIS وأنظمة ذكاء الأعمال.">Every project ships cleanly in industry-standard geospatial formats ready for QGIS, ArcGIS, BigQuery GIS, or your internal BI tools.</p>
+        </div>
+        <div class="deliverable-tags" style="margin: 0;">
+          <span>GeoJSON</span>
+          <span>ESRI Shapefile (.shp)</span>
+          <span>GeoPackage (.gpkg)</span>
+          <span>PostGIS / SQL</span>
+          <span>CSV / Excel</span>
+          <span>REST API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REQUEST GIS / DATA PROPOSAL ==================== -->
+  <section class="section section-light" id="gis-proposal">
+    <div class="container" style="max-width: 820px;">
+      <div class="section-header center" style="margin-bottom: 28px;">
+        <span class="eyebrow" data-en="START A SPATIAL PROJECT" data-ar="ابدأ مشروع بيانات أو تسويق جغرافي">START A SPATIAL PROJECT</span>
+        <h2 class="section-title" data-en="Commission a Geomarketing or Data Collection Study" data-ar="اطلب دراسة تسويق جغرافي أو مشروع جمع بيانات">Commission a Geomarketing or Data Collection Study</h2>
+      </div>
+
+      <form class="card card-flat" id="gisProposalForm">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--md-outline-variant);">
+          <span style="font-size: 0.85rem; color: var(--md-on-surface-variant); font-weight: 600;">Fast-fill with your Google account or complete manually below:</span>
+          <button type="button" class="btn-google-nav" id="gisGoogleAutofill">Sign in with Google to Auto-Fill</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="gpName">Full Name</label>
+            <input type="text" id="gpName" required placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="gpEmail">Work Email</label>
+            <input type="email" id="gpEmail" required placeholder="name@company.com" />
+          </div>
+          <div class="field">
+            <label for="gpService">Service Required</label>
+            <select id="gpService">
+              <option value="Geomarketing & Site Selection">Geomarketing &amp; Retail Site Selection</option>
+              <option value="POI Commercial Census">Field Data Collection — POI Commercial Census</option>
+              <option value="Retail Audit & Merchandising">Retail Audit, Pricing &amp; Merchandising</option>
+              <option value="Street-Level / Road Mapping">Fleet Street-Level &amp; Road Imagery</option>
+              <option value="Bundle: GIS + Vehicle Wrap Campaign">Integrated Bundle: GIS Study + Vehicle Wraps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gpArea">Target City / Region</label>
+            <input type="text" id="gpArea" required placeholder="e.g., Greater Khartoum, Port Sudan, Riyadh..." />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="gpNotes">Scope, Data Points or Deliverable Requirements</label>
+          <textarea id="gpNotes" rows="3" required placeholder="Describe target POIs, survey count, preferred output format (GeoJSON, Shapefile, Dashboard)..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-en="Submit GIS &amp; Data Inquiry" data-ar="إرسال طلب خدمات GIS والبيانات">Submit GIS &amp; Data Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    (() => {
+      // Auto-fill from signed-in Google user
+      function syncGoogleUser() {
+        const u = IntishaarAuth.getUser();
+        if (u) {
+          document.getElementById('gpName').value = u.name;
+          document.getElementById('gpEmail').value = u.email;
+        }
+      }
+      document.getElementById('gisGoogleAutofill').addEventListener('click', () => {
+        IntishaarAuth.openAuthModal('GIS Enterprise', 'signin');
+      });
+      window.addEventListener('intishaar:authchange', syncGoogleUser);
+      syncGoogleUser();
+
+      // Interactive GIS Spatial Explorer Canvas
+      const active = { traffic: true, catchment: true, pois: true, spending: false };
+      const canvas = document.getElementById('gisCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const pois = Array.from({ length: 42 }, (_, i) => ({
+        x: 90 + ((i * 173) % 610),
+        y: 65 + ((i * 97) % 280),
+        cat: i % 3,
+      }));
+      const catchments = [
+        { x: 240, y: 185, r: 78, name: 'CBD / Nile St' },
+        { x: 560, y: 140, r: 72, name: 'Airport Corridor' },
+        { x: 465, y: 295, r: 66, name: 'Afra Retail Hub' },
+      ];
+
+      function drawGis() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle coordinate graticule
+        ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 52) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 52) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+        // River
+        ctx.strokeStyle = 'rgba(56,189,248,0.16)';
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(0, 120); ctx.bezierCurveTo(240, 150, 390, 95, 780, 165); ctx.stroke();
+
+        // Spending Power Heatmap
+        if (active.spending) {
+          catchments.forEach((c) => {
+            const g = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, c.r * 1.65);
+            g.addColorStop(0, 'rgba(230,36,114,0.52)');
+            g.addColorStop(0.55, 'rgba(124,102,245,0.22)');
+            g.addColorStop(1, 'rgba(124,102,245,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(c.x, c.y, c.r * 1.65, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        // Traffic Corridors
+        if (active.traffic) {
+          const lines = [
+            [[50, 330], [240, 185], [560, 140], [740, 90]],
+            [[80, 160], [240, 185], [465, 295], [710, 320]],
+            [[190, 50], [340, 115], [560, 140]],
+          ];
+          lines.forEach((pts) => {
+            ctx.strokeStyle = 'rgba(253,198,50,0.68)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+            ctx.stroke();
+          });
+        }
+
+        // Retail Catchments (concentric isochrones)
+        if (active.catchment) {
+          catchments.forEach((c) => {
+            [1, 0.62].forEach((mult, i) => {
+              ctx.strokeStyle = i === 0 ? 'rgba(56,189,248,0.65)' : 'rgba(56,189,248,0.95)';
+              ctx.fillStyle = 'rgba(56,189,248,0.08)';
+              ctx.lineWidth = i === 0 ? 1.5 : 2;
+              ctx.setLineDash(i === 0 ? [5, 5] : []);
+              ctx.beginPath(); ctx.arc(c.x, c.y, c.r * mult, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.setLineDash([]);
+            });
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(c.name, c.x - 38, c.y - c.r - 8);
+          });
+        }
+
+        // Commercial POIs
+        if (active.pois) {
+          const cols = ['#FDC632', '#38BDF8', '#34D399'];
+          pois.forEach((p) => {
+            ctx.fillStyle = cols[p.cat];
+            ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        const count = Object.values(active).filter(Boolean).length;
+        document.getElementById('gisActiveLayers').textContent = `${count} / 4`;
+        document.getElementById('gisScore').textContent = `${82 + count * 3} / 100`;
+      }
+
+      document.querySelectorAll('#gisLayerBar .layer-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const l = btn.dataset.layer;
+          active[l] = !active[l];
+          btn.classList.toggle('active', active[l]);
+          drawGis();
+        });
+      });
+      drawGis();
+
+      // Export Sample GeoJSON
+      document.getElementById('exportGeoJsonBtn').addEventListener('click', () => {
+        const geojson = {
+          type: 'FeatureCollection',
+          name: 'Intishaar_GIS_Khartoum_Sample',
+          features: [
+            { type: 'Feature', properties: { name: 'Khartoum Airport Corridor', category: 'High-Density Catchment', site_score: 94, daily_footfall: 68400 }, geometry: { type: 'Point', coordinates: [32.5532, 15.5895] } },
+            { type: 'Feature', properties: { name: 'Nile St Commercial District', category: 'CBD Catchment', site_score: 91, daily_footfall: 54200 }, geometry: { type: 'Point', coordinates: [32.5265, 15.6093] } },
+            { type: 'Feature', properties: { name: 'Afra Mall / Arkaweet Hub', category: 'Retail Cluster', site_score: 88, daily_footfall: 41900 }, geometry: { type: 'Point', coordinates: [32.5674, 15.5542] } },
+          ],
+        };
+        const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: 'application/geo+json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'intishaar_geomarketing_sample.geojson';
+        a.click();
+        IntishaarUI.toast('Downloaded intishaar_geomarketing_sample.geojson');
+      });
+
+      document.getElementById('gisProposalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        IntishaarStore.addInquiry({
+          type: 'GIS / Data Collection',
+          name: document.getElementById('gpName').value.trim(),
+          email: document.getElementById('gpEmail').value.trim(),
+          service: document.getElementById('gpService').value,
+          area: document.getElementById('gpArea').value.trim(),
+          notes: document.getElementById('gpNotes').value.trim(),
+        });
+        e.target.reset();
+        syncGoogleUser();
+        IntishaarUI.toast('Spatial proposal request received! Our GIS team will respond shortly.');
+      });
+    })();
+  </script>
+</body>
+</html>
