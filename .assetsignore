@@ -1,0 +1,11 @@
+cloudflare.config.ts
+wrangler.config.ts
+.assetsignore
+.cloudflare
+node_modules
+package.json
+package-lock.json
+
+legacy-tracker
+CNAME
+README.md
