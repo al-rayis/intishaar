@@ -121,6 +121,7 @@
 
         <div class="bld-nav">
           <button type="button" class="btn btn-line" id="prevStepBtn" data-ar="السابق">Back</button>
+          <div class="nav-total" aria-hidden="true"><small data-ar="الإجمالي">Total</small><strong id="navTotal" class="num" dir="ltr"></strong></div>
           <button type="button" class="btn btn-navy" id="nextStepBtn" data-ar="التالي">Next</button>
         </div>
       </div>
@@ -179,6 +180,7 @@
           if (s === state.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
           b.classList.toggle('done', s < state.step);
         });
+        document.querySelector('.bld').dataset.step = state.step;
         $('prevStepBtn').disabled = state.step === 1;
         $('nextStepBtn').hidden = state.step === 5;
         if (focus) {
@@ -222,7 +224,7 @@
         $('sumZones').textContent = state.zones.length === ZONES.length ? t('All zones', 'كل المناطق') : state.zones.length > 2 ? t(`${state.zones.length} zones`, `${state.zones.length} مناطق`) : state.zones.map(tr).join(t(', ', '، '));
         $('sumImp').textContent = views >= 1e6 ? `${(views / 1e6).toFixed(1)}${t('M', ' مليون')}` : `${Math.round(views / 1e3)}${t('K', ' ألف')}`;
         $('sumCpm').innerHTML = `<bdi dir="ltr">$${state.cpm.toFixed(2)}</bdi>`;
-        $('sumTotal').textContent = `$${num(total)}`;
+        $('sumTotal').textContent = $('navTotal').textContent = `$${num(total)}`;
         car.set({ coverage: f.cov, led: !!f.led, primary: $('cbPrimaryColor').value, accent: $('cbAccentColor').value, brand: $('cbBrandName').value.trim(), tagline: $('cbTagline').value.trim() });
       }
       ['cbCars', 'cbMonths', 'cbAddBle', 'cbAddAirport', 'cbAddSwarm', 'cbAddGis', 'cbBrandName', 'cbTagline', 'cbPrimaryColor', 'cbAccentColor'].forEach((id) => $(id).addEventListener('input', recalc));
