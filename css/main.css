@@ -291,6 +291,7 @@ html[lang="ar"] .hero-en { letter-spacing: 0; line-height: 1.55; font-family: va
 .b-wrap .tile-b { max-width: 420px; flex: 1; }
 .b-wrap .h3 { font-size: 1.875rem; }
 .b-wrap img { position: absolute; z-index: -1; width: 92%; inset-inline-end: -22%; bottom: -8%; mix-blend-mode: multiply; clip-path: inset(48% 0 0 14%); }
+@media (min-width: 761px) { [dir="rtl"] .b-wrap img { inset-inline-end: -11%; } }
 .b-geo { min-height: 360px; }
 .b-geo.t-photo::after { background: linear-gradient(to right, rgba(6, 14, 32, .94) 20%, rgba(6, 14, 32, .15) 90%); }
 [dir="rtl"] .b-geo.t-photo::after { background: linear-gradient(to left, rgba(6, 14, 32, .94) 20%, rgba(6, 14, 32, .15) 90%); }

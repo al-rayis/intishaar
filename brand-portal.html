@@ -183,9 +183,9 @@
         svg.setAttribute('aria-label', vals.map((v, i) => `${day(i)} ${num(v)}`).join(', '));
         svg.innerHTML = `<line x1="0" x2="${W}" y1="${y(cap)}" y2="${y(cap)}" stroke="#7CC8FF" stroke-dasharray="4 5" opacity=".7"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(180,205,255,.3)"/>` + vals.map((v, i) => {
           const cx = ((isAr() ? 6 - i : i) + 0.5) * slot;
-          return `<path d="M${cx - bw / 2} ${base}V${y(v) + 6}q0-6 6-6h${bw - 12}q6 0 6 6V${base}z" fill="${i === 6 ? '#FDC632' : '#3E66A8'}"/><text class="v" x="${cx}" y="${y(v) + 20}" text-anchor="middle"${i === 6 ? ' style="fill:#0E2244"' : ''}>${(v / 1000).toFixed(W < 520 ? 0 : 1)}${isAr() ? ' ألف' : 'K'}</text><text x="${cx}" y="${H - 8}" text-anchor="middle">${day(i)}</text>`;
+          return `<path d="M${cx - bw / 2} ${base}V${y(v) + 6}q0-6 6-6h${bw - 12}q6 0 6 6V${base}z" fill="${i === 6 ? '#FDC632' : '#3E66A8'}"/><text class="v" x="${cx}" y="${y(v) + 20}" text-anchor="middle"${i === 6 ? ' style="fill:#0E2244"' : ''}>${(v / 1000).toFixed(W < 520 ? 0 : 1)}${isAr() ? (W < 520 ? '' : ' ألف') : 'K'}</text><text x="${cx}" y="${H - 8}" text-anchor="middle">${day(i)}</text>`;
         }).join('');
-        $('dSub').textContent = t(`The dashed line is your daily cap of ${num(cap)} views. Today is in gold.`, `الخط المتقطع هو السقف اليومي: ${num(cap)} مشاهدة. اليوم باللون الذهبي.`);
+        $('dSub').textContent = t(`The dashed line is your daily cap of ${num(cap)} views. Today is in gold.`, `الخط المتقطع هو السقف اليومي: ${num(cap)} مشاهدة. اليوم باللون الذهبي.${W < 520 ? ' الأرقام بالألف.' : ''}`);
       }
 
       function inspect(v) {
