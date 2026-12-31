@@ -2,407 +2,281 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Self-Serve Campaign Builder | Intishaar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campaign builder: plan a vehicle advertising campaign | Intishaar</title>
+  <meta name="title-ar" content="تصميم الحملة: خطط لحملتك على المركبات | إنتشار" />
+  <meta name="description" content="Choose a wrap, pick zones in Khartoum, set your fleet and preview your brand on a real car. See the budget as you go." />
+  <meta name="theme-color" content="#0E2244" />
+  <link rel="canonical" href="https://intishaar.com/campaign-builder.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Intishaar" />
+  <meta property="og:title" content="Campaign builder: plan a vehicle advertising campaign | Intishaar" />
+  <meta property="og:description" content="Choose a wrap, pick zones in Khartoum, set your fleet and preview your brand on a real car. See the budget as you go." />
+  <meta property="og:url" content="https://intishaar.com/campaign-builder.html" />
+  <meta property="og:image" content="https://intishaar.com/assets/hero-car.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/main.css" />
+  <script>
+    (() => {
+      let l = new URLSearchParams(location.search).get('lang');
+      try { if (l === 'ar' || l === 'en') localStorage.setItem('intishaar_lang', l); else l = localStorage.getItem('intishaar_lang'); } catch {}
+      if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    })();
+  </script>
 </head>
 <body data-page="builder">
   <header id="siteHeader"></header>
+  <main id="main" class="mist">
+    <section class="ph night ph-slim">
+      <div class="wrap">
+        <h1 class="h1" data-ar="صمّم حملتك في خمس خطوات">Build your campaign in five steps</h1>
+        <p class="lead" data-ar="عاين علامتك على السيارة وتابع الميزانية أثناء الاختيار. عند الإطلاق تظهر الحملة في بوابة الشركات وسوق السائقين التجريبيين.">Preview your brand on the car and watch the budget as you choose. When you launch, the campaign appears in the demo brand portal and driver marketplace.</p>
+      </div>
+    </section>
+    <div class="wrap bld">
+      <div class="panel">
+        <nav class="steps" id="wizardTabs" aria-label="Campaign steps" data-ar-label="خطوات الحملة">
+          <button type="button" data-step="1">1 <span data-ar="التغليف">Format</span></button>
+          <button type="button" data-step="2">2 <span data-ar="المناطق">Zones</span></button>
+          <button type="button" data-step="3">3 <span data-ar="الأسطول">Fleet</span></button>
+          <button type="button" data-step="4">4 <span data-ar="التصميم">Design</span></button>
+          <button type="button" data-step="5">5 <span data-ar="الإطلاق">Launch</span></button>
+        </nav>
 
-  <section class="page-hero">
-    <div class="container page-hero-inner">
-      <span class="eyebrow gold" data-en="SELF-SERVE BRAND STUDIO" data-ar="أداة تصميم وإطلاق الحملات">SELF-SERVE BRAND STUDIO</span>
-      <h1 data-en="Build &amp; Launch Your On-Vehicle Campaign in 5 Steps" data-ar="صمّم وأطلق حملتك الإعلانية في 5 خطوات">Build &amp; Launch Your On-Vehicle Campaign in 5 Steps</h1>
-      <p data-en="Pick your wrap format, geofenced zones, fleet size, and customize your live vehicle wrap preview. Launching pushes your campaign straight into the Live Brand Portal &amp; Driver Marketplace." data-ar="اختر نوع التغليف والمناطق المستهدفة وحجم الأسطول وعاين تصميم علامتك التجارية مباشرة على السيارة — ثم أطلق الحملة لتظهر فوراً في لوحة التحكم وسوق السائقين.">
-        Pick your wrap format, geofenced zones, fleet size, and customize your live vehicle wrap preview. Launching pushes your campaign straight into the Live Brand Portal &amp; Driver Marketplace.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section-light">
-    <div class="container builder-layout">
-      <!-- LEFT: 5-STEP WIZARD -->
-      <div class="wizard-card">
-        <div class="wizard-steps-bar" id="wizardTabs">
-          <button class="w-step-pill active" data-step="1" type="button">1. Format</button>
-          <button class="w-step-pill" data-step="2" type="button">2. Zones</button>
-          <button class="w-step-pill" data-step="3" type="button">3. Fleet &amp; Add-ons</button>
-          <button class="w-step-pill" data-step="4" type="button">4. Wrap Studio</button>
-          <button class="w-step-pill" data-step="5" type="button">5. Launch</button>
-        </div>
-
-        <!-- STEP 1: FORMAT -->
-        <div class="wizard-pane" data-pane="1">
-          <h2 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 6px;" data-en="Choose Your Ad Format &amp; Coverage" data-ar="اختر نوع الإعلان ومستوى التغطية">Choose Your Ad Format &amp; Coverage</h2>
-          <p style="font-size: 0.9rem; color: var(--muted);" data-en="Select the vehicle coverage level that best matches your reach and creative goals." data-ar="اختر مستوى تغليف السيارات الأنسب لأهداف حملتك وميزانيتك.">Select the vehicle coverage level that best matches your reach and creative goals.</p>
-
-          <div class="option-grid" id="formatOptions">
-            <div class="opt-card selected" data-cov="360" data-format="360° Full Wrap" data-rate="160" data-imp="45000">
-              <strong>360&deg; Full Vehicle Wrap</strong>
-              <span>Full hood, sides &amp; rear • 45K impressions/car/mo • $160/car/mo</span>
-            </div>
-            <div class="opt-card" data-cov="270" data-format="270° Partial Wrap" data-rate="125" data-imp="34000">
-              <strong>270&deg; Partial Wrap</strong>
-              <span>Doors &amp; rear quarters • 34K impressions/car/mo • $125/car/mo</span>
-            </div>
-            <div class="opt-card" data-cov="180" data-format="180° Side Panels" data-rate="95" data-imp="25000">
-              <strong>180&deg; Side Door Panels</strong>
-              <span>Rapid taxi fleet rollout • 25K impressions/car/mo • $95/car/mo</span>
-            </div>
-            <div class="opt-card" data-cov="360" data-format="360° Wrap + Smart LED Top" data-rate="235" data-imp="68000">
-              <strong>360&deg; Wrap + Digital LED Top</strong>
-              <span>Day + night dynamic LED screen • 68K impressions/car/mo • $235/car/mo</span>
-            </div>
+        <section class="pane" data-pane="1">
+          <h2 class="h3" tabindex="-1" data-ar="ما حجم المساحة التي تريدها على السيارة؟">How much of the car do you want?</h2>
+          <p class="muted" data-ar="السعر لكل سيارة شهرياً، ويشمل الطباعة والتركيب.">Prices are per car per month and include printing and fitting.</p>
+          <div class="opts" id="formatOptions" aria-label="Wrap format" data-ar-label="نوع التغليف">
+            <button type="button" class="opt" aria-checked="true" data-cov="360" data-format="360° Full Wrap" data-rate="160" data-imp="45000"><strong data-ar="تغليف كامل 360°">360° full wrap</strong><span data-ar="الغطاء والجانبان والخلفية، 45 ألف مشاهدة شهرياً">Hood, sides and rear, 45K views a month</span><b dir="ltr">$160</b></button>
+            <button type="button" class="opt" aria-checked="false" data-cov="270" data-format="270° Partial Wrap" data-rate="125" data-imp="34000"><strong data-ar="تغليف جزئي 270°">270° partial wrap</strong><span data-ar="الأبواب والأجنحة الخلفية، 34 ألف مشاهدة شهرياً">Doors and rear quarters, 34K views a month</span><b dir="ltr">$125</b></button>
+            <button type="button" class="opt" aria-checked="false" data-cov="180" data-format="180° Side Panels" data-rate="95" data-imp="25000"><strong data-ar="الأبواب الجانبية 180°">180° door panels</strong><span data-ar="تجهيز سريع للتاكسي، 25 ألف مشاهدة شهرياً">Fast taxi rollout, 25K views a month</span><b dir="ltr">$95</b></button>
+            <button type="button" class="opt" aria-checked="false" data-cov="360" data-led="1" data-format="360° Wrap + Smart LED Top" data-rate="235" data-imp="68000"><strong data-ar="تغليف 360° مع شاشة LED علوية">360° wrap with LED roof screen</strong><span data-ar="إعلان متغير نهاراً وليلاً، 68 ألف مشاهدة شهرياً">Changing ads day and night, 68K views a month</span><b dir="ltr">$235</b></button>
           </div>
+          <div class="field"><label for="cbObjective" data-ar="هدف الحملة">Campaign goal</label><select id="cbObjective">
+            <option value="Brand Awareness" data-ar="التعريف بالعلامة في كل المدينة">Citywide brand awareness</option>
+            <option value="Product Launch" data-ar="إطلاق منتج أو تطبيق">Product or app launch</option>
+            <option value="Event Swarm" data-ar="موكب لمعرض أو فعالية">Trade show or event swarm</option>
+            <option value="Foot Traffic" data-ar="زيادة زيارات الفروع">More store visits</option>
+          </select></div>
+        </section>
 
-          <div class="field" style="margin-top: 14px;">
-            <label for="cbObjective" data-en="Primary Campaign Objective" data-ar="الهدف الرئيسي للحملة">Primary Campaign Objective</label>
-            <select id="cbObjective">
-              <option value="Brand Awareness">Citywide Brand Awareness</option>
-              <option value="Product Launch">New Product / App Launch</option>
-              <option value="Event Swarm">Trade Show / Event Swarm Takeover</option>
-              <option value="Foot Traffic">Retail Store Foot-Traffic Lift</option>
-            </select>
+        <section class="pane" data-pane="2" hidden>
+          <h2 class="h3" tabindex="-1" data-ar="أين تريد أن يراك الناس؟">Where should people see you?</h2>
+          <p class="muted" data-ar="اختر المناطق التي ستركز فيها السيارات حركتها اليومية.">Choose the zones where the cars will concentrate their daily driving.</p>
+          <div class="zones" id="zoneChips" role="group" aria-label="Zones" data-ar-label="المناطق"></div>
+          <div class="field"><label for="cbDailyCap" data-ar="السقف اليومي للمشاهدات">Daily view cap</label><input type="number" id="cbDailyCap" value="40000" min="5000" step="5000" dir="ltr" /></div>
+        </section>
+
+        <section class="pane" data-pane="3" hidden>
+          <h2 class="h3" tabindex="-1" data-ar="كم سيارة، ولأي مدة؟">How many cars, and for how long?</h2>
+          <p class="muted" data-ar="يمكنك إضافة شاشات أو موكب أو دراسة جغرافية.">You can add screens, a swarm or a catchment study.</p>
+          <div class="stackv">
+            <div class="range"><div class="range-top"><label for="cbCars" data-ar="عدد السيارات">Cars</label><output id="cbCarsVal">30</output></div><input type="range" id="cbCars" min="10" max="100" step="5" value="30" /></div>
+            <div class="range"><div class="range-top"><label for="cbMonths" data-ar="المدة بالأشهر">Months</label><output id="cbMonthsVal">3</output></div><input type="range" id="cbMonths" min="1" max="12" value="3" /></div>
+            <div class="field"><label for="cbSector" data-ar="نوع المركبات">Vehicle type</label><select id="cbSector">
+              <option value="Airport & City Taxis" data-ar="تاكسي المطار والمدينة (أعلى مسافات)">Airport and city taxis (highest mileage)</option>
+              <option value="Private Commuters" data-ar="سيارات خاصة (انتشار في الأحياء)">Private commuters (neighbourhood reach)</option>
+              <option value="Delivery & Commercial Vans" data-ar="عربات التوصيل والنقل (مساحة كبيرة)">Delivery and commercial vans (large format)</option>
+              <option value="Mixed Mobility Fleet" data-ar="أسطول متنوع">Mixed fleet</option>
+            </select></div>
           </div>
-        </div>
-
-        <!-- STEP 2: GEOFENCE ZONES -->
-        <div class="wizard-pane hidden" data-pane="2">
-          <h2 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 6px;" data-en="Select Target Geofence Zones" data-ar="حدد المناطق والنطاقات الجغرافية المستهدفة">Select Target Geofence Zones</h2>
-          <p style="font-size: 0.9rem; color: var(--muted);" data-en="Tap corridors below to geofence where your fleet concentrates daily mileage and impressions." data-ar="اضغط على المحاور أدناه لتحديد النطاقات الجغرافية التي تركز فيها سيارات حملتك.">Tap corridors below to geofence where your fleet concentrates daily mileage and impressions.</p>
-
-          <div class="zone-chips" id="zoneChips">
-            <button type="button" class="zone-chip selected" data-zone="Khartoum Airport">Khartoum Airport</button>
-            <button type="button" class="zone-chip selected" data-zone="Nile St / CBD">Nile St / CBD</button>
-            <button type="button" class="zone-chip selected" data-zone="Kafouri & Bahri">Kafouri &amp; Bahri</button>
-            <button type="button" class="zone-chip" data-zone="Afra / Arkaweet">Afra Mall &amp; Arkaweet</button>
-            <button type="button" class="zone-chip" data-zone="University District">University District</button>
-            <button type="button" class="zone-chip" data-zone="Omdurman Commercial">Omdurman Commercial</button>
-            <button type="button" class="zone-chip" data-zone="Exhibition Grounds">SITEX / Exhibition Grounds</button>
+          <div class="adds">
+            <label class="add"><span><span data-ar="حساسات BLE وإعادة الاستهداف">BLE beacons and retargeting</span><small data-ar="تحقق D15N وإعلانات على الجوال">D15N verification and mobile ads</small></span><b data-ar="<bdi dir='ltr'>$600</bdi> شهرياً">$600 / month</b><span class="switch"><input type="checkbox" id="cbAddBle" checked /></span></label>
+            <label class="add"><span><span data-ar="شاشات المطار ونقاط WiFi">Airport screens and WiFi</span><small data-ar="صالة الوصول في مطار الخرطوم">Khartoum Airport arrivals lounge</small></span><b data-ar="<bdi dir='ltr'>$1,200</bdi> شهرياً">$1,200 / month</b><span class="switch"><input type="checkbox" id="cbAddAirport" /></span></label>
+            <label class="add"><span><span data-ar="موكب فعاليات">Event swarm</span><small data-ar="موكب واحد منسق">One coordinated convoy</small></span><b data-ar="<bdi dir='ltr'>$850</bdi> مرة واحدة">$850 once</b><span class="switch"><input type="checkbox" id="cbAddSwarm" checked /></span></label>
+            <label class="add"><span><span data-ar="دراسة نطاق الجذب وبيانات ميدانية">Catchment study and field data</span><small data-ar="حزمة نقاط الاهتمام حول مواقعك">A POI pack around your locations</small></span><b data-ar="<bdi dir='ltr'>$950</bdi> مرة واحدة">$950 once</b><span class="switch"><input type="checkbox" id="cbAddGis" /></span></label>
           </div>
+        </section>
 
-          <div class="field" style="margin-top: 16px;">
-            <label for="cbDailyCap" data-en="Daily Impression Cap (Pacing Control)" data-ar="السقف اليومي للمشاهدات">Daily Impression Cap (Pacing Control)</label>
-            <input type="number" id="cbDailyCap" value="40000" min="5000" step="5000" />
+        <section class="pane" data-pane="4" hidden>
+          <h2 class="h3" tabindex="-1" data-ar="ضع علامتك على السيارة">Put your brand on the car</h2>
+          <p class="muted" data-ar="تتغير المعاينة أثناء الكتابة. يجهز فريقنا التصميم النهائي قبل الطباعة.">The preview updates as you type. Our team prepares the final artwork before printing.</p>
+          <div class="form-grid">
+            <div class="field"><label for="cbBrandName" data-ar="اسم العلامة على السيارة">Brand name on the car</label><input id="cbBrandName" maxlength="24" placeholder="Your brand" data-ar-placeholder="علامتك هنا" /></div>
+            <div class="field"><label for="cbTagline" data-ar="العبارة الإعلانية">Tagline</label><input id="cbTagline" maxlength="40" placeholder="Up to 40 characters" data-ar-placeholder="حتى 40 حرفاً" /></div>
+            <div class="field"><label for="cbPrimaryColor" data-ar="اللون الأساسي">Main colour</label><input type="color" id="cbPrimaryColor" value="#1E4B8F" /></div>
+            <div class="field"><label for="cbAccentColor" data-ar="لون الشريط">Stripe colour</label><input type="color" id="cbAccentColor" value="#FDC632" /></div>
+            <div class="swatches" id="swatches" role="group" aria-label="Colour pairs" data-ar-label="ألوان مقترحة"></div>
+            <div class="field full"><label for="cbCampaignTitle" data-ar="عنوان الحملة (لكم فقط)">Campaign title (only you see this)</label><input id="cbCampaignTitle" maxlength="60" /></div>
           </div>
-        </div>
+        </section>
 
-        <!-- STEP 3: FLEET & ADD-ONS -->
-        <div class="wizard-pane hidden" data-pane="3">
-          <h2 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 6px;" data-en="Configure Fleet Size, Sector &amp; Omnichannel Add-ons" data-ar="حدد حجم الأسطول والإضافات الذكية">Configure Fleet Size, Sector &amp; Omnichannel Add-ons</h2>
-
-          <div class="slider-group" style="margin-top: 18px;">
-            <div class="slider-head">
-              <label for="cbCars" data-en="Fleet Size (Vehicles)" data-ar="عدد السيارات">Fleet Size (Vehicles)</label>
-              <strong id="cbCarsVal">30</strong>
+        <section class="pane" data-pane="5" hidden>
+          <h2 class="h3" tabindex="-1" data-ar="راجع بياناتك وأطلق الحملة">Check your details and launch</h2>
+          <p class="muted" data-ar="هذا إطلاق تجريبي: تظهر الحملة في البوابة داخل متصفحك ولا يُخصم أي مبلغ.">This is a demo launch. The campaign appears in the portal in this browser, and nothing is charged.</p>
+          <form id="launchForm">
+            <div class="gfill"><span class="small muted" data-ar="املأ بياناتك تلقائياً">Fill in your details automatically</span><button type="button" class="gbtn" data-auth="Brand / Advertiser"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg><span data-ar="استخدم حساب Google">Use my Google account</span></button></div>
+            <div class="form-grid">
+              <div class="field"><label for="cbContactName" data-ar="الاسم الكامل">Full name</label><input id="cbContactName" autocomplete="name" required /></div>
+              <div class="field"><label for="cbEmail" data-ar="البريد الإلكتروني للعمل">Work email</label><input type="email" id="cbEmail" dir="ltr" autocomplete="email" placeholder="name@company.com" required /></div>
+              <div class="field"><label for="cbPhone" data-ar="رقم الهاتف">Phone</label><input type="tel" id="cbPhone" dir="ltr" autocomplete="tel" placeholder="+249" /></div>
+              <div class="field"><label for="cbStartDate" data-ar="تاريخ البدء">Start date</label><input type="date" id="cbStartDate" /></div>
+              <button type="submit" id="launchCampaignBtn" class="btn btn-pink full" data-ar="أطلق الحملة في البوابة">Launch in the brand portal</button>
+              <button type="button" id="emailPlanBtn" class="btn btn-line full" data-ar="أرسل هذه الخطة إلى فريق إنتشار">Email this plan to the Intishaar team</button>
             </div>
-            <input type="range" id="cbCars" min="10" max="100" step="5" value="30" />
-          </div>
+          </form>
+        </section>
 
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="cbMonths" data-en="Duration (Months)" data-ar="المدة (أشهر)">Duration (Months)</label>
-              <strong id="cbMonthsVal">3</strong>
-            </div>
-            <input type="range" id="cbMonths" min="1" max="12" step="1" value="3" />
-          </div>
-
-          <div class="field" style="margin-bottom: 18px;">
-            <label for="cbSector" data-en="Preferred Vehicle Sector" data-ar="قطاع المركبات المفضل">Preferred Vehicle Sector</label>
-            <select id="cbSector">
-              <option value="Airport & City Taxis">Airport &amp; City Taxis (Highest Mileage)</option>
-              <option value="Private Commuters">Private Commuters (Neighborhood Reach)</option>
-              <option value="Delivery & Commercial Vans">Delivery &amp; Commercial Vans (Large Format)</option>
-              <option value="Mixed Mobility Fleet">Mixed Mobility Fleet (All Sectors)</option>
-            </select>
-          </div>
-
-          <label class="checkbox-row">
-            <input type="checkbox" id="cbAddBle" checked />
-            <span><strong>BLE D15N Beacons + Mobile Digital Retargeting</strong> (+$600/mo)</span>
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="cbAddAirport" />
-            <span><strong>Khartoum Airport Arrival Lounge Screens + WiFi Hotspots</strong> (+$1,200/mo)</span>
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="cbAddSwarm" checked />
-            <span><strong>Coordinated Event Swarm Activation (1 Flash Convoy)</strong> (+$850 flat)</span>
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="cbAddGis" />
-            <span><strong>Geomarketing Catchment Study &amp; POI Field Data Pack</strong> (+$950 flat)</span>
-          </label>
-        </div>
-
-        <!-- STEP 4: CREATIVE WRAP STUDIO -->
-        <div class="wizard-pane hidden" data-pane="4">
-          <h2 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 6px;" data-en="Live Vehicle Wrap Creative Studio" data-ar="استوديو معاينة تصميم السيارة">Live Vehicle Wrap Creative Studio</h2>
-          <p style="font-size: 0.9rem; color: var(--muted);" data-en="Type your brand name and choose colors to preview how your wrapped fleet will look on city streets." data-ar="أدخل اسم علامتك التجارية واختر الألوان لمعاينة شكل سيارتك الإعلانية فوراً.">Type your brand name and choose colors to preview how your wrapped fleet will look on city streets.</p>
-
-          <div class="form-grid-2" style="margin-top: 16px;">
-            <div class="field">
-              <label for="cbBrandName" data-en="Brand Name on Vehicle" data-ar="اسم العلامة التجارية">Brand Name on Vehicle</label>
-              <input type="text" id="cbBrandName" value="NilePay" maxlength="24" />
-            </div>
-            <div class="field">
-              <label for="cbTagline" data-en="Campaign Tagline" data-ar="الشعار الإعلاني">Campaign Tagline</label>
-              <input type="text" id="cbTagline" value="Instant Payments Everywhere" maxlength="40" />
-            </div>
-            <div class="field">
-              <label for="cbPrimaryColor" data-en="Primary Wrap Color" data-ar="اللون الأساسي للتغليف">Primary Wrap Color</label>
-              <input type="color" id="cbPrimaryColor" value="#1E4B8F" style="height: 44px; padding: 4px;" />
-            </div>
-            <div class="field">
-              <label for="cbAccentColor" data-en="Accent Stripe Color" data-ar="لون الشريط المميز">Accent Stripe Color</label>
-              <input type="color" id="cbAccentColor" value="#FDC632" style="height: 44px; padding: 4px;" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="cbCampaignTitle" data-en="Internal Campaign Title" data-ar="عنوان الحملة">Internal Campaign Title</label>
-            <input type="text" id="cbCampaignTitle" value="Q1 Khartoum Launch Fleet" />
-          </div>
-        </div>
-
-        <!-- STEP 5: CONTACT & LAUNCH -->
-        <div class="wizard-pane hidden" data-pane="5">
-          <h2 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 6px;" data-en="Finalize &amp; Launch to Brand Portal" data-ar="تأكيد وإطلاق الحملة إلى لوحة التحكم">Finalize &amp; Launch to Brand Portal</h2>
-          <p style="font-size: 0.9rem; color: var(--muted);" data-en="Confirm your contact info to activate this prototype campaign immediately in the Live GPS Brand Portal &amp; Driver Marketplace." data-ar="أكّد بيانات التواصل لإطلاق هذه الحملة فوراً داخل لوحة التحكم المباشرة وسوق السائقين.">Confirm your contact info to activate this prototype campaign immediately in the Live GPS Brand Portal &amp; Driver Marketplace.</p>
-
-          <div class="form-grid-2" style="margin-top: 16px;">
-            <div class="field">
-              <label for="cbContactName" data-en="Your Full Name" data-ar="الاسم الكامل">Your Full Name</label>
-              <input type="text" id="cbContactName" value="Abdelrhman Rayis" required />
-            </div>
-            <div class="field">
-              <label for="cbEmail" data-en="Work Email" data-ar="البريد الإلكتروني">Work Email</label>
-              <input type="email" id="cbEmail" placeholder="name@company.com" required />
-            </div>
-            <div class="field">
-              <label for="cbPhone" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
-              <input type="tel" id="cbPhone" value="+249 923 033 349" />
-            </div>
-            <div class="field">
-              <label for="cbStartDate" data-en="Target Launch Date" data-ar="تاريخ الإطلاق المقترح">Target Launch Date</label>
-              <input type="date" id="cbStartDate" value="2027-01-15" />
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 8px; padding: 12px 14px; background: var(--md-surface-container-low); border-radius: 12px;">
-            <span style="font-size: 0.82rem; font-weight: 600; color: var(--md-on-surface-variant);">Register faster with your Google Account:</span>
-            <button type="button" class="btn-google-nav" id="cbGoogleBtn">Continue with Google</button>
-          </div>
-
-          <button type="button" id="launchCampaignBtn" class="btn btn-primary btn-full" style="margin-top: 14px; font-size: 1rem;" data-en="Launch Live Campaign to Brand Portal" data-ar="أطلق الحملة الآن في لوحة التحكم">
-            Launch Live Campaign to Brand Portal
-          </button>
-        </div>
-
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline btn-sm" id="prevStepBtn" disabled data-en="← Previous" data-ar="السابق →">&larr; Previous</button>
-          <button type="button" class="btn btn-navy btn-sm" id="nextStepBtn" data-en="Next Step →" data-ar="الخطوة التالية ←">Next Step &rarr;</button>
+        <div class="bld-nav">
+          <button type="button" class="btn btn-line" id="prevStepBtn" data-ar="السابق">Back</button>
+          <button type="button" class="btn btn-navy" id="nextStepBtn" data-ar="التالي">Next</button>
         </div>
       </div>
 
-      <!-- RIGHT: STICKY LIVE PREVIEW & BUDGET SUMMARY -->
-      <aside class="summary-sticky">
-        <h3 data-en="Live Fleet Preview &amp; Estimate" data-ar="معاينة السيارة وتكلفة الحملة">Live Fleet Preview &amp; Estimate</h3>
-
-        <div class="car-preview-mini">
-          <svg viewBox="0 0 560 215" style="width: 100%;" aria-label="Live custom vehicle wrap preview">
-            <ellipse cx="280" cy="188" rx="220" ry="12" fill="rgba(0,0,0,0.35)" />
-            <path d="M55,146 Q58,109 98,99 L168,62 Q218,44 315,46 Q395,48 445,89 L495,104 Q515,110 515,140 L510,160 L62,160 Z" fill="#F8FAFC" />
-            <path id="svgFront" d="M55,146 Q58,109 98,99 L158,68 L158,160 L62,160 Z" fill="#1E4B8F" opacity="0.95" />
-            <path id="svgSide" d="M158,68 L372,64 L372,160 L158,160 Z" fill="#1E4B8F" opacity="0.95" />
-            <path id="svgRear" d="M372,64 Q415,68 445,89 L495,104 Q515,110 515,140 L510,160 L372,160 Z" fill="#1E4B8F" opacity="0.85" />
-            <path id="svgStripe" d="M162,140 Q265,112 385,126 L375,144 Q265,132 162,154 Z" fill="#FDC632" />
-            <rect id="svgLedTop" x="235" y="28" width="90" height="18" rx="5" fill="#FDC632" opacity="0" />
-            <path d="M174,68 Q216,54 276,54 L276,94 L145,94 Z" fill="#0F172A" opacity="0.9" />
-            <path d="M286,54 Q346,54 394,90 L286,94 Z" fill="#0F172A" opacity="0.9" />
-            <text id="svgBrandText" x="266" y="124" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="26">NilePay</text>
-            <text id="svgTagText" x="266" y="147" text-anchor="middle" fill="#0E2244" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Instant Payments Everywhere</text>
-            <circle cx="148" cy="160" r="28" fill="#1E293B" /><circle cx="148" cy="160" r="15" fill="#CBD5E1" />
-            <circle cx="426" cy="160" r="28" fill="#1E293B" /><circle cx="426" cy="160" r="15" fill="#CBD5E1" />
-          </svg>
-        </div>
-
-        <div class="summary-row"><span>Format</span><strong id="sumFormat">360° Full Wrap</strong></div>
-        <div class="summary-row"><span>Fleet &amp; Duration</span><strong id="sumFleet">30 cars &times; 3 mo</strong></div>
-        <div class="summary-row"><span>Geofenced Zones</span><strong id="sumZones">3 Zones</strong></div>
-        <div class="summary-row"><span>Est. Total Impressions</span><strong id="sumImp">4.1M</strong></div>
-        <div class="summary-row"><span>Estimated CPM</span><strong id="sumCpm">$1.52</strong></div>
-
-        <div class="summary-total">
-          <div>
-            <span style="display: block; font-size: 0.76rem; opacity: 0.75;">Total Campaign Budget</span>
-            <small style="font-size: 0.72rem; opacity: 0.65;">Includes printing &amp; installation</small>
-          </div>
-          <strong id="sumTotal">$17,050</strong>
+      <aside class="sum sticky" aria-label="Campaign summary" data-ar-label="ملخص الحملة">
+        <div class="stage stage-dark"><canvas id="cbCar"></canvas></div>
+        <div class="sum-b">
+          <dl class="kv num">
+            <div><dt data-ar="التغليف">Format</dt><dd id="sumFormat"></dd></div>
+            <div><dt data-ar="الأسطول">Fleet</dt><dd id="sumFleet"></dd></div>
+            <div><dt data-ar="المناطق">Zones</dt><dd id="sumZones"></dd></div>
+            <div><dt data-ar="المشاهدات التقديرية">Estimated views</dt><dd id="sumImp"></dd></div>
+            <div><dt data-ar="تكلفة الألف ظهور">Cost per thousand views</dt><dd id="sumCpm"></dd></div>
+          </dl>
+          <div class="sum-t"><div><span style="font-weight:700" data-ar="الإجمالي">Total</span><br /><span class="small" style="color:var(--on-night-2)" data-ar="يشمل الطباعة والتركيب">Printing and fitting included</span></div><strong id="sumTotal" class="num" dir="ltr" aria-live="polite"></strong></div>
         </div>
       </aside>
     </div>
-  </section>
+  </main>
 
   <footer id="siteFooter"></footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/shared.js"></script>
+  <script src="js/studio.js"></script>
   <script>
     (() => {
-      let step = 1;
-      const state = {
-        coverage: '360',
-        format: '360° Full Wrap',
-        rate: 160,
-        impPerCar: 45000,
-        cars: 30,
-        months: 3,
-        zones: ['Khartoum Airport', 'Nile St / CBD', 'Kafouri & Bahri'],
-      };
+      const { t, tr, num, isAr } = IntishaarI18n;
+      const $ = (id) => document.getElementById(id);
+      const ZONES = ['Khartoum Airport', 'Nile St / CBD', 'Kafouri & Bahri', 'Afra / Arkaweet', 'University District', 'Omdurman Commercial', 'Exhibition Grounds'];
+      const PAIRS = [['#1E4B8F', '#FDC632'], ['#C8102E', '#FFFFFF'], ['#0B7A4B', '#F4D35E'], ['#5B2A91', '#FF6FA8'], ['#111827', '#38BDF8'], ['#FDC632', '#0E2244']];
+      const params = new URLSearchParams(location.search);
+      const state = { step: 1, zones: ZONES.slice(0, 3) };
+      const car = WrapStudio.create($('cbCar'), { brand: '', tagline: '' });
+      const formats = IntishaarUI.radioGroup($('formatOptions'), '.opt', () => recalc());
 
-      // Parse URL prefill (?email=...&plan=...&cov=...)
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('email')) document.getElementById('cbEmail').value = params.get('email');
-      if (params.get('plan') === 'starter') { state.cars = 15; state.months = 1; document.getElementById('cbCars').value = 15; document.getElementById('cbMonths').value = 1; }
-      if (params.get('plan') === 'diamond') { state.cars = 60; state.months = 3; document.getElementById('cbCars').value = 60; document.getElementById('cbAddAirport').checked = true; }
+      // Links from other pages: ?plan= ?cov= ?format=digital ?sector=vans ?cars= ?months= ?email=
+      const plan = { starter: [15, 1, '180'], golden: [30, 3, '360'], diamond: [60, 3, '360'] }[params.get('plan')];
+      if (plan) { $('cbCars').value = plan[0]; $('cbMonths').value = plan[1]; }
+      if (params.get('plan') === 'diamond') $('cbAddAirport').checked = $('cbAddGis').checked = true;
+      if (params.get('cars')) $('cbCars').value = params.get('cars');
+      if (params.get('months')) $('cbMonths').value = params.get('months');
+      if (params.get('sector') === 'vans') $('cbSector').value = 'Delivery & Commercial Vans';
+      if (params.get('email')) $('cbEmail').value = params.get('email');
+      const start = new Date(Date.now() + 21 * 864e5);
+      $('cbStartDate').value = start.toISOString().slice(0, 10);
+      $('cbStartDate').min = new Date().toISOString().slice(0, 10);
 
-      function showStep(n) {
-        step = Math.max(1, Math.min(5, n));
-        document.querySelectorAll('.wizard-pane').forEach((p) => p.classList.toggle('hidden', +p.dataset.pane !== step));
-        document.querySelectorAll('.w-step-pill').forEach((b) => {
+      function show(n, focus) {
+        state.step = Math.max(1, Math.min(5, n));
+        document.querySelectorAll('.pane').forEach((p) => { p.hidden = +p.dataset.pane !== state.step; });
+        document.querySelectorAll('#wizardTabs button').forEach((b) => {
           const s = +b.dataset.step;
-          b.classList.toggle('active', s === step);
-          b.classList.toggle('done', s < step);
+          if (s === state.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+          b.classList.toggle('done', s < state.step);
         });
-        document.getElementById('prevStepBtn').disabled = step === 1;
-        document.getElementById('nextStepBtn').classList.toggle('hidden', step === 5);
-      }
-
-      document.querySelectorAll('.w-step-pill').forEach((b) => b.addEventListener('click', () => showStep(+b.dataset.step)));
-      document.getElementById('prevStepBtn').addEventListener('click', () => showStep(step - 1));
-      document.getElementById('nextStepBtn').addEventListener('click', () => showStep(step + 1));
-
-      // Format cards
-      document.querySelectorAll('#formatOptions .opt-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          document.querySelectorAll('#formatOptions .opt-card').forEach((c) => c.classList.remove('selected'));
-          card.classList.add('selected');
-          state.coverage = card.dataset.cov;
-          state.format = card.dataset.format;
-          state.rate = +card.dataset.rate;
-          state.impPerCar = +card.dataset.imp;
-          recalc();
-        });
-      });
-
-      // Zone chips
-      document.querySelectorAll('#zoneChips .zone-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          chip.classList.toggle('selected');
-          state.zones = Array.from(document.querySelectorAll('#zoneChips .zone-chip.selected')).map((c) => c.dataset.zone);
-          if (!state.zones.length) {
-            chip.classList.add('selected');
-            state.zones = [chip.dataset.zone];
-          }
-          recalc();
-        });
-      });
-
-      function recalc() {
-        state.cars = +document.getElementById('cbCars').value;
-        state.months = +document.getElementById('cbMonths').value;
-        document.getElementById('cbCarsVal').textContent = state.cars;
-        document.getElementById('cbMonthsVal').textContent = state.months;
-
-        const ble = document.getElementById('cbAddBle').checked;
-        const airport = document.getElementById('cbAddAirport').checked;
-        const swarm = document.getElementById('cbAddSwarm').checked;
-        const gis = document.getElementById('cbAddGis').checked;
-
-        let total = state.cars * state.months * state.rate;
-        if (ble) total += 600 * state.months;
-        if (airport) total += 1200 * state.months;
-        if (swarm) total += 850;
-        if (gis) total += 950;
-
-        const totalImp = state.cars * state.months * state.impPerCar + (airport ? 350000 * state.months : 0);
-        const cpm = (total / (totalImp / 1000)).toFixed(2);
-
-        document.getElementById('sumFormat').textContent = state.format;
-        document.getElementById('sumFleet').textContent = `${state.cars} cars × ${state.months} mo`;
-        document.getElementById('sumZones').textContent = `${state.zones.length} Zones`;
-        document.getElementById('sumImp').textContent = totalImp >= 1e6 ? (totalImp / 1e6).toFixed(1) + 'M' : Math.round(totalImp / 1e3) + 'K';
-        document.getElementById('sumCpm').textContent = '$' + cpm;
-        document.getElementById('sumTotal').textContent = '$' + total.toLocaleString();
-
-        // Update SVG car preview
-        const primary = document.getElementById('cbPrimaryColor').value;
-        const accent = document.getElementById('cbAccentColor').value;
-        const brand = document.getElementById('cbBrandName').value || 'Your Brand';
-        const tag = document.getElementById('cbTagline').value || '';
-
-        document.getElementById('svgFront').setAttribute('fill', primary);
-        document.getElementById('svgSide').setAttribute('fill', primary);
-        document.getElementById('svgRear').setAttribute('fill', primary);
-        document.getElementById('svgStripe').setAttribute('fill', accent);
-        document.getElementById('svgFront').setAttribute('opacity', state.coverage === '360' ? '0.95' : '0.08');
-        document.getElementById('svgRear').setAttribute('opacity', state.coverage === '180' ? '0.08' : '0.85');
-        document.getElementById('svgLedTop').setAttribute('opacity', state.format.includes('LED') ? '1' : '0');
-        document.getElementById('svgBrandText').textContent = brand;
-        document.getElementById('svgTagText').textContent = tag;
-
-        state.totalBudget = total;
-        state.cpm = +cpm;
-      }
-
-      ['cbCars', 'cbMonths', 'cbAddBle', 'cbAddAirport', 'cbAddSwarm', 'cbAddGis', 'cbBrandName', 'cbTagline', 'cbPrimaryColor', 'cbAccentColor'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', recalc);
-        document.getElementById(id).addEventListener('change', recalc);
-      });
-      function syncGoogleCb() {
-        const u = IntishaarAuth.getUser();
-        if (u) {
-          document.getElementById('cbContactName').value = u.name;
-          if (!document.getElementById('cbEmail').value) document.getElementById('cbEmail').value = u.email;
+        $('prevStepBtn').disabled = state.step === 1;
+        $('nextStepBtn').hidden = state.step === 5;
+        if (focus) {
+          document.querySelector(`.pane[data-pane="${state.step}"] h2`).focus({ preventScroll: true });
+          const top = $('wizardTabs').getBoundingClientRect().top;
+          if (top < 70 || top > innerHeight * 0.6) scrollBy({ top: top - 110, behavior: IntishaarUI.REDUCED ? 'auto' : 'smooth' });
         }
       }
-      document.getElementById('cbGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Brand / Advertiser', 'signin'));
-      window.addEventListener('intishaar:authchange', syncGoogleCb);
-      syncGoogleCb();
-      recalc();
+      document.querySelectorAll('#wizardTabs button').forEach((b) => b.addEventListener('click', () => show(+b.dataset.step, true)));
+      $('prevStepBtn').addEventListener('click', () => show(state.step - 1, true));
+      $('nextStepBtn').addEventListener('click', () => show(state.step + 1, true));
 
-      // Launch -> saves to IntishaarStore & opens Brand Portal!
-      document.getElementById('launchCampaignBtn').addEventListener('click', () => {
-        const brandName = document.getElementById('cbBrandName').value.trim() || 'New Brand';
-        const created = IntishaarStore.addCampaign({
-          brand_name: brandName,
-          title: document.getElementById('cbCampaignTitle').value.trim() || `${brandName} Campaign`,
-          tagline: document.getElementById('cbTagline').value.trim(),
+      function renderZones() {
+        $('zoneChips').innerHTML = ZONES.map((z, i) => { const on = state.zones.includes(z); return `<button type="button" class="zone" data-i="${i}" aria-pressed="${on}">${IntishaarUI.icon(on ? 'check' : 'plus')}${IntishaarI18n.esc(tr(z))}</button>`; }).join('');
+      }
+      $('zoneChips').addEventListener('click', (e) => {
+        const b = e.target.closest('.zone');
+        if (!b) return;
+        const z = ZONES[b.dataset.i], on = state.zones.includes(z);
+        if (on && state.zones.length === 1) { IntishaarUI.toast(t('Keep at least one zone.', 'اختر منطقة واحدة على الأقل.')); return; }
+        state.zones = ZONES.filter((x) => (x === z ? !on : state.zones.includes(x)));
+        const i = b.dataset.i;
+        renderZones();
+        $('zoneChips').querySelector(`[data-i="${i}"]`).focus();
+        recalc();
+      });
+
+      $('swatches').innerHTML = PAIRS.map(([a, b]) => `<button type="button" style="--a:${a};--b:${b}" data-a="${a}" data-b="${b}" aria-label="${a} ${b}"></button>`).join('');
+      $('swatches').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { $('cbPrimaryColor').value = b.dataset.a; $('cbAccentColor').value = b.dataset.b; recalc(); } });
+
+      function recalc() {
+        const f = $('formatOptions').querySelector('[aria-checked="true"]').dataset;
+        const cars = +$('cbCars').value, months = +$('cbMonths').value;
+        ['cbCars', 'cbMonths'].forEach((id) => { const r = $(id); r.style.setProperty('--p', `${((r.value - r.min) / (r.max - r.min)) * 100}%`); $(`${id}Val`).textContent = r.value; });
+        const airport = $('cbAddAirport').checked;
+        const total = cars * months * +f.rate + ($('cbAddBle').checked ? 600 * months : 0) + (airport ? 1200 * months : 0) + ($('cbAddSwarm').checked ? 850 : 0) + ($('cbAddGis').checked ? 950 : 0);
+        const views = cars * months * +f.imp + (airport ? 350000 * months : 0);
+        Object.assign(state, { cars, months, total, views, cpm: +(total / (views / 1000)).toFixed(2), coverage: f.cov, format: f.format });
+        $('sumFormat').textContent = tr(f.format);
+        $('sumFleet').textContent = t(`${cars} cars, ${months} ${months === 1 ? 'month' : 'months'}`, `${cars} سيارة، ${months === 1 ? 'شهر واحد' : months === 2 ? 'شهران' : months < 11 ? `${months} أشهر` : `${months} شهراً`}`);
+        $('sumZones').textContent = state.zones.length === ZONES.length ? t('All zones', 'كل المناطق') : state.zones.length > 2 ? t(`${state.zones.length} zones`, `${state.zones.length} مناطق`) : state.zones.map(tr).join(t(', ', '، '));
+        $('sumImp').textContent = views >= 1e6 ? `${(views / 1e6).toFixed(1)}${t('M', ' مليون')}` : `${Math.round(views / 1e3)}${t('K', ' ألف')}`;
+        $('sumCpm').innerHTML = `<bdi dir="ltr">$${state.cpm.toFixed(2)}</bdi>`;
+        $('sumTotal').textContent = `$${num(total)}`;
+        car.set({ coverage: f.cov, led: !!f.led, primary: $('cbPrimaryColor').value, accent: $('cbAccentColor').value, brand: $('cbBrandName').value.trim(), tagline: $('cbTagline').value.trim() });
+      }
+      ['cbCars', 'cbMonths', 'cbAddBle', 'cbAddAirport', 'cbAddSwarm', 'cbAddGis', 'cbBrandName', 'cbTagline', 'cbPrimaryColor', 'cbAccentColor'].forEach((id) => $(id).addEventListener('input', recalc));
+
+      function prefill() {
+        const u = IntishaarAuth.getUser();
+        if (u) { $('cbContactName').value = u.name; if (!$('cbEmail').value) $('cbEmail').value = u.email; }
+      }
+      addEventListener('intishaar:authchange', prefill);
+
+      $('launchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const brand = $('cbBrandName').value.trim() || t('New brand', 'علامة جديدة');
+        const camp = IntishaarStore.addCampaign({
+          brand_name: brand,
+          title: $('cbCampaignTitle').value.trim() || t(`${brand} campaign`, `حملة ${brand}`),
+          tagline: $('cbTagline').value.trim(),
+          objective: $('cbObjective').value,
+          sector: $('cbSector').value,
+          start_date: $('cbStartDate').value,
           format: state.format,
           coverage: state.coverage,
           packageName: state.cars >= 60 ? 'Diamond Campaign' : state.cars >= 30 ? 'Golden Campaign' : 'Starter Fleet',
           cars_num: state.cars,
           months: state.months,
           area: state.zones,
-          daily_cap: +document.getElementById('cbDailyCap').value || 35000,
-          budget_usd: state.totalBudget,
+          daily_cap: +$('cbDailyCap').value || 35000,
+          budget_usd: state.total,
           cpm: state.cpm,
-          ble_retargeting: document.getElementById('cbAddBle').checked,
-          airport_screens: document.getElementById('cbAddAirport').checked,
-          swarm_enabled: document.getElementById('cbAddSwarm').checked,
-          primaryColor: document.getElementById('cbPrimaryColor').value,
-          accentColor: document.getElementById('cbAccentColor').value,
+          ble_retargeting: $('cbAddBle').checked,
+          airport_screens: $('cbAddAirport').checked,
+          swarm_enabled: $('cbAddSwarm').checked,
+          primaryColor: $('cbPrimaryColor').value,
+          accentColor: $('cbAccentColor').value,
         });
-        IntishaarUI.toast(`Campaign ${created.camp_id} launched! Opening Live Brand Portal...`);
-        setTimeout(() => {
-          window.location.href = `brand-portal.html?camp=${encodeURIComponent(created.camp_id)}`;
-        }, 700);
+        IntishaarUI.toast(t(`${camp.camp_id} is live. Opening the brand portal.`, `انطلقت الحملة ${camp.camp_id}. جارٍ فتح بوابة الشركات.`));
+        setTimeout(() => { location.href = `brand-portal.html?camp=${encodeURIComponent(camp.camp_id)}`; }, 900);
       });
+      $('emailPlanBtn').addEventListener('click', () => {
+        if (!$('launchForm').reportValidity()) return;
+        const v = (id) => $(id).value.trim();
+        IntishaarUI.sendInquiry(t('Campaign plan', 'خطة حملة إعلانية'), { type: 'Campaign plan', name: v('cbContactName'), email: v('cbEmail') }, [
+          [t('Name', 'الاسم'), v('cbContactName')], [t('Email', 'البريد'), v('cbEmail')], [t('Phone', 'الهاتف'), v('cbPhone')], [t('Brand', 'العلامة'), v('cbBrandName')],
+          [t('Format', 'التغليف'), tr(state.format)], [t('Fleet', 'الأسطول'), $('sumFleet').textContent], [t('Zones', 'المناطق'), state.zones.map(tr).join(t(', ', '، '))], [t('Start', 'البدء'), v('cbStartDate')], [t('Estimated total', 'الإجمالي التقديري'), `$${num(state.total)}`]]);
+      });
+
+      addEventListener('intishaar:langchange', () => { renderZones(); recalc(); });
+      renderZones();
+      prefill();
+      show(1);
+      const cov = params.get('cov') || (plan && plan[2]);
+      if (params.get('format') === 'digital') formats.pick((o) => o.dataset.led);
+      else if (cov) formats.pick((o) => o.dataset.cov === cov);
+      recalc();
     })();
   </script>
 </body>

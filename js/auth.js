@@ -1,169 +1,123 @@
 /* ==========================================================================
-   INTISHAAR GOOGLE ACCOUNT AUTH MODULE
-   - Production-ready hook for Google Identity Services (OAuth 2.0 / Firebase)
-     via window.INTISHAAR_GOOGLE_CLIENT_ID
-   - Seamless interactive Google Account Registration & Sign-In Dialog for
-     prototype testing (persists across all pages in localStorage)
+   INTISHAAR GOOGLE ACCOUNT MODULE
+   Set window.INTISHAAR_GOOGLE_CLIENT_ID (before this file loads) to turn on
+   real Google Identity Services sign-in. Without it, visitors can still save a
+   profile; the dialog says plainly that it stays on their own device.
    ========================================================================== */
-
 window.IntishaarAuth = (() => {
+  const { t, esc } = IntishaarI18n;
   const USER_KEY = 'intishaar_google_user_v1';
   const WAITLIST_KEY = 'intishaar_app_waitlist_v1';
+  const CLIENT_ID = window.INTISHAAR_GOOGLE_CLIENT_ID || '';
 
-  const GOOGLE_G_SVG = `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`;
+  const G = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.490 12.270c0-.79-.07-1.540-.2-2.270H12v4.510h6.470c-.29 1.480-1.140 2.730-2.400 3.580v3h3.860c2.260-2.090 3.560-5.170 3.560-8.820z"/><path fill="#34A853" d="M12 24c3.240 0 5.950-1.080 7.930-2.910l-3.860-3c-1.080.72-2.450 1.160-4.070 1.160-3.130 0-5.780-2.110-6.730-4.960H1.290v3.090C3.260 21.300 7.310 24 12 24z"/><path fill="#FBBC05" d="M5.270 14.290c-.25-.72-.38-1.490-.38-2.290s.14-1.570.38-2.290V6.620H1.290C.47 8.240 0 10.060 0 12s.47 3.760 1.290 5.380l3.980-3.090z"/><path fill="#EA4335" d="M12 4.750c1.770 0 3.350.61 4.600 1.800l3.420-3.420C17.950 1.190 15.240 0 12 0 7.310 0 3.260 2.700 1.290 6.620l3.980 3.090c.95-2.850 3.600-4.960 6.730-4.960z"/></svg>';
 
   function getUser() {
     try {
-      const raw = localStorage.getItem(USER_KEY);
-      return raw ? JSON.parse(raw) : null;
+      const u = JSON.parse(localStorage.getItem(USER_KEY));
+      return u && typeof u.name === 'string' && u.name ? u : null;
     } catch { return null; }
   }
-
   function setUser(user) {
     try {
       if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
       else localStorage.removeItem(USER_KEY);
-    } catch {}
+    } catch { /* private mode */ }
     window.dispatchEvent(new CustomEvent('intishaar:authchange', { detail: { user } }));
   }
-
   function signOut() {
     setUser(null);
-    if (window.IntishaarUI) IntishaarUI.toast('Signed out of your Google account.');
+    window.google?.accounts?.id?.disableAutoSelect();
+    IntishaarUI.toast(t('You are signed out.', 'تم تسجيل خروجك.'));
+  }
+  const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((s) => [...s][0].toUpperCase()).join('');
+
+  function decodeJwt(token) {
+    const b = atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, (c) => c.charCodeAt(0))));
+  }
+  function loadGoogle() {
+    return new Promise((resolve, reject) => {
+      if (window.google?.accounts?.id) { resolve(); return; }
+      const s = Object.assign(document.createElement('script'), { src: 'https://accounts.google.com/gsi/client', async: true, onload: resolve, onerror: reject });
+      document.head.appendChild(s);
+    });
   }
 
-  function initials(name) {
-    return (name || 'U').trim().split(/\s+/).slice(0, 2).map((s) => s[0].toUpperCase()).join('');
-  }
-
-  function openAuthModal(defaultRole = 'Brand / Advertiser', purpose = 'signin') {
-    let existing = document.getElementById('googleAuthModal');
-    if (existing) existing.remove();
-
-    let selectedRole = defaultRole;
-    const isWaitlist = purpose === 'waitlist';
-
+  /** open('Brand / Advertiser' | 'Driver / Collector' | 'GIS Enterprise', 'signin' | 'waitlist') */
+  function open(role = 'Brand / Advertiser', purpose = 'signin') {
+    document.getElementById('googleAuthModal')?.remove();
+    const waitlist = purpose === 'waitlist';
+    let selected = role;
+    const roles = [
+      ['Brand / Advertiser', t('Brand', 'شركة')],
+      ['Driver / Collector', t('Driver', 'سائق')],
+      ['GIS Enterprise', t('GIS client', 'عميل GIS')],
+    ];
     const modal = document.createElement('div');
     modal.id = 'googleAuthModal';
-    modal.className = 'modal-backdrop';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
+    modal.className = 'modal';
+    modal.hidden = true;
     modal.innerHTML = `
-      <div class="g-modal-box">
-        <button type="button" class="modal-close" id="closeGAuth" aria-label="Close">&times;</button>
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-          ${GOOGLE_G_SVG}
-          <span style="font-size: 0.82rem; font-weight: 800; color: var(--md-on-surface-variant);">Sign in with Google &bull; Intishaar</span>
-        </div>
-        <h3 style="font-size: 1.42rem; color: var(--navy); margin-bottom: 6px;">
-          ${isWaitlist ? 'Reserve Early Access With Google' : 'Continue With Your Google Account'}
-        </h3>
-        <p style="font-size: 0.86rem; color: var(--md-on-surface-variant); margin-bottom: 14px;">
-          ${isWaitlist
-            ? 'Get notified the moment the Intishaar iOS & Android app launches on the App Store and Google Play.'
-            : 'One-click registration for Brands, Drivers, and GIS Enterprise teams — synced across your Intishaar portals.'}
-        </p>
-
-        <div style="font-size: 0.76rem; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em;">1. Select Account Role</div>
-        <div class="role-pill-row" id="gRoleRow">
-          <button type="button" class="role-pill ${selectedRole === 'Brand / Advertiser' ? 'active' : ''}" data-role="Brand / Advertiser">Brand / Agency</button>
-          <button type="button" class="role-pill ${selectedRole === 'Driver / Collector' ? 'active' : ''}" data-role="Driver / Collector">Driver / Agent</button>
-          <button type="button" class="role-pill ${selectedRole === 'GIS Enterprise' ? 'active' : ''}" data-role="GIS Enterprise">GIS Enterprise</button>
-        </div>
-
-        <div style="font-size: 0.76rem; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">2. Choose a Google Account</div>
-        <button type="button" class="g-account-card" data-gname="Abdelrhman Rayis" data-gemail="abdelrhman.rayis@gmail.com">
-          <span class="user-avatar">AR</span>
-          <div>
-            <strong>Abdelrhman Rayis</strong>
-            <small>abdelrhman.rayis@gmail.com &bull; Verified Google Account</small>
-          </div>
-        </button>
-
-        <div style="text-align: center; font-size: 0.76rem; color: var(--md-on-surface-variant); margin: 12px 0; font-weight: 700;">— OR USE ANOTHER GOOGLE ACCOUNT —</div>
-
-        <form id="customGoogleForm" style="display: flex; flex-direction: column; gap: 10px;">
-          <div class="field">
-            <input type="text" id="gCustomName" placeholder="Full Name" required />
-          </div>
-          <div class="field">
-            <input type="email" id="gCustomEmail" placeholder="yourname@gmail.com" required />
-          </div>
-          <button type="submit" class="btn btn-navy btn-full" style="margin-top: 4px;">
-            ${GOOGLE_G_SVG}
-            <span>${isWaitlist ? 'Join App Early Access' : 'Continue with Google'}</span>
-          </button>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+        <button type="button" class="modal-x" data-close aria-label="${t('Close', 'إغلاق')}">${IntishaarUI.icon('cross')}</button>
+        <h2 id="gTitle">${waitlist ? t('Get early access to the app', 'احجز وصولك المبكر للتطبيق') : t('Sign in to Intishaar', 'الدخول إلى إنتشار')}</h2>
+        <p>${waitlist
+          ? t('Save your place for the iOS and Android launch.', 'احجز مكانك لإطلاق التطبيق على iOS وأندرويد.')
+          : t('One profile for the campaign builder, brand portal and driver app.', 'حساب واحد لتصميم الحملات وبوابة الشركات وتطبيق السائق.')}</p>
+        <fieldset class="roles"><legend>${t('I am a', 'أنا')}</legend>
+          ${roles.map(([v, label]) => `<label><input type="radio" name="gRole" value="${v}" ${v === role ? 'checked' : ''}/><span>${label}</span></label>`).join('')}
+        </fieldset>
+        ${CLIENT_ID ? `<div id="gsiButton" class="gsi"></div><p class="or"><span>${t('or', 'أو')}</span></p>` : ''}
+        <form id="gForm">
+          <div class="field"><label for="gName">${t('Full name', 'الاسم الكامل')}</label><input id="gName" autocomplete="name" required maxlength="80" /></div>
+          <div class="field"><label for="gEmail">${t('Google account email', 'بريد حساب Google')}</label><input id="gEmail" type="email" dir="ltr" autocomplete="email" required placeholder="name@gmail.com" /></div>
+          <button type="submit" class="btn btn-navy btn-block">${waitlist ? t('Reserve my place', 'احجز مكاني') : t('Continue', 'متابعة')}</button>
         </form>
-
-        <p style="font-size: 0.72rem; color: var(--md-on-surface-variant); margin-top: 14px; text-align: center;">
-          OAuth 2.0 ready (<code>Google Identity Services / Firebase Auth</code>). Drop in your Google Client ID in <code>js/auth.js</code> for live production SSO.
-        </p>
-      </div>
-    `;
-
+        <p class="fine">${t('We never ask for your Google password. These details stay in this browser until you send us a request.', 'لن نطلب كلمة مرور Google أبداً. تبقى هذه البيانات في متصفحك إلى أن ترسل لنا طلباً.')}</p>
+      </div>`;
     document.body.appendChild(modal);
 
-    const close = () => modal.remove();
-    modal.querySelector('#closeGAuth').addEventListener('click', close);
-    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
-
-    modal.querySelectorAll('#gRoleRow .role-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        modal.querySelectorAll('#gRoleRow .role-pill').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedRole = btn.dataset.role;
-      });
-    });
-
-    function completeLogin(name, email) {
-      const user = {
-        uid: 'google_' + Date.now(),
-        provider: 'google.com',
-        name,
-        email,
-        initials: initials(name),
-        role: selectedRole,
-        signedInAt: new Date().toISOString(),
-      };
-      setUser(user);
-      if (isWaitlist) {
+    function complete(name, email, extra = {}) {
+      setUser({ uid: 'local_' + Date.now(), provider: 'local', name, email, initials: initials(name), role: selected, signedInAt: new Date().toISOString(), ...extra });
+      if (waitlist) {
         try {
           const list = JSON.parse(localStorage.getItem(WAITLIST_KEY) || '[]');
-          list.unshift({ email, name, role: selectedRole, date: new Date().toISOString() });
+          list.unshift({ email, name, role: selected, date: new Date().toISOString() });
           localStorage.setItem(WAITLIST_KEY, JSON.stringify(list));
-        } catch {}
+        } catch { /* private mode */ }
       }
-      // Also sync driver name if driver role
-      if (selectedRole === 'Driver / Collector' && window.IntishaarStore) {
-        IntishaarStore.updateDriver({ full_name: name });
-      }
-      close();
-      if (window.IntishaarUI) {
-        IntishaarUI.toast(
-          isWaitlist
-            ? `Early Access reserved for ${email}! We'll notify you on App Store & Google Play launch.`
-            : `Signed in with Google as ${name} (${selectedRole})`
-        );
+      if (selected === 'Driver / Collector') IntishaarStore.updateDriver({ full_name: name });
+      IntishaarUI.closeDialog();
+      if (waitlist) {
+        IntishaarUI.sendInquiry(t('App early access', 'الوصول المبكر للتطبيق'), { type: 'App waitlist', name, email, role: selected },
+          [[t('Name', 'الاسم'), name], [t('Email', 'البريد'), email], [t('Role', 'الصفة'), IntishaarI18n.tr(selected)]]);
+      } else {
+        IntishaarUI.toast(t(`Welcome, ${name}.`, `أهلاً بك، ${name}.`));
       }
     }
 
-    modal.querySelectorAll('.g-account-card').forEach((card) => {
-      card.addEventListener('click', () => completeLogin(card.dataset.gname, card.dataset.gemail));
-    });
-
-    modal.querySelector('#customGoogleForm').addEventListener('submit', (e) => {
+    modal.querySelectorAll('[name="gRole"]').forEach((r) => r.addEventListener('change', () => { selected = r.value; }));
+    modal.querySelector('#gForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      completeLogin(
-        modal.querySelector('#gCustomName').value.trim(),
-        modal.querySelector('#gCustomEmail').value.trim()
-      );
+      const name = modal.querySelector('#gName').value.trim();
+      if (name) complete(name, modal.querySelector('#gEmail').value.trim());
     });
+    if (CLIENT_ID) {
+      loadGoogle().then(() => {
+        google.accounts.id.initialize({
+          client_id: CLIENT_ID,
+          callback: ({ credential }) => {
+            const p = decodeJwt(credential);
+            complete(p.name || p.email, p.email, { uid: 'google_' + p.sub, provider: 'google.com' });
+          },
+        });
+        google.accounts.id.renderButton(modal.querySelector('#gsiButton'), { theme: 'outline', size: 'large', shape: 'pill', width: 320, locale: t('en', 'ar') });
+      }).catch(() => { modal.querySelector('#gsiButton').textContent = t('Google sign-in could not load. Use the form below.', 'تعذّر تحميل الدخول عبر Google. استخدم النموذج أدناه.'); });
+    }
+    IntishaarUI.openDialog(modal, { onClose: () => modal.remove() });
+    modal.querySelector('#gName').focus();
   }
 
-  return {
-    GOOGLE_G_SVG,
-    getUser,
-    signOut,
-    openAuthModal,
-  };
+  return { G, GOOGLE_G_SVG: G, getUser, signOut, open, openAuthModal: open, esc };
 })();

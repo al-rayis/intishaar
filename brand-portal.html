@@ -2,425 +2,254 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brand Portal (Ad Dash 2.0) | Intishaar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand portal: live campaign map and reporting | Intishaar</title>
+  <meta name="title-ar" content="بوابة الشركات: خريطة الحملة المباشرة والتقارير | إنتشار" />
+  <meta name="description" content="Follow your vehicles on a live map of Khartoum, launch an event swarm, compare exposed and control areas, and export the data." />
+  <meta name="theme-color" content="#081327" />
+  <link rel="canonical" href="https://intishaar.com/brand-portal.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Intishaar" />
+  <meta property="og:title" content="Brand portal: live campaign map and reporting | Intishaar" />
+  <meta property="og:description" content="Follow your vehicles on a live map of Khartoum, launch an event swarm, compare exposed and control areas, and export the data." />
+  <meta property="og:url" content="https://intishaar.com/brand-portal.html" />
+  <meta property="og:image" content="https://intishaar.com/assets/hero-car.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/main.css" />
+  <script>
+    (() => {
+      let l = new URLSearchParams(location.search).get('lang');
+      try { if (l === 'ar' || l === 'en') localStorage.setItem('intishaar_lang', l); else l = localStorage.getItem('intishaar_lang'); } catch {}
+      if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    })();
+  </script>
 </head>
-<body data-page="brand-portal">
+<body data-page="portal">
   <header id="siteHeader"></header>
-
-  <main class="portal-shell">
-    <div class="portal-grid">
-      <!-- SIDEBAR: CAMPAIGNS LIST -->
-      <aside class="portal-sidebar">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="eyebrow gold" style="margin: 0;" data-en="BRAND CAMPAIGNS" data-ar="حملات الشركات">BRAND CAMPAIGNS</span>
-          <a href="campaign-builder.html" class="btn btn-gold btn-sm" data-en="+ New" data-ar="+ حملة">+ New</a>
-        </div>
-        <div id="campaignSidebarList" style="display: flex; flex-direction: column; gap: 10px;"></div>
-
-        <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid var(--dark-border); font-size: 0.78rem; color: rgba(255,255,255,0.62);">
-          <strong style="color: var(--gold); display: block; margin-bottom: 4px;">Database Engine</strong>
-          Powered by <code>intishaar_db</code> schema (<code>brand</code>, <code>campaign</code>, <code>car</code>, <code>driver</code>, <code>location</code>) + BLE D15N telemetry.
-        </div>
+  <main id="main" class="portal">
+    <div class="pgrid">
+      <aside class="pside" aria-label="Campaigns" data-ar-label="الحملات">
+        <div class="pside-h"><h2 data-ar="حملاتك">Your campaigns</h2><a href="campaign-builder.html" class="btn btn-gold btn-sm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ar="جديدة">New</span></a></div>
+        <div class="camps" id="camps"></div>
+        <p class="pnote" data-ar="هذه بوابة تجريبية. تُحفظ الحملات التي تنشئها في متصفحك فقط، والأسطول والأرقام محاكاة.">This is a demo portal. Campaigns you create are saved in this browser only, and the fleet and figures are simulated.</p>
       </aside>
 
-      <!-- MAIN ANALYTICS WORKSPACE -->
-      <section class="portal-main">
-        <div class="portal-header-bar">
+      <div class="pmain">
+        <header class="phead">
           <div>
-            <span class="badge-pill" id="activeCampBadge" style="margin-bottom: 6px;">CMP-101 • Active</span>
-            <h1 id="activeCampTitle" style="font-size: 1.7rem; font-weight: 900; line-height: 1.2;">Sudatel 5G Launch</h1>
-            <p id="activeCampSub" style="font-size: 0.88rem; color: rgba(255,255,255,0.72);">Khartoum Diamond Airport &amp; City Blitz • 360° Full Wrap + Digital Top</p>
+            <div class="pmeta"><span class="status" id="cStatus"></span><span class="demo" data-ar="بيانات تجريبية">Demo data</span></div>
+            <h1 id="cName"></h1>
+            <p id="cSub"></p>
           </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" id="swarmTriggerBtn" class="btn btn-gold btn-sm" data-en="Trigger Event Swarm" data-ar="إطلاق موكب (Swarm)">Trigger Event Swarm</button>
-            <button type="button" id="exportCsvBtn" class="btn btn-outline-light btn-sm" data-en="Export CSV Report" data-ar="تصدير تقرير CSV">Export CSV Report</button>
+          <div class="btns">
+            <button type="button" class="btn btn-gold btn-sm" id="swarmBtn" aria-pressed="false"></button>
+            <button type="button" class="btn btn-line btn-sm" id="csvBtn"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ar="تنزيل CSV">Export CSV</span></button>
+          </div>
+        </header>
+
+        <dl class="kpis num">
+          <div class="kpi"><dt data-ar="المشاهدات الموثقة">Verified views</dt><dd id="kImp"></dd><small data-ar="آخر 14 يوماً">Last 14 days</small><svg class="spark" id="sImp" aria-hidden="true"></svg></div>
+          <div class="kpi"><dt data-ar="سيارات على الطريق">Cars on the road</dt><dd id="kFleet"></dd><svg class="spark" id="sFleet" aria-hidden="true"></svg></div>
+          <div class="kpi"><dt data-ar="المسافة المسجلة">Distance tracked</dt><dd id="kKm"></dd><svg class="spark" id="sKm" aria-hidden="true"></svg></div>
+          <div class="kpi"><dt data-ar="تكلفة الألف ظهور">Cost per thousand</dt><dd id="kCpm" dir="ltr" style="text-align:start"></dd><small id="kBudget"></small></div>
+        </dl>
+
+        <div class="prow">
+          <section class="dk pmap" aria-labelledby="mapH">
+            <div class="pmap-h">
+              <h2 id="mapH" data-ar="الأسطول الآن">Fleet right now</h2>
+              <div class="seg" id="modes" aria-label="Map view" data-ar-label="عرض الخريطة">
+                <button type="button" data-m="routes" aria-checked="true" data-ar="المسارات">Routes</button>
+                <button type="button" data-m="heatmap" aria-checked="false" data-ar="الكثافة">Heatmap</button>
+                <button type="button" data-m="ble" aria-checked="false" data-ar="نطاقات BLE">BLE zones</button>
+              </div>
+            </div>
+            <div class="map" id="pMap"></div>
+            <div class="pmap-f">
+              <div class="leg" id="pLeg" aria-live="polite"></div>
+              <button type="button" class="btn btn-line btn-sm" id="pauseBtn"></button>
+            </div>
+          </section>
+
+          <div class="pcol">
+            <section class="dk" aria-labelledby="vH">
+              <div class="insp-h"><h2 id="vH" data-ar="المركبة المختارة">Selected vehicle</h2>
+                <div class="btns" style="gap:8px"><button type="button" class="sqb" id="vPrev" aria-label="Previous vehicle" data-ar-label="المركبة السابقة"><svg class="i i-dir" style="rotate:180deg" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="sqb" id="vNext" aria-label="Next vehicle" data-ar-label="المركبة التالية"><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+              </div>
+              <div class="insp-d"><span class="avatar" id="vAv" aria-hidden="true"></span><div><strong id="vName"></strong><br /><span class="small" style="color:var(--on-night-2)" id="vId"></span></div></div>
+              <dl class="kv num">
+                <div><dt data-ar="أقرب منطقة">Nearest zone</dt><dd id="vZone"></dd></div>
+                <div><dt data-ar="السرعة">Speed</dt><dd id="vSpeed"></dd></div>
+                <div><dt data-ar="حساس BLE">BLE beacon</dt><dd style="color:var(--mint)" id="vBle"></dd></div>
+                <div><dt data-ar="مشاهدات اليوم">Views today</dt><dd id="vImp"></dd></div>
+              </dl>
+            </section>
+            <section class="dk" aria-labelledby="lH">
+              <h2 id="lH" data-ar="أثر الحملة">Campaign lift</h2>
+              <p class="small" style="color:var(--on-night-2)" data-ar="المناطق التي مرت بها السيارات مقارنة بمناطق لم تمر بها.">Areas the cars passed through, compared with areas they did not.</p>
+              <div class="lift num">
+                <div><div class="lift-t"><span data-ar="الموقع ورمز QR">Website and QR</span><strong id="lWeb" dir="ltr"></strong></div><div class="lift-b"><i id="lWebB"></i></div></div>
+                <div><div class="lift-t"><span data-ar="زيارات المتاجر">Store visits</span><strong id="lFoot" dir="ltr"></strong></div><div class="lift-b"><i id="lFootB"></i></div></div>
+                <div><div class="lift-t"><span data-ar="تثبيت التطبيق">App installs</span><strong id="lApp" dir="ltr"></strong></div><div class="lift-b"><i id="lAppB"></i></div></div>
+              </div>
+            </section>
           </div>
         </div>
 
-        <!-- KPI STRIP -->
-        <div class="kpi-strip">
-          <div class="dark-kpi">
-            <span data-en="VERIFIED IMPRESSIONS" data-ar="المشاهدات الموثقة">VERIFIED IMPRESSIONS</span>
-            <strong id="bpImp">1,842,600</strong>
-            <em>+18.4% vs. pacing</em>
-          </div>
-          <div class="dark-kpi">
-            <span data-en="ACTIVE WRAPPED FLEET" data-ar="السيارات النشطة">ACTIVE WRAPPED FLEET</span>
-            <strong id="bpFleet">58 / 60</strong>
-            <em>BLE D15N 100% verified</em>
-          </div>
-          <div class="dark-kpi">
-            <span data-en="GPS DISTANCE TRACKED" data-ar="المسافة المقطوعة">GPS DISTANCE TRACKED</span>
-            <strong id="bpKm">41,280 km</strong>
-            <em id="bpCap">Daily Cap: 55,000</em>
-          </div>
-          <div class="dark-kpi">
-            <span data-en="VERIFIED CPM / BUDGET" data-ar="التكلفة لكل ألف ظهور">VERIFIED CPM / BUDGET</span>
-            <strong id="bpCpm">$1.56</strong>
-            <em id="bpBudget">$28,800 total</em>
-          </div>
-        </div>
-
-        <!-- LIVE GPS MAP + TELEMETRY INSPECTOR -->
-        <div class="portal-map-grid">
-          <div class="dark-panel">
-            <div class="panel-head">
-              <div>
-                <h2 style="font-size: 1.08rem; font-weight: 800;" data-en="Real-Time GPS Route, Heatmap &amp; Swarm Map" data-ar="خريطة المسارات المباشرة والخرائط الحرارية">Real-Time GPS Route, Heatmap &amp; Swarm Map</h2>
-                <small style="color: rgba(255,255,255,0.62);" data-en="Click any glowing vehicle dot to inspect its live driver &amp; BLE beacon telemetry" data-ar="اضغط على أي سيارة متحركة لعرض بيانات السائق وجهاز BLE">Click any glowing vehicle dot to inspect its live driver &amp; BLE beacon telemetry</small>
-              </div>
-              <div class="dash-tabs" id="bpViewTabs">
-                <button class="dash-tab active" data-mode="routes" type="button" data-en="Live Routes" data-ar="المسارات">Live Routes</button>
-                <button class="dash-tab" data-mode="heatmap" type="button" data-en="Heatmaps" data-ar="الحرارية">Heatmaps</button>
-                <button class="dash-tab" data-mode="ble" type="button" data-en="BLE Zones" data-ar="نطاقات BLE">BLE Zones</button>
-              </div>
-            </div>
-
-            <canvas id="bpCanvas" width="800" height="430" style="width: 100%; height: auto; border-radius: 12px; background: #071122; cursor: pointer;"></canvas>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: rgba(255,255,255,0.72);">
-              <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-                <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FDC632;margin-inline-end:5px;"></i>Wrapped Vehicle</span>
-                <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#38BDF8;margin-inline-end:5px;"></i>Geofence Zone</span>
-                <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#E62472;margin-inline-end:5px;"></i>High-Impression Heatmap</span>
-                <span id="swarmStatusBadge" style="color: var(--gold); font-weight: 800;"></span>
-              </div>
-              <button type="button" id="togglePauseBtn" class="btn btn-outline-light btn-sm" style="padding: 5px 12px; font-size: 0.75rem;">Pause Live Feed</button>
-            </div>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 18px;">
-            <!-- CLICKED VEHICLE INSPECTOR -->
-            <div class="dark-panel">
-              <h3 style="font-size: 0.98rem; margin-bottom: 10px; color: var(--gold);" data-en="Live Vehicle Telemetry Inspector" data-ar="بيانات المركبة المحددة">Live Vehicle Telemetry Inspector</h3>
-              <div class="vehicle-inspector" id="vehicleInspector">
-                <div class="vi-row"><span>Vehicle ID</span><strong id="viId">CAR-014 (KH-48219)</strong></div>
-                <div class="vi-row"><span>Driver</span><strong id="viDriver">Ahmed Mansour</strong></div>
-                <div class="vi-row"><span>Current Zone</span><strong id="viZone">Khartoum Airport Rd</strong></div>
-                <div class="vi-row"><span>Velocity</span><strong id="viSpeed">38 km/h (High Dwell)</strong></div>
-                <div class="vi-row"><span>BLE Beacon</span><strong style="color: #34D399;">D15N-8842A • Verified ✓</strong></div>
-                <div class="vi-row"><span>Today's Impressions</span><strong id="viImp">1,420 views</strong></div>
-              </div>
-              <div style="font-size: 0.78rem; color: rgba(255,255,255,0.68);">
-                <strong style="color: var(--white);">Active Geofences:</strong> <span id="activeZonesText">Khartoum Airport, Nile St / CBD, Kafouri</span>
-              </div>
-            </div>
-
-            <!-- EXPOSED VS CONTROL ATTRIBUTION -->
-            <div class="dark-panel">
-              <h3 style="font-size: 0.98rem; margin-bottom: 6px;" data-en="Exposed vs. Control Attribution Lift" data-ar="قياس أثر الحملة مقارنة بالمجموعة الضابطة">Exposed vs. Control Attribution Lift</h3>
-              <p style="font-size: 0.78rem; color: rgba(255,255,255,0.62);">Measured via GPS sight-line exposure &amp; BLE D15N proximity matching.</p>
-              <div class="lift-bars">
-                <div>
-                  <div class="lift-item-head"><span>Website &amp; QR Conversion Lift</span><strong id="liftWeb" style="color: var(--gold);">+34%</strong></div>
-                  <div class="lift-track"><div class="lift-fill" id="liftWebBar" style="width: 72%;"></div></div>
-                </div>
-                <div>
-                  <div class="lift-item-head"><span>Retail Store Foot-Traffic Lift</span><strong id="liftFoot" style="color: var(--gold);">+26%</strong></div>
-                  <div class="lift-track"><div class="lift-fill" id="liftFootBar" style="width: 60%;"></div></div>
-                </div>
-                <div>
-                  <div class="lift-item-head"><span>App Install &amp; Retargeting Lift</span><strong id="liftApp" style="color: var(--gold);">+41%</strong></div>
-                  <div class="lift-track"><div class="lift-fill" id="liftAppBar" style="width: 82%;"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7-DAY IMPRESSIONS CHART -->
-        <div class="dark-panel">
-          <div class="panel-head">
-            <h3 style="font-size: 1rem;" data-en="7-Day Verified Impression Velocity" data-ar="معدل المشاهدات الموثقة خلال 7 أيام">7-Day Verified Impression Velocity</h3>
-            <span style="font-size: 0.78rem; color: rgba(255,255,255,0.64);" data-en="Velocity-weighted (stop-and-go city dwell yields higher recall)" data-ar="مرجّح بكثافة المرور وأوقات الذروة">Velocity-weighted (stop-and-go city dwell yields higher recall)</span>
-          </div>
-          <svg id="dailyChart" viewBox="0 0 840 160" style="width: 100%; height: 160px;" aria-label="7-day impressions chart"></svg>
-        </div>
-      </section>
+        <section class="dk" aria-labelledby="dH">
+          <h2 id="dH" data-ar="المشاهدات في آخر 7 أيام">Views over the last 7 days</h2>
+          <p class="small" style="color:var(--on-night-2)" id="dSub"></p>
+          <svg class="daily num" id="daily" role="img"></svg>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer id="siteFooter"></footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/shared.js"></script>
+  <script src="js/map.js"></script>
   <script>
     (() => {
+      const { t, tr, num, esc, ltr, isAr } = IntishaarI18n;
+      const $ = (id) => document.getElementById(id);
       const campaigns = IntishaarStore.getCampaigns();
-      const params = new URLSearchParams(window.location.search);
-      let activeCamp = campaigns.find((c) => c.camp_id === params.get('camp')) || campaigns[0];
-      let viewMode = 'routes';
-      let swarmActive = window.location.hash === '#swarm-demo';
-      let paused = false;
-
-      const driverNames = ['Ahmed Mansour', 'Tariq Osman', 'Khalid Ibrahim', 'Omer Hassan', 'Yousif Ali', 'Mazin Farah', 'Sami Babiker', 'Nadir Taha', 'Mustafa Adam', 'Faisal Nur', 'Hossam Bakri', 'Waleed Sid'];
-      const routes = [
-        [{ x: 75, y: 350 }, { x: 250, y: 280 }, { x: 440, y: 220 }, { x: 660, y: 120 }],
-        [{ x: 60, y: 155 }, { x: 220, y: 170 }, { x: 390, y: 148 }, { x: 560, y: 188 }, { x: 730, y: 215 }],
-        [{ x: 180, y: 58 }, { x: 310, y: 120 }, { x: 470, y: 98 }, { x: 640, y: 78 }],
-        [{ x: 130, y: 380 }, { x: 350, y: 340 }, { x: 540, y: 305 }, { x: 710, y: 345 }],
-      ];
-      const zones = [
-        { x: 640, y: 125, r: 62, name: 'Khartoum Airport' },
-        { x: 375, y: 158, r: 68, name: 'Nile St / CBD' },
-        { x: 475, y: 96, r: 48, name: 'Kafouri & Bahri' },
-        { x: 505, y: 310, r: 56, name: 'Afra / Arkaweet' },
-        { x: 210, y: 295, r: 50, name: 'Exhibition Grounds' },
-      ];
-      const swarmTarget = { x: 210, y: 295, label: 'EVENT SWARM ZONE (SITEX)' };
-
+      let camp = campaigns.find((c) => c.camp_id === new URLSearchParams(location.search).get('camp')) || campaigns[0];
+      const DRIVERS = ['Ahmed Mansour', 'Tariq Osman', 'Khalid Ibrahim', 'Omer Hassan', 'Yousif Ali', 'Mazin Farah', 'Sami Babiker', 'Nadir Taha', 'Mustafa Adam', 'Faisal Nur', 'Hossam Bakri', 'Waleed Sid'];
       const vehicles = Array.from({ length: 16 }, (_, i) => ({
-        id: 'CAR-' + String(i + 101),
-        plate: 'KH-' + (41200 + i * 317),
-        driver: driverNames[i % driverNames.length],
-        routeIdx: i % routes.length,
-        t: (i * 0.17) % 1,
-        speed: 0.0012 + (i % 4) * 0.0004,
-        dir: i % 2 === 0 ? 1 : -1,
-        x: 300,
-        y: 200,
-        angle: (i / 16) * Math.PI * 2,
-        imp: 980 + i * 115,
+        id: `CAR-${101 + i}`, plate: `KH-${41200 + i * 317}`, driver: DRIVERS[i % DRIVERS.length], beacon: `D15N-${8842 + i * 13}`, imp: 980 + i * 115, kmh: 28 + (i % 5) * 5,
       }));
-      let selectedVehicle = vehicles[0];
+      const zonesOf = (c) => c.area || [];
+      const map = IntishaarMap.create($('pMap'), { vehicles, state: { zones: zonesOf(camp), swarm: location.hash === '#swarm-demo' }, onSelect: inspect });
+      IntishaarUI.radioGroup($('modes'), 'button', (b) => { map.set({ mode: b.dataset.m }); legend(); });
 
-      function renderSidebar() {
-        const list = document.getElementById('campaignSidebarList');
-        list.innerHTML = campaigns.map((c) => `
-          <button type="button" class="camp-list-item ${c.camp_id === activeCamp.camp_id ? 'active' : ''}" data-cid="${c.camp_id}">
-            <strong>${c.brand_name}</strong>
-            <small>${c.camp_id} • ${c.cars_num} cars • ${c.format}</small>
-          </button>
-        `).join('');
-        list.querySelectorAll('.camp-list-item').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeCamp = campaigns.find((c) => c.camp_id === btn.dataset.cid);
-            renderSidebar();
-            renderCampaignData();
-          });
-        });
+      /* Simulated daily series, stable per campaign */
+      const seed = (c) => [...c.camp_id].reduce((s, ch) => s + ch.charCodeAt(0), 0);
+      const series = (c, n, k) => Array.from({ length: n }, (_, i) => 0.74 + (i / n) * 0.2 + 0.09 * Math.sin(i * 1.7 + seed(c) + k) + 0.05 * Math.sin(i * 0.6 + k * 3));
+      function spark(el, vals, area) {
+        const w = 120, h = area ? 40 : 28, lo = Math.min(...vals), hi = Math.max(...vals);
+        const flip = isAr();
+        const pts = vals.map((v, i) => { const x = (i / (vals.length - 1)) * w; return [flip ? w - x : x, h - 3 - ((v - lo) / (hi - lo || 1)) * (h - 6)]; });
+        el.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        el.setAttribute('preserveAspectRatio', 'none');
+        const d = 'M' + pts.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L');
+        el.innerHTML = `${area ? `<path d="${d}L${pts[pts.length - 1][0]} ${h}L${pts[0][0]} ${h}Z" fill="#FDC632" opacity=".14"/>` : ''}<path d="${d}" fill="none" stroke="${area ? '#FDC632' : '#7CC8FF'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
       }
 
-      function renderCampaignData() {
-        document.getElementById('activeCampBadge').textContent = `${activeCamp.camp_id} • ${activeCamp.status}`;
-        document.getElementById('activeCampTitle').textContent = activeCamp.brand_name;
-        document.getElementById('activeCampSub').textContent = `${activeCamp.title} • ${activeCamp.format}`;
-        document.getElementById('bpImp').textContent = activeCamp.impressions.toLocaleString();
-        document.getElementById('bpFleet').textContent = `${Math.max(1, activeCamp.cars_num - 2)} / ${activeCamp.cars_num}`;
-        document.getElementById('bpKm').textContent = activeCamp.distance_km.toLocaleString() + ' km';
-        document.getElementById('bpCap').textContent = `Daily Cap: ${activeCamp.daily_cap.toLocaleString()}`;
-        document.getElementById('bpCpm').textContent = '$' + Number(activeCamp.cpm).toFixed(2);
-        document.getElementById('bpBudget').textContent = '$' + activeCamp.budget_usd.toLocaleString() + ' total';
-        document.getElementById('activeZonesText').textContent = (activeCamp.area || []).join(', ');
-        document.getElementById('liftWeb').textContent = activeCamp.lift_web || '+32%';
-        document.getElementById('liftFoot').textContent = activeCamp.lift_footfall || '+25%';
-        document.getElementById('liftApp').textContent = activeCamp.lift_app || '+40%';
-        renderDailyChart();
+      function renderCamps() {
+        $('camps').innerHTML = campaigns.map((c) => `<button type="button" class="camp" style="--c:${/^#[0-9a-f]{6}$/i.test(c.primaryColor) ? c.primaryColor : '#1E4B8F'}" data-id="${esc(c.camp_id)}"${c === camp ? ' aria-current="true"' : ''}><strong>${esc(tr(c.brand_name))}</strong><small>${ltr(c.camp_id)} · ${esc(c.cars_num)} ${t('cars', 'سيارة')}</small></button>`).join('');
       }
+      $('camps').addEventListener('click', (e) => {
+        const b = e.target.closest('.camp');
+        if (!b) return;
+        camp = campaigns.find((c) => c.camp_id === b.dataset.id);
+        history.replaceState(null, '', `?camp=${encodeURIComponent(camp.camp_id)}`);
+        map.set({ zones: zonesOf(camp) });
+        renderCamps();
+        renderCampaign();
+        $('camps').querySelector('[aria-current]').focus();
+      });
 
-      function renderDailyChart() {
-        const svg = document.getElementById('dailyChart');
-        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-        const base = activeCamp.daily_cap || 35000;
-        const vals = [0.78, 0.86, 0.92, 1.04, 0.88, 0.96, 1.08].map((m) => Math.round(base * m));
-        const maxV = Math.max(...vals);
-        svg.innerHTML = vals.map((v, i) => {
-          const h = Math.round((v / maxV) * 110);
-          const x = 35 + i * 115;
-          const y = 130 - h;
-          return `
-            <rect x="${x}" y="${y}" width="64" height="${h}" rx="8" fill="${i === 6 ? '#FDC632' : '#2A84C8'}" opacity="0.9"></rect>
-            <text x="${x + 32}" y="${y - 6}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">${(v / 1000).toFixed(1)}K</text>
-            <text x="${x + 32}" y="150" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="12" font-weight="600">${days[i]}</text>
-          `;
+      function counters() {
+        $('kImp').textContent = num(camp.impressions);
+        $('kKm').textContent = `${num(camp.distance_km)} ${t('km', 'كم')}`;
+      }
+      function renderCampaign() {
+        const cars = +camp.cars_num;
+        $('cStatus').textContent = tr(camp.status);
+        $('cName').textContent = tr(camp.brand_name);
+        $('cSub').innerHTML = `${esc(tr(camp.title))} · ${esc(tr(camp.format))}`;
+        counters();
+        $('kFleet').textContent = t(`${Math.max(1, cars - 2)} of ${cars}`, `${Math.max(1, cars - 2)} من ${cars}`);
+        $('kCpm').textContent = `$${Number(camp.cpm).toFixed(2)}`;
+        $('kBudget').innerHTML = t(`$${num(camp.budget_usd)} budget`, `الميزانية ${ltr('$' + num(camp.budget_usd))}`);
+        spark($('sImp'), series(camp, 14, 0), true);
+        spark($('sFleet'), series(camp, 14, 1));
+        spark($('sKm'), series(camp, 14, 2));
+        [['lWeb', camp.lift_web], ['lFoot', camp.lift_footfall], ['lApp', camp.lift_app]].forEach(([id, v]) => { $(id).textContent = v; $(`${id}B`).style.width = `${Math.min(100, (parseFloat(v) / 70) * 100)}%`; });
+        daily();
+      }
+      function daily() {
+        const svg = $('daily'), W = svg.clientWidth || 800, H = svg.clientHeight || 220, cap = camp.daily_cap || 35000;
+        const vals = [0.78, 0.86, 0.92, 1, 0.84, 0.9, 0.97].map((m, i) => Math.round(cap * m * (0.97 + 0.03 * Math.sin(seed(camp) + i))));
+        const slot = W / 7, bw = Math.min(72, slot * (W < 520 ? 0.78 : 0.6)), top = 26, base = H - 28, y = (v) => base - (v / (cap * 1.04)) * (base - top);
+        const day = (i) => new Date(Date.now() - (6 - i) * 864e5).toLocaleDateString(isAr() ? 'ar-SD' : 'en-GB', { weekday: W < 520 ? (isAr() ? 'short' : 'narrow') : 'long' });
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.setAttribute('aria-label', vals.map((v, i) => `${day(i)} ${num(v)}`).join(', '));
+        svg.innerHTML = `<line x1="0" x2="${W}" y1="${y(cap)}" y2="${y(cap)}" stroke="#7CC8FF" stroke-dasharray="4 5" opacity=".7"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(180,205,255,.3)"/>` + vals.map((v, i) => {
+          const cx = ((isAr() ? 6 - i : i) + 0.5) * slot;
+          return `<path d="M${cx - bw / 2} ${base}V${y(v) + 6}q0-6 6-6h${bw - 12}q6 0 6 6V${base}z" fill="${i === 6 ? '#FDC632' : '#3E66A8'}"/><text class="v" x="${cx}" y="${y(v) + 20}" text-anchor="middle"${i === 6 ? ' style="fill:#0E2244"' : ''}>${(v / 1000).toFixed(W < 520 ? 0 : 1)}${isAr() ? ' ألف' : 'K'}</text><text x="${cx}" y="${H - 8}" text-anchor="middle">${day(i)}</text>`;
         }).join('');
+        $('dSub').textContent = t(`The dashed line is your daily cap of ${num(cap)} views. Today is in gold.`, `الخط المتقطع هو السقف اليومي: ${num(cap)} مشاهدة. اليوم باللون الذهبي.`);
       }
 
-      function updateInspector(v) {
-        document.getElementById('viId').textContent = `${v.id} (${v.plate})`;
-        document.getElementById('viDriver').textContent = v.driver;
-        document.getElementById('viZone').textContent = swarmActive ? '⚡ Exhibition Swarm Perimeter' : zones[v.routeIdx % zones.length].name;
-        document.getElementById('viSpeed').textContent = swarmActive ? '22 km/h (Peak Swarm Dwell)' : `${28 + (v.routeIdx * 6)} km/h (Urban Dwell)`;
-        document.getElementById('viImp').textContent = `${v.imp.toLocaleString()} views`;
+      function inspect(v) {
+        v = v || map.state.selected;
+        $('vAv').textContent = tr(v.driver).trim()[0];
+        $('vName').textContent = tr(v.driver);
+        $('vId').innerHTML = `${ltr(v.id)} · ${ltr(v.plate)}`;
+        $('vBle').innerHTML = ltr(v.beacon);
+        $('vImp').textContent = num(v.imp);
+        live();
       }
-
-      const canvas = document.getElementById('bpCanvas');
-      const ctx = canvas.getContext('2d');
-      function lerpRoute(pts, t) {
-        const segs = pts.length - 1;
-        const scaled = Math.max(0, Math.min(0.9999, t)) * segs;
-        const idx = Math.floor(scaled);
-        const lt = scaled - idx;
-        return { x: pts[idx].x + (pts[idx + 1].x - pts[idx].x) * lt, y: pts[idx].y + (pts[idx + 1].y - pts[idx].y) * lt };
+      function live() {
+        const v = map.state.selected;
+        if (!v) return;
+        $('vZone').textContent = tr(map.state.swarm ? 'Exhibition Grounds' : map.nearestZone(v));
+        $('vSpeed').textContent = `${map.state.swarm ? 22 : v.kmh} ${t('km/h', 'كم/س')}`;
       }
+      const step = (d) => map.select(vehicles[(vehicles.indexOf(map.state.selected) + d + vehicles.length) % vehicles.length]);
+      $('vPrev').addEventListener('click', () => step(-1));
+      $('vNext').addEventListener('click', () => step(1));
 
-      function drawMap() {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        // Grid
-        ctx.strokeStyle = 'rgba(148,163,184,0.08)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
-        // Nile curve
-        ctx.strokeStyle = 'rgba(56,189,248,0.18)';
-        ctx.lineWidth = 20;
-        ctx.beginPath();
-        ctx.moveTo(0, 125);
-        ctx.bezierCurveTo(240, 145, 360, 110, 800, 175);
-        ctx.stroke();
-
-        // Zones
-        zones.forEach((z) => {
-          const rad = z.r * (viewMode === 'heatmap' ? 1.45 : 1);
-          const g = ctx.createRadialGradient(z.x, z.y, 4, z.x, z.y, rad);
-          if (viewMode === 'heatmap') {
-            g.addColorStop(0, 'rgba(238,43,122,0.58)');
-            g.addColorStop(0.55, 'rgba(253,198,50,0.28)');
-            g.addColorStop(1, 'rgba(253,198,50,0)');
-          } else if (viewMode === 'ble') {
-            g.addColorStop(0, 'rgba(16,185,129,0.42)');
-            g.addColorStop(1, 'rgba(16,185,129,0)');
-          } else {
-            g.addColorStop(0, 'rgba(56,189,248,0.22)');
-            g.addColorStop(1, 'rgba(56,189,248,0)');
-          }
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(z.x, z.y, rad, 0, Math.PI * 2); ctx.fill();
-
-          ctx.strokeStyle = viewMode === 'ble' ? 'rgba(52,211,153,0.6)' : 'rgba(56,189,248,0.4)';
-          ctx.lineWidth = 1.2;
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath(); ctx.arc(z.x, z.y, z.r * 0.72, 0, Math.PI * 2); ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = 'rgba(255,255,255,0.85)';
-          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(z.name, z.x - 42, z.y - z.r * 0.78);
-        });
-
-        // Swarm Ring if active
-        if (swarmActive) {
-          ctx.strokeStyle = '#FDC632';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(swarmTarget.x, swarmTarget.y, 72, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = '#FDC632';
-          ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(swarmTarget.label, swarmTarget.x - 78, swarmTarget.y - 82);
-        }
-
-        // Routes
-        routes.forEach((pts) => {
-          ctx.strokeStyle = viewMode === 'heatmap' ? 'rgba(238,43,122,0.42)' : 'rgba(253,198,50,0.26)';
-          ctx.lineWidth = viewMode === 'heatmap' ? 4.5 : 2.2;
-          ctx.beginPath();
-          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-          ctx.stroke();
-        });
-
-        // Vehicles
-        vehicles.forEach((v) => {
-          if (!paused) {
-            if (swarmActive) {
-              v.angle += 0.018;
-              const tx = swarmTarget.x + Math.cos(v.angle) * (44 + (v.routeIdx * 7));
-              const ty = swarmTarget.y + Math.sin(v.angle) * (44 + (v.routeIdx * 7));
-              v.x += (tx - v.x) * 0.06;
-              v.y += (ty - v.y) * 0.06;
-            } else {
-              v.t += v.speed * v.dir;
-              if (v.t >= 1) { v.t = 1; v.dir = -1; }
-              if (v.t <= 0) { v.t = 0; v.dir = 1; }
-              const pos = lerpRoute(routes[v.routeIdx], v.t);
-              v.x += (pos.x - v.x) * 0.14;
-              v.y += (pos.y - v.y) * 0.14;
-            }
-          }
-          const isSel = v === selectedVehicle;
-          ctx.fillStyle = isSel ? 'rgba(238,43,122,0.4)' : 'rgba(253,198,50,0.26)';
-          ctx.beginPath(); ctx.arc(v.x, v.y, isSel ? 13 : 9, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = isSel ? '#EE2B7A' : '#FDC632';
-          ctx.beginPath(); ctx.arc(v.x, v.y, isSel ? 5.8 : 4.2, 0, Math.PI * 2); ctx.fill();
-        });
-
-        requestAnimationFrame(drawMap);
+      function legend() {
+        const row = (c, en, ar) => `<span><i style="background:${c}"></i>${t(en, ar)}</span>`;
+        const m = map.state.mode;
+        $('pLeg').innerHTML = map.state.swarm ? `<div class="leg-row"><b style="color:var(--gold)">${t('Swarm running: 16 cars circling the Exhibition Grounds', 'الموكب يعمل: 16 سيارة حول أرض المعارض')}</b></div>`
+          : `<div class="leg-row">${row('#FDC632', 'Vehicle', 'مركبة')}${row('#FF5A96', 'Selected', 'المختارة')}${m === 'ble' ? row('#5EE0A8', 'Beacon range', 'مدى الحساس') : m === 'routes' ? row('#7CC8FF', 'Campaign zone', 'منطقة الحملة') : `<span>${t('Fewer views', 'مشاهدات أقل')}</span><span class="ramp" style="background:linear-gradient(to ${isAr() ? 'left' : 'right'},#2E3CA0,#E63278,#FFE282)"></span><span>${t('More', 'أكثر')}</span>`}</div>`;
       }
-
-      // Click canvas to select closest vehicle
-      canvas.addEventListener('click', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-        const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-        let best = vehicles[0], bestD = 9999;
-        vehicles.forEach((v) => {
-          const d = Math.hypot(v.x - cx, v.y - cy);
-          if (d < bestD) { bestD = d; best = v; }
-        });
-        selectedVehicle = best;
-        updateInspector(selectedVehicle);
-      });
-
-      document.querySelectorAll('#bpViewTabs .dash-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#bpViewTabs .dash-tab').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          viewMode = btn.dataset.mode;
-        });
-      });
-
-      const swarmBtn = document.getElementById('swarmTriggerBtn');
-      function syncSwarmUi() {
-        swarmBtn.textContent = swarmActive ? 'End Swarm (Return to Routes)' : 'Trigger Event Swarm';
-        document.getElementById('swarmStatusBadge').textContent = swarmActive ? 'SWARM DISPATCHED: 16 VEHICLES CONVERGING' : '';
-        updateInspector(selectedVehicle);
+      function controls() {
+        const { swarm, paused } = map.state;
+        $('swarmBtn').innerHTML = IntishaarUI.icon(swarm ? 'route' : 'swarm') + `<span>${swarm ? t('End the swarm', 'إنهاء الموكب') : t('Launch a swarm', 'أطلق موكباً')}</span>`;
+        $('swarmBtn').setAttribute('aria-pressed', String(swarm));
+        $('pauseBtn').innerHTML = IntishaarUI.icon(paused ? 'play' : 'pause') + `<span>${paused ? t('Resume', 'استئناف') : t('Pause', 'إيقاف مؤقت')}</span>`;
+        legend();
+        live();
       }
-      swarmBtn.addEventListener('click', () => {
-        swarmActive = !swarmActive;
-        syncSwarmUi();
-        IntishaarUI.toast(swarmActive ? 'Event Swarm dispatched! Surge alerts sent to drivers.' : 'Fleet returned to organic city corridors.');
+      $('swarmBtn').addEventListener('click', () => {
+        const swarm = !map.state.swarm;
+        map.set(swarm ? { swarm, paused: false } : { swarm });
+        controls();
+        IntishaarUI.toast(swarm ? t('Swarm sent. The demo fleet is heading to the Exhibition Grounds.', 'انطلق الموكب. الأسطول التجريبي في طريقه إلى أرض المعارض.') : t('Swarm ended. Cars are returning to their usual routes.', 'انتهى الموكب. السيارات عائدة إلى مساراتها المعتادة.'));
+      });
+      $('pauseBtn').addEventListener('click', () => { map.set({ paused: !map.state.paused }); controls(); });
+
+      $('csvBtn').addEventListener('click', () => {
+        // Quote every cell, and defuse text a spreadsheet would run as a formula
+        const cell = (v) => { const s = String(v ?? ''); return `"${(typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; };
+        const rows = [['campaign_id', 'brand', 'vehicle_id', 'plate', 'driver', 'ble_beacon', 'nearest_zone', 'impressions_today', 'data'],
+          ...vehicles.map((v) => [camp.camp_id, camp.brand_name, v.id, v.plate, v.driver, v.beacon, map.nearestZone(v), v.imp, 'simulated demo'])];
+        IntishaarUI.download(`${camp.camp_id}_intishaar_telemetry.csv`, '\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
       });
 
-      document.getElementById('togglePauseBtn').addEventListener('click', (e) => {
-        paused = !paused;
-        e.target.textContent = paused ? '▶ Resume Live Feed' : '⏸ Pause Live Feed';
-      });
-
-      // Real CSV export
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const rows = [
-          ['campaign_id', 'brand', 'vehicle_id', 'plate', 'driver', 'ble_beacon', 'impressions_today'],
-          ...vehicles.map((v) => [activeCamp.camp_id, activeCamp.brand_name, v.id, v.plate, v.driver, 'D15N-VERIFIED', v.imp]),
-        ];
-        const csv = rows.map((r) => r.join(',')).join('\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${activeCamp.camp_id}_intishaar_telemetry.csv`;
-        a.click();
-        IntishaarUI.toast(`Exported ${activeCamp.camp_id}_intishaar_telemetry.csv`);
-      });
-
-      // Live impression tick
       setInterval(() => {
-        if (paused) return;
-        activeCamp.impressions += swarmActive ? 46 : 14;
-        activeCamp.distance_km += 1;
-        document.getElementById('bpImp').textContent = activeCamp.impressions.toLocaleString();
-        document.getElementById('bpKm').textContent = activeCamp.distance_km.toLocaleString() + ' km';
+        if (map.state.paused || document.hidden) return;
+        camp.impressions += map.state.swarm ? 46 : 14;
+        camp.distance_km += 1;
+        counters();
+        live();
       }, 2000);
-
-      renderSidebar();
-      renderCampaignData();
-      syncSwarmUi();
-      drawMap();
+      new ResizeObserver(daily).observe($('daily'));
+      addEventListener('intishaar:langchange', () => { renderCamps(); renderCampaign(); inspect(); controls(); });
+      renderCamps();
+      renderCampaign();
+      inspect();
+      controls();
     })();
   </script>
 </body>

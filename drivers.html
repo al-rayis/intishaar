@@ -2,373 +2,223 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Drivers &amp; Driver App Portal | Intishaar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Earn monthly income with your car | Intishaar for drivers</title>
+  <meta name="title-ar" content="دخل شهري من سيارتك | إنتشار للسائقين" />
+  <meta name="description" content="Earn $165 to $540 a month on the routes you already drive. Free paint-safe fitting and removal, automatic GPS tracking and swarm bonuses." />
+  <meta name="theme-color" content="#FDC632" />
+  <link rel="canonical" href="https://intishaar.com/drivers.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Intishaar" />
+  <meta property="og:title" content="Earn monthly income with your car | Intishaar for drivers" />
+  <meta property="og:description" content="Earn $165 to $540 a month on the routes you already drive. Free paint-safe fitting and removal, automatic GPS tracking and swarm bonuses." />
+  <meta property="og:url" content="https://intishaar.com/drivers.html" />
+  <meta property="og:image" content="https://intishaar.com/assets/hero-car.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/main.css" />
+  <script>
+    (() => {
+      let l = new URLSearchParams(location.search).get('lang');
+      try { if (l === 'ar' || l === 'en') localStorage.setItem('intishaar_lang', l); else l = localStorage.getItem('intishaar_lang'); } catch {}
+      if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    })();
+  </script>
 </head>
-<body data-page="drivers">
+<body data-page="drivers" data-nav-theme="gold">
   <header id="siteHeader"></header>
-
-  <section class="page-hero gold-banner">
-    <div class="container page-hero-inner">
-      <span class="eyebrow navy" data-en="FOR DRIVERS • #مع_إنتشار_إنت_الكسبان" data-ar="للسائقين • #مع_إنتشار_إنت_الكسبان">FOR DRIVERS &bull; #مع_إنتشار_إنت_الكسبان</span>
-      <h1 data-en="Turn Your Everyday Drive Into Effortless Monthly Income" data-ar="حوّل قيادتك اليومية إلى دخل شهري إضافي بكل سهولة">Turn Your Everyday Drive Into Effortless Monthly Income</h1>
-      <p style="color: var(--navy); font-weight: 600;" data-en="Earn $165–$540/month driving your normal routes. 100% free paint-safe installation &amp; removal, automatic GPS mileage tracking, and instant Swarm surge bonuses." data-ar="اكسب من 165 إلى 540 دولاراً شهرياً أثناء قيادتك اليومية المعتادة. تركيب وإزالة مجانية 100% تحمي طلاء سيارتك، تتبع GPS تلقائي، ومكافآت فورية للمواكب.">
-        Earn $165&ndash;$540/month driving your normal routes. 100% free paint-safe installation &amp; removal, automatic GPS mileage tracking, and instant Swarm surge bonuses.
-      </p>
-      <div class="hero-actions-row">
-        <a href="#driver-portal" class="btn btn-navy" data-en="Try Interactive Driver App →" data-ar="جرّب محاكي تطبيق السائق ←">Try Interactive Driver App &rarr;</a>
-        <button type="button" class="btn-google-hero" id="drvHeroGoogleBtn">
-          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-          <span data-en="Sign up as Driver with Google" data-ar="سجّل كسائق بحساب Google">Sign up as Driver with Google</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== INTERACTIVE DRIVER APP SIMULATOR & CAMPAIGN MARKETPLACE ==================== -->
-  <section class="section section-light" id="driver-portal">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow" data-en="INTERACTIVE DRIVER APP &amp; MARKETPLACE" data-ar="تطبيق السائق وسوق الحملات التفاعلي">INTERACTIVE DRIVER APP &amp; MARKETPLACE</span>
-        <h2 class="section-title" data-en="Drive Online, Accept Brand Campaigns &amp; Track Live Payouts" data-ar="ابدأ رحلتك، اختر حملتك الإعلانية، وتابع أرباحك لحظة بلحظة">Drive Online, Accept Brand Campaigns &amp; Track Live Payouts</h2>
-      </div>
-
-      <div class="driver-portal-grid">
-        <!-- LEFT: MOBILE APP SIMULATOR -->
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="phone-status">
-            <div>
-              <strong id="drvName" style="display: block;">Ahmed Mansour</strong>
-              <small id="drvCar" style="opacity: 0.7;">Hyundai Accent 2021 • KH-48219</small>
-            </div>
-            <span class="online-pill" id="drvStatusPill">OFFLINE</span>
+  <main id="main">
+    <section class="ph gold dhero">
+      <div class="wrap ph-split">
+        <div class="in">
+          <p class="kicker" lang="ar" dir="rtl" style="width:max-content" data-latin>#مع_إنتشار_إنت_الكسبان</p>
+          <h1 class="h1" data-ar="سيارتك تتحرك كل يوم، فلتكسب منها">Your car moves every day. Get paid for it.</h1>
+          <p class="lead" data-ar="من 165 إلى 540 دولاراً شهرياً على طرقك المعتادة. التركيب والإزالة مجاناً، والمسافة تُسجل تلقائياً، والمواكب تضيف مكافآت.">Earn $165 to $540 a month on your usual routes. Fitting and removal are free, mileage records itself, and swarms pay a bonus.</p>
+          <div class="btns">
+            <a href="#driver-signup" class="btn btn-navy" data-ar="سجّل سيارتك">Register your car</a>
+            <button type="button" class="gbtn" data-auth="Driver / Collector"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg><span data-ar="سجّل بحساب Google">Sign up with Google</span></button>
           </div>
-
-          <div class="phone-earnings-card">
-            <span style="font-size: 0.75rem; opacity: 0.8;" data-en="THIS MONTH'S EARNINGS" data-ar="أرباح هذا الشهر">THIS MONTH'S EARNINGS</span>
-            <strong id="drvMonthEarn">$342.50</strong>
-            <small id="drvActiveCamp" style="opacity: 0.85;">Active Wrap: Sudatel 5G Launch (360°)</small>
-          </div>
-
-          <div class="phone-mini-grid">
-            <div class="phone-mini">
-              <span>Verified Distance</span>
-              <strong id="drvKm">1,486 km</strong>
-            </div>
-            <div class="phone-mini">
-              <span>Zone Surge</span>
-              <strong id="drvSurge" style="color: var(--gold);">1.5x Airport</strong>
-            </div>
-          </div>
-
-          <div class="beacon-bar">
-            <span>BLE Wrap Sensor <strong>D15N-8842A</strong></span>
-            <strong style="color: #34D399;">Paired ✓</strong>
-          </div>
-
-          <button type="button" id="goOnlineBtn" class="btn btn-gold btn-full" style="margin-bottom: 10px;" data-en="Go Online &amp; Simulate GPS Trip" data-ar="ابدأ الرحلة وتتبع GPS">
-            Go Online &amp; Simulate GPS Trip
-          </button>
-          <button type="button" id="photoCheckinBtn" class="btn btn-outline-light btn-full btn-sm" data-en="Weekly Wrap Photo Check-In" data-ar="إرسال صورة فحص التغليف">
-            Weekly Wrap Photo Check-In
-          </button>
         </div>
+        <div class="dhero-img"><picture><source srcset="assets/intishaar.webp" type="image/webp" /><img src="assets/intishaar.png" alt="White car with an Intishaar wrap" data-ar-alt="سيارة بيضاء بتغليف إنتشار" width="1024" height="768" fetchpriority="high" /></picture></div>
+      </div>
+    </section>
 
-        <!-- RIGHT: AVAILABLE CAMPAIGN MARKETPLACE + PAYOUT LEDGER -->
-        <div style="display: flex; flex-direction: column; gap: 26px;">
-          <div>
-            <h3 style="font-size: 1.25rem; color: var(--navy); margin-bottom: 6px;" data-en="Available Brand Campaigns Near You" data-ar="الحملات المتاحة للانضمام في منطقتك">Available Brand Campaigns Near You</h3>
-            <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;" data-en="Accept any offer below to switch your active wrap in the Driver App simulator (includes custom campaigns you launch in Campaign Builder!)." data-ar="اقبل أي حملة أدناه لتفعيلها فوراً في محاكي تطبيق السائق.">
-              Accept any offer below to switch your active wrap in the Driver App simulator (includes custom campaigns you launch in Campaign Builder!).
-            </p>
-            <div class="grid-2" id="offersGrid"></div>
+    <section class="sec" id="driver-portal">
+      <div class="wrap drv">
+        <div class="sim" aria-label="Driver app simulator" data-ar-label="محاكي تطبيق السائق" role="group">
+          <div class="sim-s">
+            <div class="sim-bar"><div><strong id="drvName"></strong><small id="drvCar"></small></div><span class="on" id="drvPill" role="status"></span></div>
+            <div class="map" id="simMap"></div>
+            <div class="sim-e"><small data-ar="أرباح هذا الشهر">Earned this month</small><strong class="num" id="drvEarn" dir="ltr" style="text-align:start"></strong><small id="drvCamp"></small></div>
+            <div class="sim-2 num"><div><span data-ar="المسافة الموثقة">Verified distance</span><strong id="drvKm"></strong></div><div><span data-ar="مكافأة المنطقة">Zone bonus</span><strong data-ar="<bdi dir='ltr'>1.5x</bdi> المطار">1.5x airport</strong></div></div>
+            <div class="sim-ble"><svg class="i" aria-hidden="true"><use href="#i-bluetooth"/></svg><span id="drvBle"></span><b data-ar="متصل">Paired</b></div>
+            <button type="button" class="btn btn-gold btn-block" id="goBtn"></button>
+            <button type="button" class="btn btn-line-night btn-block" id="photoBtn"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span data-ar="صورة الفحص الأسبوعي">Weekly photo check</span></button>
           </div>
-
-          <div class="card card-flat">
-            <h3 style="margin-bottom: 14px;" data-en="Recent Driver Payout Ledger" data-ar="سجل التحويلات والأرباح الشهرية">Recent Driver Payout Ledger</h3>
-            <div class="table-wrap" style="box-shadow: none;">
-              <table class="comp-table" style="min-width: 520px;">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Campaign</th>
-                    <th>Verified km</th>
-                    <th>Bonus</th>
-                    <th>Payout</th>
-                  </tr>
-                </thead>
-                <tbody id="payoutTableBody"></tbody>
-              </table>
-            </div>
-          </div>
+        </div>
+        <div>
+          <h2 class="h2" data-ar="جرّب التطبيق واختر حملتك">Try the app and pick a campaign</h2>
+          <p class="lead" style="margin-top:16px" data-ar="ابدأ رحلة على الهاتف لترى كيف تُحتسب الأرباح، ثم اقبل عرضاً من القائمة. الحملات التي تطلقها في أداة التصميم تظهر هنا أيضاً. كل المبالغ تجريبية.">Start a trip on the phone to see how earnings add up, then accept an offer from the list. Campaigns you launch in the builder show up here too. All amounts are demo figures.</p>
+          <div class="offers" id="offers"></div>
+          <h3 class="h3" style="margin:48px 0 16px" data-ar="آخر الدفعات">Recent payouts</h3>
+          <div class="tw"><table>
+            <thead><tr><th scope="col" data-ar="التاريخ">Date</th><th scope="col" data-ar="الحملة">Campaign</th><th scope="col" class="th-hide" data-ar="المسافة">Distance</th><th scope="col" class="th-hide" data-ar="المكافأة">Bonus</th><th scope="col" data-ar="المبلغ">Paid</th></tr></thead>
+            <tbody id="payouts"></tbody>
+          </table></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==================== MOBILE APP COMING SOON PREVIEW ==================== -->
-  <section class="section section-white" id="app-preview">
-    <div class="container">
-      <div class="app-showcase-shell">
-        <div style="position: relative; z-index: 2;">
-          <span class="coming-soon-chip">
-            <span class="pulse-dot" style="background: var(--gold);"></span>
-            <span data-en="APP STORE &amp; GOOGLE PLAY • COMING SOON" data-ar="قريباً على App Store و Google Play">APP STORE &amp; GOOGLE PLAY &bull; COMING SOON</span>
-          </span>
-          <h2 class="section-title" style="color: #FFFFFF;" data-en="Get Ready for the Intishaar Driver &amp; Field Agent App" data-ar="استعد لتطبيق إنتشار للسائقين والباحثين الميدانيين">Get Ready for the Intishaar Driver &amp; Field Agent App</h2>
-          <p style="color: rgba(255,255,255,0.82); margin-bottom: 18px;" data-en="Accept car wraps, join paid Event Swarms, and earn extra income completing GPS-verified Field Data Collection &amp; POI mapping missions — launching soon on iOS and Android." data-ar="اقبل حملات التغليف، شارك في المواكب المدفوعة، وحقق دخلاً إضافياً عبر مهام جمع البيانات الميدانية ومسح نقاط البيع — قريباً على iOS و Android.">
-            Accept car wraps, join paid Event Swarms, and earn extra income completing GPS-verified Field Data Collection &amp; POI mapping missions &mdash; launching soon on iOS and Android.
-          </p>
-          <div class="store-badges-row">
-            <button type="button" class="store-badge-btn drv-waitlist-btn">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-              <div><small>Coming Soon on the</small><strong>App Store</strong></div>
-            </button>
-            <button type="button" class="store-badge-btn drv-waitlist-btn">
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#FBBC05" d="M16 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#EA4335" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#4285F4" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.3-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
-              <div><small>Coming Soon on</small><strong>Google Play</strong></div>
-            </button>
+    <section class="sec mist">
+      <div class="wrap">
+        <div class="head"><h2 class="h2" data-ar="ثلاث خطوات ولا تدفع شيئاً">Three steps, nothing to pay</h2><p class="lead" data-ar="تتحمل الشركة المعلنة كامل تكلفة الطباعة والتركيب والإزالة.">The advertiser covers all printing, fitting and removal.</p></div>
+        <ol class="flow3">
+          <li><h3 class="h3" data-ar="سجّل سيارتك">Register your car</h3><p class="muted" style="margin-top:8px" data-ar="أرسل نوع السيارة ورقم اللوحة ومنطقة حركتك. نرحب بالتاكسي وسيارات التطبيقات والتوصيل والسيارات الخاصة من موديل 2012 فأحدث.">Send the model, plate and the area you drive in. Taxis, rideshare, delivery vans and private cars from 2012 onwards are welcome.</p></li>
+          <li><h3 class="h3" data-ar="ركّب التغليف مجاناً">Get wrapped for free</h3><p class="muted" style="margin-top:8px" data-ar="موعد من ساعتين في مركز معتمد يشمل الطباعة والتركيب وحساس BLE.">A two-hour appointment at a certified shop covers printing, fitting and the BLE beacon.</p></li>
+          <li><h3 class="h3" data-ar="قُد كالمعتاد واستلم أرباحك">Drive as usual and get paid</h3><p class="muted" style="margin-top:8px" data-ar="اترك التطبيق يعمل أثناء القيادة. تصلك دفعة شهرية ومكافآت عن المواكب.">Leave the app running while you drive. You get a monthly payment, plus bonuses for event swarms.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec night phones-sec" id="app-preview">
+      <div class="wrap app-in">
+        <div class="app-copy">
+          <p class="kicker" data-ar="قريباً على iOS وأندرويد">Coming soon to iOS and Android</p>
+          <h2 class="h2" data-ar="كل عملك في تطبيق واحد">Your work in one app</h2>
+          <p class="lead" data-ar="عروض التغليف، والمواكب المدفوعة، ومهام جمع البيانات الموثقة بالموقع. سجّل الآن لتكون من أوائل المستخدمين.">Wrap offers, paid event swarms and geotagged field data missions. Join the list to be among the first to use it.</p>
+          <div class="stores">
+            <button type="button" class="store" data-auth="Driver / Collector" data-purpose="waitlist"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg><span><small data-ar="قريباً على">Coming soon on the</small><strong lang="en" data-latin>App Store</strong></span></button>
+            <button type="button" class="store" data-auth="Driver / Collector" data-purpose="waitlist"><svg class="i" aria-hidden="true"><use href="#i-gplay"/></svg><span><small data-ar="قريباً على">Coming soon on</small><strong lang="en" data-latin>Google Play</strong></span></button>
           </div>
         </div>
-        <div class="app-phones-stage">
-          <div class="device-mockup">
-            <img src="assets/app-driver-screen.jpg" alt="Intishaar Driver App GPS Tracking Screen" />
-            <div class="device-caption">Driver Tracking &amp; Payouts</div>
-          </div>
-          <div class="device-mockup secondary">
-            <img src="assets/app-missions-screen.jpg" alt="Intishaar App Wraps & Field Data Missions Screen" />
-            <div class="device-caption">Wraps, Swarms &amp; Field Data</div>
-          </div>
+        <div class="phones">
+          <div class="phone"><picture><source srcset="assets/app-driver-screen.webp" type="image/webp" /><img src="assets/app-driver-screen.jpg" alt="Driver app screen with a live route map, monthly earnings and verified distance" data-ar-alt="شاشة تطبيق السائق: خريطة المسار والأرباح الشهرية والمسافة الموثقة" width="756" height="1344" loading="lazy" decoding="async" /></picture></div>
+          <div class="phone"><picture><source srcset="assets/app-missions-screen.webp" type="image/webp" /><img src="assets/app-missions-screen.jpg" alt="Driver app screen listing wrap campaigns and field data missions" data-ar-alt="شاشة التطبيق: حملات التغليف ومهام جمع البيانات" width="756" height="1344" loading="lazy" decoding="async" /></picture></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==================== REQUIREMENTS & 3-STEP ONBOARDING ==================== -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow" data-en="HOW DRIVERS GET PAID" data-ar="كيف تبدأ الكسب مع إنتشار">HOW DRIVERS GET PAID</span>
-        <h2 class="section-title" data-en="3 Simple Steps &amp; Zero Out-of-Pocket Costs" data-ar="3 خطوات بسيطة وبدون أي تكلفة عليك">3 Simple Steps &amp; Zero Out-of-Pocket Costs</h2>
-      </div>
-
-      <div class="grid-3" style="margin-bottom: 44px;">
-        <div class="card">
-          <span class="badge-pill">Step 1</span>
-          <h3 data-en="Register Your Vehicle" data-ar="سجّل بيانات مركبتك">Register Your Vehicle</h3>
-          <p data-en="Submit your vehicle model, license plate, and daily commuting zone. Taxis, rideshare, delivery vans, and personal cars welcome." data-ar="أدخل نوع سيارتك ورقم اللوحة ومنطقة حركتك اليومية. نرحب بالتاكسي والسيارات الخاصة وفانات التوصيل.">Submit your vehicle model, license plate, and daily commuting zone. Taxis, rideshare, delivery vans, and personal cars welcome.</p>
+    <section class="sec" id="driver-signup">
+      <div class="wrap form-split">
+        <div class="sticky">
+          <h2 class="h2" data-ar="سجّل سيارتك">Register your car</h2>
+          <p class="lead" style="margin:20px 0 28px" data-ar="سنراجع بياناتك ونتواصل معك عند توفر حملة في منطقتك.">We review your details and get in touch when a campaign opens in your area.</p>
+          <ul class="ticks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ar="فينيل آمن على الطلاء ويُزال دون أثر">Paint-safe vinyl that comes off without residue</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ar="تختار الإعلان الذي يعجبك">You choose the ad you want to carry</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ar="لا رسوم تسجيل">No sign-up fees</span></li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="badge-pill blue">Step 2</span>
-          <h3 data-en="Get Wrapped Free" data-ar="تغليف احترافي مجاني">Get Wrapped Free</h3>
-          <p data-en="Book a 2-hour appointment at an Intishaar certified wrap shop. Brands cover 100% of printing, installation, BLE beacon setup, and removal." data-ar="احجز موعداً لمدة ساعتين في أقرب مركز تركيب معتمد. الشركة المعلنة تتحمل 100% من تكاليف الطباعة والتركيب والإزالة.">Book a 2-hour appointment at an Intishaar certified wrap shop. Brands cover 100% of printing, installation, BLE beacon setup, and removal.</p>
-        </div>
-        <div class="card">
-          <span class="badge-pill green">Step 3</span>
-          <h3 data-en="Drive Normally &amp; Earn" data-ar="قُد كالمعتاد واستلم أرباحك">Drive Normally &amp; Earn</h3>
-          <p data-en="Keep the Intishaar Driver App running while you drive. Earn guaranteed monthly payouts plus surge bonuses for Event Swarms." data-ar="شغّل تطبيق السائق أثناء قيادتك اليومية واحصل على تحويلات شهرية منتظمة بالإضافة إلى مكافآت المواكب.">Keep the Intishaar Driver App running while you drive. Earn guaranteed monthly payouts plus surge bonuses for Event Swarms.</p>
-        </div>
-      </div>
-
-      <!-- DRIVER SIGN-UP FORM -->
-      <div class="card card-flat" id="driver-signup" style="max-width: 780px; margin: 0 auto; background: var(--light-bg);">
-        <h3 style="font-size: 1.35rem; margin-bottom: 6px;" data-en="Driver &amp; Vehicle Onboarding Form" data-ar="استمارة تسجيل سائق ومركبة جديدة">Driver &amp; Vehicle Onboarding Form</h3>
-        <p style="margin-bottom: 18px;" data-en="Fill out your profile below to update your live Driver App simulator and join the Intishaar fleet." data-ar="أدخل بياناتك أدناه لتحديث حسابك فوراً في محاكي تطبيق السائق والانضمام لشبكة إنتشار.">Fill out your profile below to update your live Driver App simulator and join the Intishaar fleet.</p>
-
-        <form id="driverRegForm">
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="dName">Full Name</label>
-              <input type="text" id="dName" required placeholder="e.g., Ahmed Mansour" />
-            </div>
-            <div class="field">
-              <label for="dPhone">Phone Number</label>
-              <input type="tel" id="dPhone" required placeholder="+249 9..." />
-            </div>
-            <div class="field">
-              <label for="dModel">Vehicle Make, Model &amp; Year (2012+)</label>
-              <input type="text" id="dModel" required placeholder="e.g., Toyota Corolla 2020" />
-            </div>
-            <div class="field">
-              <label for="dPlate">License Plate Number</label>
-              <input type="text" id="dPlate" required placeholder="e.g., KH-52014" />
-            </div>
-            <div class="field">
-              <label for="dSector">Driver Sector</label>
-              <select id="dSector">
-                <option value="Airport Taxi">Airport / City Taxi</option>
-                <option value="Private Commuter">Private Commuter</option>
-                <option value="Delivery Van">Delivery / Commercial Van</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dArea">Primary Driving Zone</label>
-              <input type="text" id="dArea" required placeholder="Khartoum, Bahri, Omdurman..." />
-            </div>
+        <form class="panel" id="driverForm">
+          <div class="form-grid">
+            <div class="field"><label for="dName" data-ar="الاسم الكامل">Full name</label><input id="dName" autocomplete="name" required /></div>
+            <div class="field"><label for="dPhone" data-ar="رقم الهاتف">Phone</label><input type="tel" id="dPhone" dir="ltr" autocomplete="tel" required placeholder="+249" /></div>
+            <div class="field"><label for="dModel" data-ar="السيارة وسنة الصنع">Car model and year</label><input id="dModel" required placeholder="Toyota Corolla 2020" data-ar-placeholder="تويوتا كورولا 2020" /></div>
+            <div class="field"><label for="dPlate" data-ar="رقم اللوحة">Plate number</label><input id="dPlate" required placeholder="KH-52014" /></div>
+            <div class="field"><label for="dSector" data-ar="نوع العمل">How you drive</label><select id="dSector">
+              <option value="Airport Taxi" data-ar="تاكسي مطار أو مدينة">Airport or city taxi</option>
+              <option value="Private Commuter" data-ar="سيارة خاصة">Private car</option>
+              <option value="Delivery Van" data-ar="توصيل أو نقل تجاري">Delivery or commercial van</option>
+            </select></div>
+            <div class="field"><label for="dArea" data-ar="منطقة الحركة">Main driving area</label><input id="dArea" required placeholder="Khartoum, Bahri, Omdurman" data-ar-placeholder="الخرطوم، بحري، أمدرمان" /></div>
+            <button type="submit" class="btn btn-pink full" data-ar="أرسل التسجيل">Send registration</button>
           </div>
-          <button type="submit" class="btn btn-primary btn-full" style="margin-top: 12px;" data-en="Complete Driver Registration" data-ar="إتمام تسجيل السائق">Complete Driver Registration</button>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer id="siteFooter"></footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/shared.js"></script>
+  <script src="js/map.js"></script>
   <script>
     (() => {
-      let tripTimer = null;
+      const { t, tr, num, esc, ltr, date } = IntishaarI18n;
+      const $ = (id) => document.getElementById(id);
+      const me = { id: 'CAR-014', plate: '', driver: '', imp: 1420, kmh: 38 };
+      IntishaarStore.updateDriver({ online: false }); // a trip never outlives the page
+      const map = IntishaarMap.create($('simMap'), { still: true, vehicles: [me], state: { paused: true, selected: me, zones: ['Khartoum Airport'] } });
+      let timer = 0;
 
-      function renderDriverApp() {
-        const data = IntishaarStore.getAll();
-        const d = data.driverProfile;
-        document.getElementById('drvName').textContent = d.full_name;
-        document.getElementById('drvCar').textContent = `${d.car_model} • ${d.plate_num}`;
-        document.getElementById('drvMonthEarn').textContent = '$' + Number(d.month_earned_usd).toFixed(2);
-        document.getElementById('drvKm').textContent = Math.round(d.month_km).toLocaleString() + ' km';
-
-        const activeCamp = data.campaigns.find((c) => c.camp_id === d.active_campaign_id) || data.campaigns[0];
-        document.getElementById('drvActiveCamp').textContent = `Active Wrap: ${activeCamp.brand_name} (${d.active_wrap})`;
-
-        const pill = document.getElementById('drvStatusPill');
-        pill.textContent = d.online ? 'ONLINE • GPS LIVE' : 'OFFLINE';
-        pill.classList.toggle('live', !!d.online);
-
-        // Marketplace offers
-        const grid = document.getElementById('offersGrid');
-        grid.innerHTML = data.marketplaceOffers.map((o) => {
-          const isActive = o.camp_id === d.active_campaign_id;
-          return `
-            <article class="card" style="padding: 20px; border-top: 4px solid ${o.color};">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span class="badge-pill" style="margin: 0;">${o.slotsLeft} slots left</span>
-                <strong style="color: var(--blue); font-size: 0.92rem;">${o.payoutRange}</strong>
-              </div>
-              <h4 style="font-size: 1.04rem; color: var(--navy); margin-bottom: 4px;">${o.brand}</h4>
-              <p style="font-size: 0.82rem; margin-bottom: 6px;"><strong>${o.wrap}</strong></p>
-              <p style="font-size: 0.8rem; margin-bottom: 12px;">${o.zones} &bull; ${o.swarmBonus}</p>
-              <button type="button" class="btn ${isActive ? 'btn-navy' : 'btn-outline'} btn-sm btn-full accept-offer" data-cid="${o.camp_id}" data-wrap="${o.wrap}">
-                ${isActive ? '✓ Active on Your Vehicle' : 'Accept Campaign Offer'}
-              </button>
-            </article>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.accept-offer').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            IntishaarStore.updateDriver({ active_campaign_id: btn.dataset.cid, active_wrap: btn.dataset.wrap });
-            document.getElementById('drvHeroGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'signin'));
-      document.querySelectorAll('.drv-waitlist-btn').forEach((b) => b.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist')));
-      window.addEventListener('intishaar:authchange', () => {
-        const u = IntishaarAuth.getUser();
-        if (u) document.getElementById('dName').value = u.name;
-        renderDriverApp();
-      });
-      renderDriverApp();
-            IntishaarUI.toast(`Wrap campaign switched to ${btn.dataset.cid}! Free install voucher sent.`);
-          });
-        });
-
-        // Payout table
-        document.getElementById('payoutTableBody').innerHTML = d.payouts.map((p) => `
-          <tr>
-            <td>${p.date}</td>
-            <td><strong>${p.campaign}</strong></td>
-            <td>${p.km.toLocaleString()} km</td>
-            <td>${p.bonus}</td>
-            <td style="color: #059669; font-weight: 800;">${p.amount}</td>
-          </tr>
-        `).join('');
+      function render() {
+        const { driverProfile: d, campaigns } = IntishaarStore.getAll();
+        const camp = campaigns.find((c) => c.camp_id === d.active_campaign_id);
+        const offer = IntishaarStore.getAll().marketplaceOffers.find((o) => o.camp_id === d.active_campaign_id);
+        $('drvName').textContent = tr(d.full_name);
+        $('drvCar').innerHTML = `${esc(tr(d.car_model))} · ${ltr(d.plate_num)}`;
+        $('drvEarn').textContent = `$${Number(d.month_earned_usd).toFixed(2)}`;
+        $('drvKm').textContent = `${num(d.month_km)} ${t('km', 'كم')}`;
+        $('drvBle').innerHTML = ltr(d.beacon_id);
+        $('drvCamp').textContent = tr(camp ? camp.brand_name : offer ? offer.brand : '');
+        $('drvPill').textContent = d.online ? t('On a trip', 'في رحلة') : t('Offline', 'غير متصل');
+        $('drvPill').classList.toggle('live', !!d.online);
+        $('goBtn').innerHTML = IntishaarUI.icon(d.online ? 'stop' : 'play') + `<span>${d.online ? t('End the trip', 'إنهاء الرحلة') : t('Start a demo trip', 'ابدأ رحلة تجريبية')}</span>`;
       }
-
-      const goBtn = document.getElementById('goOnlineBtn');
-      goBtn.addEventListener('click', () => {
-        const d = IntishaarStore.getDriver();
-        const nextOnline = !d.online;
-        IntishaarStore.updateDriver({ online: nextOnline });
-        goBtn.textContent = nextOnline ? '⏹ End GPS Trip & Save Earnings' : '▶ Go Online & Simulate GPS Trip';
-        if (nextOnline) {
-          IntishaarUI.toast('GPS & BLE D15N Sensor Online! Logging live mileage & earnings...');
-          tripTimer = setInterval(() => {
-            const cur = IntishaarStore.getDriver();
-            IntishaarStore.updateDriver({
-              month_km: cur.month_km + 1.4,
-              month_earned_usd: +(cur.month_earned_usd + 0.45).toFixed(2),
-            });
-            document.getElementById('drvHeroGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'signin'));
-      document.querySelectorAll('.drv-waitlist-btn').forEach((b) => b.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist')));
-      window.addEventListener('intishaar:authchange', () => {
-        const u = IntishaarAuth.getUser();
-        if (u) document.getElementById('dName').value = u.name;
-        renderDriverApp();
-      });
-      renderDriverApp();
-          }, 1500);
-        } else {
-          clearInterval(tripTimer);
-          IntishaarUI.toast('Trip saved! Earnings credited to your monthly balance.');
-        }
-        document.getElementById('drvHeroGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'signin'));
-      document.querySelectorAll('.drv-waitlist-btn').forEach((b) => b.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist')));
-      window.addEventListener('intishaar:authchange', () => {
-        const u = IntishaarAuth.getUser();
-        if (u) document.getElementById('dName').value = u.name;
-        renderDriverApp();
-      });
-      renderDriverApp();
+      function renderOffers() {
+        const { driverProfile: d, marketplaceOffers } = IntishaarStore.getAll();
+        $('offers').innerHTML = marketplaceOffers.map((o) => {
+          const on = o.camp_id === d.active_campaign_id;
+          return `<article class="offer" style="--c:${/^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#1E4B8F'}"><i></i>
+            <div><h3 class="h4">${esc(tr(o.brand))}</h3><p>${esc(tr(o.wrap))}</p><p>${esc(tr(o.zones))}</p></div>
+            <div class="offer-p num">${esc(tr(o.payoutRange).replace(' / mo', ' a month').replace(' / zone', ' a zone'))}<small>${esc(tr(o.swarmBonus))}</small></div>
+            <button type="button" class="btn btn-line btn-sm" data-cid="${esc(o.camp_id)}"${on ? ' disabled' : ''}>${on ? t('On your car', 'على سيارتك') : t('Accept', 'اقبل')}<span class="vh"> ${esc(tr(o.brand))}</span></button></article>`;
+        }).join('');
+        $('payouts').innerHTML = d.payouts.map((p) => `<tr><td>${date(p.date)}</td><td>${esc(tr(p.campaign))}</td><td class="th-hide">${num(p.km)} ${t('km', 'كم')}</td><td class="th-hide">${esc(tr(p.bonus))}</td><td><strong>${ltr(p.amount)}</strong></td></tr>`).join('');
+      }
+      $('offers').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cid]');
+        if (!b) return;
+        const o = IntishaarStore.getAll().marketplaceOffers.find((x) => x.camp_id === b.dataset.cid);
+        IntishaarStore.updateDriver({ active_campaign_id: o.camp_id, active_wrap: o.wrap });
+        render();
+        renderOffers();
+        IntishaarUI.toast(t(`${o.brand} is now on your demo car.`, `أصبحت حملة ${tr(o.brand)} على سيارتك التجريبية.`));
       });
 
-      document.getElementById('photoCheckinBtn').addEventListener('click', () => {
-        IntishaarUI.toast('Wrap condition photo verified ✓ — +$10 quality compliance bonus unlocked!');
-        const cur = IntishaarStore.getDriver();
-        IntishaarStore.updateDriver({ month_earned_usd: +(cur.month_earned_usd + 10).toFixed(2) });
-        document.getElementById('drvHeroGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'signin'));
-      document.querySelectorAll('.drv-waitlist-btn').forEach((b) => b.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist')));
-      window.addEventListener('intishaar:authchange', () => {
-        const u = IntishaarAuth.getUser();
-        if (u) document.getElementById('dName').value = u.name;
-        renderDriverApp();
+      function trip(on) {
+        clearInterval(timer);
+        IntishaarStore.updateDriver({ online: on });
+        map.set({ paused: !on });
+        if (on) timer = setInterval(() => {
+          const d = IntishaarStore.getDriver();
+          IntishaarStore.updateDriver({ month_km: d.month_km + 1.4, month_earned_usd: +(d.month_earned_usd + 0.45).toFixed(2) });
+          $('drvEarn').textContent = `$${(d.month_earned_usd + 0.45).toFixed(2)}`;
+          $('drvKm').textContent = `${num(d.month_km + 1.4)} ${t('km', 'كم')}`;
+        }, 1500);
+        render();
+      }
+      $('goBtn').addEventListener('click', () => {
+        const on = !IntishaarStore.getDriver().online;
+        trip(on);
+        IntishaarUI.toast(on ? t('Trip started. Distance and earnings are counting.', 'بدأت الرحلة. تُحتسب المسافة والأرباح الآن.') : t('Trip saved to this month.', 'حُفظت الرحلة ضمن هذا الشهر.'));
       });
-      renderDriverApp();
+      $('photoBtn').addEventListener('click', () => {
+        const d = IntishaarStore.getDriver(), week = Math.floor(Date.now() / 6048e5);
+        if (d.photo_week === week) { IntishaarUI.toast(t('You have already sent this week’s photo.', 'أرسلت صورة هذا الأسبوع من قبل.')); return; }
+        IntishaarStore.updateDriver({ photo_week: week, month_earned_usd: +(d.month_earned_usd + 10).toFixed(2) });
+        render();
+        IntishaarUI.toast(t('Photo check done. $10 added in the demo.', 'تم فحص الصورة، وأضيفت 10 دولارات في العرض التجريبي.'));
       });
 
-      document.getElementById('driverRegForm').addEventListener('submit', (e) => {
+      function prefill() { const u = IntishaarAuth.getUser(); if (u && !$('dName').value) $('dName').value = u.name; }
+      addEventListener('intishaar:authchange', prefill);
+      $('driverForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        IntishaarStore.updateDriver({
-          full_name: document.getElementById('dName').value.trim(),
-          phone: document.getElementById('dPhone').value.trim(),
-          car_model: document.getElementById('dModel').value.trim(),
-          plate_num: document.getElementById('dPlate').value.trim().toUpperCase(),
-          sector: document.getElementById('dSector').value,
-          home_area: document.getElementById('dArea').value.trim(),
-        });
-        document.getElementById('drvHeroGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'signin'));
-      document.querySelectorAll('.drv-waitlist-btn').forEach((b) => b.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist')));
-      window.addEventListener('intishaar:authchange', () => {
-        const u = IntishaarAuth.getUser();
-        if (u) document.getElementById('dName').value = u.name;
-        renderDriverApp();
+        const v = (id) => $(id).value.trim();
+        IntishaarStore.updateDriver({ full_name: v('dName'), phone: v('dPhone'), car_model: v('dModel'), plate_num: v('dPlate').toUpperCase(), sector: v('dSector'), home_area: v('dArea') });
+        render();
+        IntishaarUI.sendInquiry(t('Driver registration', 'تسجيل سائق'), { type: 'Driver registration', name: v('dName'), phone: v('dPhone'), car: v('dModel'), plate: v('dPlate'), sector: v('dSector'), area: v('dArea') },
+          [[t('Name', 'الاسم'), v('dName')], [t('Phone', 'الهاتف'), v('dPhone')], [t('Car', 'السيارة'), v('dModel')], [t('Plate', 'اللوحة'), v('dPlate').toUpperCase()], [t('Work', 'نوع العمل'), $('dSector').selectedOptions[0].textContent], [t('Area', 'المنطقة'), v('dArea')]]);
       });
-      renderDriverApp();
-        IntishaarUI.toast('Driver profile updated! You can now accept campaigns above.');
-        window.scrollTo({ top: 320, behavior: 'smooth' });
-      });
-
-      document.getElementById('drvHeroGoogleBtn').addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'signin'));
-      document.querySelectorAll('.drv-waitlist-btn').forEach((b) => b.addEventListener('click', () => IntishaarAuth.openAuthModal('Driver / Collector', 'waitlist')));
-      window.addEventListener('intishaar:authchange', () => {
-        const u = IntishaarAuth.getUser();
-        if (u) document.getElementById('dName').value = u.name;
-        renderDriverApp();
-      });
-      renderDriverApp();
+      addEventListener('intishaar:langchange', () => { render(); renderOffers(); });
+      prefill();
+      render();
+      renderOffers();
     })();
   </script>
 </body>

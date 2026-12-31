@@ -9,3 +9,6 @@ package-lock.json
 legacy-tracker
 CNAME
 README.md
+.git
+.github
+.gitignore

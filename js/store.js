@@ -192,7 +192,7 @@ window.IntishaarStore = (() => {
     addCampaign(camp) {
       const data = load();
       const newCamp = {
-        camp_id: 'CMP-' + (101 + data.campaigns.length),
+        camp_id: 'CMP-' + (1 + Math.max(100, ...data.campaigns.map((c) => +String(c.camp_id).slice(4) || 0), 104)),
         impressions: camp.cars_num * 14200,
         distance_km: camp.cars_num * 310,
         status: 'Active',

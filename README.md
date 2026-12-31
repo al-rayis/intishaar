@@ -8,28 +8,37 @@ Official Facebook Page: [facebook.com/IntishaarTech](https://www.facebook.com/In
 
 ## Platform Architecture (Branch: `intishaar`)
 
-This branch contains the complete, bilingual (**English / Arabic RTL**), Material Design 3 **Intishaar** web platform and interactive Brand & Driver prototype portals, while preserving the original 2018 PHP/MySQL/Firebase tracker under [`legacy-tracker/`](./legacy-tracker/).
+This branch contains the complete bilingual (**English / Arabic RTL**) **Intishaar** website: static HTML, CSS and JavaScript with no build step, and interactive Brand & Driver prototype portals, while preserving the original 2018 PHP/MySQL/Firebase tracker under [`legacy-tracker/`](./legacy-tracker/).
 
 ### Pages & Interactive Modules
 
 | Page | Purpose |
 | :--- | :--- |
-| `index.html` | Flagship landing page preserving the original golden-yellow Intishaar hero, 6-service ecosystem, App Store & Google Play "Coming Soon" mobile app showcase, dual-audience wrap calculator, and Golden/Diamond packages |
-| `services.html` | Full on-vehicle advertising catalog: 360° / 270° / 180° wraps, interactive Smart Digital Taxi-Top & Airport LED dayparting simulator, Event Swarms, BLE D15N retargeting, and channel comparison |
-| `gis-services.html` | Dedicated Geomarketing & Field Data Collection services with an interactive GIS Layer Explorer (`Traffic`, `Catchments`, `POIs`, `Spending Power`) and live GeoJSON sample export |
-| `campaign-builder.html` | 5-step self-serve Brand Campaign Builder with live SVG vehicle wrap studio preview; launches campaigns directly into `brand-portal.html` and `drivers.html` via shared state |
-| `brand-portal.html` | Live Brand Portal (Ad Dash 2.0): GPS route/heatmap/BLE map, clickable vehicle telemetry inspector, Event Swarm dispatch simulation, attribution lift bars, and CSV report export |
-| `drivers.html` | Driver & Field Agent Portal with an interactive mobile app simulator (live GPS trip tracking, BLE D15N pairing, earnings ticker), active wrap & data-collection marketplace, payout ledger, and onboarding form |
-| `news.html` | Filterable company newsroom featuring SITEX 2018 (Pavilion 2 with ANKAGEO & Khartoum360), official Facebook archive posts, and product announcements |
-| `about.html` | Company story (Est. April 1, 2018), 2018–2026 heritage timeline, leadership, certified installer network, bilingual FAQ, and contact form |
-| `case-studies.html` | Measured OOH, Event Swarm, and Geomarketing/POI field-data case studies |
+| `index.html` | Home page: gold hero, service overview, wrap estimator with a photographic preview, app showcase, packages |
+| `services.html` | Vehicle ads: 360° / 270° / 180° wraps, LED roof-screen simulator, event swarms, retargeting, channel comparison |
+| `gis-services.html` | Geomarketing and field data, with an interactive map (`Traffic`, `Catchments`, `POIs`, `Spending power`) and GeoJSON export |
+| `campaign-builder.html` | 5-step campaign builder with a live wrap preview; launches into `brand-portal.html` and `drivers.html` through shared state |
+| `brand-portal.html` | Demo portal: routes / heatmap / BLE map, event swarm, vehicle inspector, lift, CSV export |
+| `drivers.html` | Driver page: app simulator, campaign offers, payouts, registration |
+| `news.html` | Filterable news with full stories, including SITEX 2018 |
+| `about.html` | Company story, 2018–2026 timeline, partners, FAQ, contact form |
+| `case-studies.html` | Three case studies, installer network, FAQ, contact form |
 
 ### Core Modules
-* `css/main.css` — Material Design 3 tonal surface system, responsive breakpoints, and RTL support
-* `js/store.js` — Client-side state store modeled on the original `intishaar_db` schema (`brand`, `campaign`, `car`, `driver`, `location`)
-* `js/auth.js` — Google Account registration & sign-in module (ready for Google Identity Services / Firebase Google OAuth)
-* `js/shared.js` — Global navigation bar, signed-in Google user chip, footer, toasts, and EN/AR switching
+* `css/main.css`: design tokens, components, page styles, RTL and responsive rules
+* `js/i18n.js`: language helpers, plus the dictionary for values kept in the store
+* `js/shared.js`: header, footer, icons, dialogs, toasts, language switch, form hand-off
+* `js/store.js`: browser state store (localStorage) modeled on the original `intishaar_db` schema
+* `js/auth.js`: sign-in dialog
+* `js/studio.js`: photographic wrap previews, composited from the `assets/studio-*.webp` layers
+* `js/map.js`: vector map of Khartoum on canvas (schematic geometry, simulated fleet and POIs)
 * `legacy-tracker/` — Preserved original 2018 PHP/MySQL/Firebase location-tracking source code
+
+### Editing notes
+* **Arabic:** write the English in the HTML and the Arabic in `data-ar` on the same element. Use `data-ar-placeholder`, `data-ar-label` (for `aria-label`) and `data-ar-alt` for attributes, and `IntishaarI18n.t(en, ar)` in scripts. `?lang=ar` opens a page in Arabic.
+* **Google sign-in:** real Google sign-in turns on when `window.INTISHAAR_GOOGLE_CLIENT_ID` is set before `js/auth.js` loads. Without it, the dialog saves a profile in the visitor's browser only.
+* **Forms:** there is no server. Forms open the visitor's email app with a message addressed to info@intishaar.com.
+* **Images:** each photo has a `.webp` copy that pages load first. Regenerate it when you replace a photo.
 
 ---
 

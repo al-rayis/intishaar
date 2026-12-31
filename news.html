@@ -2,243 +2,196 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>News, Press &amp; Milestones | Intishaar GIS Ltd.</title>
-  <meta name="description" content="Official newsroom, exhibition highlights (SITEX & ANKAGEO), product launches, mobile app announcements, and community stories from Intishaar GIS Ltd. since 2018." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News, exhibitions and product updates | Intishaar</title>
+  <meta name="title-ar" content="الأخبار والمعارض وتحديثات المنتجات | إنتشار" />
+  <meta name="description" content="Intishaar news since April 2018, from the SITEX 2018 stand with ANKAGEO and Khartoum360 to geomarketing, field data and the upcoming driver app." />
+  <meta name="theme-color" content="#0E2244" />
+  <link rel="canonical" href="https://intishaar.com/news.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Intishaar" />
+  <meta property="og:title" content="News, exhibitions and product updates | Intishaar" />
+  <meta property="og:description" content="Intishaar news since April 2018, from the SITEX 2018 stand with ANKAGEO and Khartoum360 to geomarketing, field data and the upcoming driver app." />
+  <meta property="og:url" content="https://intishaar.com/news.html" />
+  <meta property="og:image" content="https://intishaar.com/assets/sitex-2018.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/main.css" />
-  <style>
-    .featured-news {
-      display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center;
-      background: #FFFFFF; border: 1px solid var(--md-outline-variant); border-radius: var(--radius-xl);
-      overflow: hidden; box-shadow: var(--elev-2); margin-bottom: 44px;
-    }
-    .featured-news-media img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: left center; }
-    .featured-news-body { padding: 34px 34px 34px 4px; }
-    .news-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-    .news-filter-btn {
-      background: #FFFFFF; border: 1.5px solid var(--md-outline-variant); border-radius: var(--radius-pill);
-      padding: 8px 18px; font-size: 0.84rem; font-weight: 700; color: var(--navy); cursor: pointer; font-family: inherit;
-    }
-    .news-filter-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-    .news-meta { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--md-on-surface-variant); font-weight: 700; margin-bottom: 10px; }
-    .fb-quote-box {
-      background: var(--md-surface-container-low); border-inline-start: 4px solid var(--gold-deep);
-      padding: 14px 16px; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.92rem;
-      color: var(--navy); margin: 14px 0; direction: rtl; text-align: right;
-    }
-    @media (max-width: 960px) {
-      .featured-news { grid-template-columns: 1fr; }
-      .featured-news-body { padding: 26px; }
-    }
-  </style>
+  <script>
+    (() => {
+      let l = new URLSearchParams(location.search).get('lang');
+      try { if (l === 'ar' || l === 'en') localStorage.setItem('intishaar_lang', l); else l = localStorage.getItem('intishaar_lang'); } catch {}
+      if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    })();
+  </script>
 </head>
 <body data-page="news">
   <header id="siteHeader"></header>
-
-  <section class="page-hero">
-    <div class="container page-hero-inner">
-      <span class="eyebrow gold" data-en="INTISHAAR NEWSROOM • EST. 2018" data-ar="أخبار وفعاليات إنتشار • منذ 2018">INTISHAAR NEWSROOM &bull; EST. 2018</span>
-      <h1 data-en="News, Exhibitions, Partnerships &amp; Product Launches" data-ar="الأخبار، المعارض، الشراكات وإطلاق المنتجات">News, Exhibitions, Partnerships &amp; Product Launches</h1>
-      <p data-en="Follow Intishaar's journey since April 2018 — from our landmark SITEX Pavilion 2 showcase with ANKAGEO and Khartoum360 to our new Geomarketing GIS suite and upcoming Mobile App." data-ar="تابع مسيرة إنتشار منذ أبريل 2018 — من مشاركتنا البارزة في معرض SITEX بالتعاون مع ANKAGEO و Khartoum360 حتى خدمات التسويق الجغرافي وتطبيق الجوال المرتقب.">
-        Follow Intishaar's journey since April 2018 &mdash; from our landmark SITEX Pavilion 2 showcase with ANKAGEO and Khartoum360 to our new Geomarketing GIS suite and upcoming Mobile App.
-      </p>
-      <div class="hero-actions-row">
-        <a href="https://www.facebook.com/IntishaarTech/" target="_blank" rel="noopener" class="btn btn-gold" data-en="Follow @IntishaarTech on Facebook ↗" data-ar="تابع صفحتنا الرسمية على فيسبوك ↗">Follow @IntishaarTech on Facebook &nearr;</a>
-        <a href="about.html" class="btn btn-outline-light" data-en="Read Full Company Story" data-ar="تعرّف على قصة إنتشار">Read Full Company Story</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-light">
-    <div class="container">
-      <!-- FEATURED STORY: SITEX 2018 & ANKAGEO -->
-      <article class="featured-news">
-        <div class="featured-news-media">
-          <img src="assets/sitex-2018.jpg" alt="Intishaar, ANKAGEO and Khartoum360 Official Booth at SITEX 2018" />
+  <main id="main">
+    <section class="ph night">
+      <div class="wrap">
+        <h1 class="h1" data-ar="أخبار إنتشار منذ 2018">Intishaar news, since 2018</h1>
+        <p class="lead" data-ar="من جناحنا في سيتكس مع ANKAGEO وKhartoum360 إلى خدمات التسويق الجغرافي وتطبيق السائقين القادم.">From our SITEX stand with ANKAGEO and Khartoum360 to geomarketing services and the upcoming driver app.</p>
+        <div class="btns">
+          <a href="https://www.facebook.com/IntishaarTech/" target="_blank" rel="noopener" class="btn btn-gold"><span data-ar="تابع <bdi>@IntishaarTech</bdi> على فيسبوك">Follow @IntishaarTech on Facebook</span><svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="about.html" class="btn btn-line" data-ar="قصة الشركة">Read the company story</a>
         </div>
-        <div class="featured-news-body">
-          <div class="news-meta">
-            <span class="badge-pill pink" style="margin: 0;">Featured Exhibition</span>
-            <span>Nov 27 – Dec 1, 2018 &bull; Khartoum, Sudan</span>
+      </div>
+    </section>
+
+    <section class="sec mist">
+      <div class="wrap">
+        <article class="feat">
+          <picture><source srcset="assets/sitex-2018.webp" type="image/webp" /><img src="assets/sitex-2018.jpg" alt="The Intishaar, ANKAGEO and Khartoum360 stand at SITEX 2018" data-ar-alt="جناح إنتشار وANKAGEO وKhartoum360 في معرض سيتكس 2018" width="1920" height="1080" fetchpriority="high" /></picture>
+          <div class="feat-b">
+            <div class="meta"><span class="tagc p" data-ar="معرض">Exhibition</span><span data-ar="27 نوفمبر – 1 ديسمبر 2018، الخرطوم">27 Nov – 1 Dec 2018, Khartoum</span></div>
+            <h2 class="h2" data-ar="إنتشار وANKAGEO التركية في الصالة الثانية بمعرض سيتكس">Intishaar and Turkey’s ANKAGEO at SITEX Pavilion 2</h2>
+            <p class="muted" data-ar="في أرض المعارض ببري، وبجوار زين وسوداني وMTN ومركز النيل لأبحاث التقنية والمركز القومي للمعلومات، عرضنا إعلانات المركبات المتتبعة عبر GPS إلى جانب سيارة Khartoum360 للتصوير البانورامي للشوارع.">At the Burri Exhibition Grounds, alongside Zain, Sudani, MTN, the Nile Center for Technology Research and the National Information Center, we showed GPS-tracked vehicle advertising next to the Khartoum360 street-mapping car.</p>
+            <p class="quote" lang="ar" data-latin>«ليس مجرد معرض بل ملتقى للأفكار والمنتجات الذكية وفرصة لعقد الصفقات وإنشاء الشراكات الذكية.»</p>
+            <div class="btns"><button type="button" class="btn btn-navy" data-story="sitex" data-ar="اقرأ القصة كاملة">Read the full story</button><a class="btn btn-line" href="https://www.facebook.com/photo?fbid=489629444863242&amp;set=a.517910913669672" target="_blank" rel="noopener"><span data-ar="المنشور الأصلي على فيسبوك">Original Facebook post</span><svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></div>
           </div>
-          <h2 style="font-size: 1.75rem; color: var(--navy); line-height: 1.22; margin-bottom: 12px;" data-en="Intishaar &amp; Turkish Geospatial Leader ANKAGEO Debut at SITEX Pavilion 2" data-ar="إنتشار تشارك في معرض SITEX بالشراكة مع شركة ANKAGEO التركية">Intishaar &amp; Turkish Geospatial Leader ANKAGEO Debut at SITEX Pavilion 2</h2>
-          <p style="font-size: 0.94rem; color: var(--md-on-surface-variant); margin-bottom: 12px;">
-            Exhibiting in Pavilion 2 at Burri Exhibition Grounds alongside Sudan's largest telecom and ICT leaders (Zain, Sudani, MTN, Nile Center for Technology Research, and the National Information Center), Intishaar and ANKAGEO unveiled live GPS-tracked vehicle advertising alongside the <strong>Khartoum360</strong> panoramic street-mapping car.
-          </p>
-          <div class="fb-quote-box">
-            «يسرنا إعلان مشاركة خدمة إنتشار الإلكترونية في معرض SITEX بالتعاون مع شركة ANKAGEO التركية... ليس مجرد معرض بل ملتقى للأفكار والمنتجات الذكية وفرصة لعقد الصفقات وإنشاء الشراكات الذكية.»
-          </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 16px;">
-            <button type="button" class="btn btn-navy btn-sm read-story-btn" data-story="sitex">Read Full Press Recap</button>
-            <a href="https://www.facebook.com/photo?fbid=489629444863242&set=a.517910913669672" target="_blank" rel="noopener" class="card-link" style="margin: 0;">View Original Facebook Post &nearr;</a>
-          </div>
+        </article>
+
+        <div class="filters" id="filters" role="group" aria-label="Filter news" data-ar-label="تصفية الأخبار">
+          <button type="button" class="zone" data-cat="all" aria-pressed="true" data-ar="الكل">All</button>
+          <button type="button" class="zone" data-cat="product" aria-pressed="false" data-ar="المنتجات والتطبيق">Products and app</button>
+          <button type="button" class="zone" data-cat="exhibition" aria-pressed="false" data-ar="المعارض والشراكات">Exhibitions and partners</button>
+          <button type="button" class="zone" data-cat="community" aria-pressed="false" data-ar="السائقون والمعلنون">Drivers and brands</button>
         </div>
-      </article>
+        <p class="vh" id="filterStatus" role="status"></p>
 
-      <!-- CATEGORY FILTERS -->
-      <div class="news-filter-bar" id="newsFilters">
-        <button type="button" class="news-filter-btn active" data-cat="all">All News &amp; Updates</button>
-        <button type="button" class="news-filter-btn" data-cat="product">Product &amp; App</button>
-        <button type="button" class="news-filter-btn" data-cat="exhibition">Exhibitions &amp; Partnerships</button>
-        <button type="button" class="news-filter-btn" data-cat="community">Driver &amp; Brand Community</button>
-      </div>
-
-      <!-- NEWSROOM GRID -->
-      <div class="grid-3" id="newsGrid">
-        <!-- News 1: Mobile App Coming Soon -->
-        <article class="card news-item" data-cat="product">
-          <img src="assets/app-driver-screen.jpg" alt="Intishaar Mobile App Coming Soon" class="service-card-img" style="object-position: top;" />
-          <div class="news-meta"><span class="badge-pill" style="margin: 0;">Product Launch</span><span>2026</span></div>
-          <h3>Intishaar Mobile App Coming Soon to App Store &amp; Google Play</h3>
-          <p>Our unified Material Design 3 mobile app brings GPS+BLE wrap verification, Swarm surge alerts, and paid Field Data Collection missions to iOS and Android drivers.</p>
-          <button type="button" class="card-link read-story-btn" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" data-story="app">Read Announcement &rarr;</button>
-        </article>
-
-        <!-- News 2: Geomarketing & Field Data -->
-        <article class="card news-item" data-cat="product">
-          <img src="assets/geomarketing-gis.jpg" alt="Intishaar Geomarketing & Field Data Services" class="service-card-img" />
-          <div class="news-meta"><span class="badge-pill blue" style="margin: 0;">GIS &amp; Data</span><span>2026</span></div>
-          <h3>Intishaar GIS Ltd. Launches Enterprise Geomarketing &amp; Field Data Suite</h3>
-          <p>Expanding our spatial engineering heritage into site selection, 10-minute retail catchments, commercial POI censuses, and GeoJSON/Shapefile enterprise deliverables.</p>
-          <a href="gis-services.html" class="card-link">Explore GIS Services &rarr;</a>
-        </article>
-
-        <!-- News 3: SITEX Floor Plan & Announcement -->
-        <article class="card news-item" data-cat="exhibition">
-          <img src="assets/intishaar-news.jpg" alt="SITEX Pavilion 2 Official Floor Plan Announcement" class="service-card-img" />
-          <div class="news-meta"><span class="badge-pill pink" style="margin: 0;">SITEX Pavilion 2</span><span>Nov 24, 2018</span></div>
-          <h3>Official SITEX Pavilion 2 Booth Announcement With ANKAGEO</h3>
-          <p>Organized by the Sudanese Free Zones &amp; Markets Co. under the Ministry of ICT and NIC — Intishaar showcased next-gen mobile ads in the main 2,601 m&sup2; Pavilion 2 hall.</p>
-          <button type="button" class="card-link read-story-btn" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" data-story="sitex">Read Details &rarr;</button>
-        </article>
-
-        <!-- News 4: Geo-Targeted Tracking Launch (Jan 5, 2019 FB post) -->
-        <article class="card news-item" data-cat="community">
-          <img src="assets/digital-top.jpg" alt="Geo-targeted route tracking campaign" class="service-card-img" />
-          <div class="news-meta"><span class="badge-pill green" style="margin: 0;">Platform Milestone</span><span>Jan 5, 2019</span></div>
-          <h3>Guaranteed Citywide Reach With Real-Time Route &amp; Zone Control</h3>
-          <p>Announced live geographic campaign selection and real-time vehicle route tracking — empowering advertisers to monitor moving fleets directly from their office.</p>
-          <button type="button" class="card-link read-story-btn" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" data-story="tracking">View Original Post &rarr;</button>
-        </article>
-
-        <!-- News 5: Driver Recruitment Campaign (Nov 24, 2018 FB post) -->
-        <article class="card news-item" data-cat="community">
-          <img src="assets/hero-car.jpg" alt="Intishaar Driver Campaign Wrap & Drive" class="service-card-img" />
-          <div class="news-meta"><span class="badge-pill" style="margin: 0;">Driver Community</span><span>Nov 24, 2018</span></div>
-          <h3>#لصق_وسوق_إنت_الكسبان — Opening Intishaar's Driver Network</h3>
-          <p>Launched our signature driver empowerment drive: choose an ad wrap you like, drive your regular Khartoum routes, and collect steady earnings with zero effort.</p>
-          <button type="button" class="card-link read-story-btn" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" data-story="drivers">Read Original Campaign &rarr;</button>
-        </article>
-
-        <!-- News 6: Official Founding (April 1, 2018) -->
-        <article class="card news-item" data-cat="exhibition">
-          <img src="assets/intishaar.png" alt="Intishaar Founded April 2018" class="service-card-img" style="object-fit: contain; background: #FFFDF5;" />
-          <div class="news-meta"><span class="badge-pill purple" style="margin: 0;">Company Founding</span><span>Apr 1, 2018</span></div>
-          <h3>Intishaar Officially Launches: "إنتشار في كل مكان"</h3>
-          <p>Established on April 1, 2018, introducing Sudan's first technology-driven on-vehicle advertising network starting with Khartoum Airport and urban taxi fleets.</p>
-          <a href="about.html#timeline" class="card-link">Explore Full 2018–2026 Timeline &rarr;</a>
-        </article>
-      </div>
-
-      <!-- OFFICIAL FACEBOOK COMMUNITY BANNER -->
-      <div class="card card-flat" style="margin-top: 40px; background: var(--navy); color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
-        <div style="max-width: 680px;">
-          <span class="eyebrow gold" style="margin-bottom: 8px;">OFFICIAL COMMUNITY &bull; SINCE APRIL 1, 2018</span>
-          <h3 style="color: #FFFFFF; font-size: 1.4rem; margin-bottom: 6px;">Follow «إنتشار intishaar» on Facebook</h3>
-          <p style="color: rgba(255,255,255,0.78);">Join 680+ followers, brand partners, and drivers on our official Facebook page for live exhibition photos, driver calls, and campaign updates.</p>
+        <div class="posts" id="posts">
+          <article class="post w" data-cat="product">
+            <picture><source srcset="assets/app-missions-screen.webp" type="image/webp" /><img src="assets/app-missions-screen.jpg" alt="Driver app listing wrap campaigns and field data missions" data-ar-alt="تطبيق السائقين: حملات التغليف ومهام جمع البيانات" width="756" height="1344" loading="lazy" decoding="async" /></picture>
+            <div class="meta"><span class="tagc" data-ar="التطبيق">App</span><span>2026</span></div>
+            <h3 class="h3" data-ar="تطبيق إنتشار قادم إلى App Store وGoogle Play">The Intishaar app is coming to the App Store and Google Play</h3>
+            <p class="muted" data-ar="توثيق التغليف عبر GPS وBLE، وتنبيهات المواكب، ومهام جمع البيانات المدفوعة في تطبيق واحد.">Wrap verification by GPS and BLE, swarm alerts and paid field data missions in one app.</p>
+            <button type="button" class="alink" data-story="app"><span data-ar="اقرأ الإعلان">Read the announcement</span><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="post w" data-cat="product">
+            <picture><source srcset="assets/geomarketing-gis.webp" type="image/webp" /><img src="assets/geomarketing-gis.jpg" alt="City map with traffic and catchment layers" data-ar-alt="خريطة مدينة بطبقات الحركة ونطاقات الجذب" width="1344" height="756" loading="lazy" decoding="async" /></picture>
+            <div class="meta"><span class="tagc b" data-ar="نظم المعلومات الجغرافية">GIS and data</span><span>2026</span></div>
+            <h3 class="h3" data-ar="إطلاق خدمات التسويق الجغرافي والبيانات الميدانية للمؤسسات">Geomarketing and field data services launch for business</h3>
+            <p class="muted" data-ar="اختيار المواقع، ونطاقات الجذب في 10 دقائق، وحصر المحال، مع تسليم الملفات بصيغتي GeoJSON وShapefile.">Site selection, 10-minute catchments and POI censuses, delivered as GeoJSON or Shapefile.</p>
+            <a href="gis-services.html" class="alink"><span data-ar="تعرّف على الخدمات">See the services</span><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="post" data-cat="community">
+            <picture><source srcset="assets/digital-top.webp" type="image/webp" /><img src="assets/digital-top.jpg" alt="Taxi with a digital roof screen" data-ar-alt="سيارة أجرة بشاشة رقمية علوية" width="1344" height="756" loading="lazy" decoding="async" /></picture>
+            <div class="meta"><span class="tagc g" data-ar="المنصة">Platform</span><time datetime="2019-01-05" data-ar="5 يناير 2019">5 Jan 2019</time></div>
+            <h3 class="h3" data-ar="اختيار منطقة الحملة وتتبع مسار المركبات">Choose the campaign area and follow every route</h3>
+            <p class="muted" data-ar="أصبح بإمكان المعلن تحديد المنطقة الجغرافية ومتابعة سياراته من مكتبه.">Advertisers can now pick the area and follow their vehicles from the office.</p>
+            <button type="button" class="alink" data-story="tracking"><span data-ar="اقرأ المنشور الأصلي">Read the original post</span><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="post" data-cat="exhibition">
+            <picture><source srcset="assets/intishaar-news.webp" type="image/webp" /><img src="assets/intishaar-news.jpg" alt="Floor plan of SITEX Pavilion 2 with the Intishaar stand" data-ar-alt="مخطط الصالة الثانية في سيتكس مع جناح إنتشار" width="1286" height="967" loading="lazy" decoding="async" /></picture>
+            <div class="meta"><span class="tagc p" data-ar="سيتكس، الصالة الثانية">SITEX Pavilion 2</span><time datetime="2018-11-24" data-ar="24 نوفمبر 2018">24 Nov 2018</time></div>
+            <h3 class="h3" data-ar="الإعلان عن جناحنا في سيتكس مع ANKAGEO">Our SITEX stand with ANKAGEO is announced</h3>
+            <p class="muted" data-ar="صالة مساحتها 2,601 متر مربع، بتنظيم الشركة السودانية للمناطق والأسواق الحرة.">A 2,601 m² hall, organised by the Sudanese Free Zones and Markets Company.</p>
+            <button type="button" class="alink" data-story="sitex"><span data-ar="اقرأ التفاصيل">Read the details</span><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="post" data-cat="community">
+            <picture><source srcset="assets/hero-car.webp" type="image/webp" /><img src="assets/hero-car.jpg" alt="Car with an Intishaar wrap" data-ar-alt="سيارة بتغليف إنتشار" width="1344" height="756" loading="lazy" decoding="async" /></picture>
+            <div class="meta"><span class="tagc" data-ar="السائقون">Drivers</span><time datetime="2018-11-24" data-ar="24 نوفمبر 2018">24 Nov 2018</time></div>
+            <h3 class="h3" data-ar="«لصق وسوق، إنت الكسبان»: فتح باب التسجيل للسائقين">“Stick it, drive it, you win”: the driver network opens</h3>
+            <p class="muted" data-ar="اختر الإعلان الذي يعجبك، وقُد على طرقك المعتادة، واستلم دخلاً ثابتاً.">Pick an ad you like, drive your usual routes and collect a steady income.</p>
+            <button type="button" class="alink" data-story="drivers"><span data-ar="اقرأ المنشور الأصلي">Read the original post</span><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="post x" data-cat="exhibition">
+            <picture><source srcset="assets/intishaar.webp" type="image/webp" /><img src="assets/intishaar.png" alt="The first Intishaar wrap concept from 2018" data-ar-alt="أول تصميم تغليف لإنتشار عام 2018" width="1024" height="768" loading="lazy" decoding="async" /></picture>
+            <div class="x-b"><div class="meta"><span class="tagc b" data-ar="التأسيس">Founding</span><time datetime="2018-04-01" data-ar="1 أبريل 2018">1 Apr 2018</time></div>
+            <h3 class="h3" data-ar="انطلاق إنتشار رسمياً: «إنتشار في كل مكان»">Intishaar launches under the line “Intishaar everywhere”</h3>
+            <p class="muted" data-ar="أول شبكة سودانية للإعلان على المركبات تقودها التقنية، بدءاً من مطار الخرطوم وسيارات الأجرة.">Sudan’s first technology-led vehicle advertising network, starting with Khartoum Airport and city taxis.</p>
+            <a href="about.html#timeline" class="alink"><span data-ar="شاهد مسيرتنا من 2018 إلى 2026">See the timeline, 2018 to 2026</span><svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
         </div>
-        <a href="https://www.facebook.com/IntishaarTech/" target="_blank" rel="noopener" class="btn btn-gold">Visit facebook.com/IntishaarTech &nearr;</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- ARTICLE READER MODAL -->
-  <div class="modal-backdrop hidden" id="storyModal" role="dialog" aria-modal="true">
-    <div class="g-modal-box" style="width: min(640px, 100%); max-height: 90vh; overflow-y: auto;">
-      <button type="button" class="modal-close" id="closeStoryModal" aria-label="Close">&times;</button>
-      <span class="badge-pill" id="smTag">News</span>
-      <h3 id="smTitle" style="font-size: 1.45rem; color: var(--navy); margin-bottom: 6px;"></h3>
-      <small id="smDate" style="display: block; color: var(--md-on-surface-variant); margin-bottom: 16px; font-weight: 700;"></small>
-      <div id="smBody" style="font-size: 0.94rem; color: var(--md-on-surface); line-height: 1.72;"></div>
-    </div>
+        <aside class="tile t-gold fb">
+          <div><h2 class="h3" data-ar="تابعنا على فيسبوك">Follow us on Facebook</h2><p class="muted" style="margin-top:8px" data-ar="أكثر من 680 متابعاً لصور المعارض ونداءات السائقين وأخبار الحملات منذ 1 أبريل 2018.">More than 680 followers get exhibition photos, driver calls and campaign news. Online since 1 April 2018.</p></div>
+          <a href="https://www.facebook.com/IntishaarTech/" target="_blank" rel="noopener" class="btn btn-navy"><bdi>@IntishaarTech</bdi><svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="stTitle" hidden>
+    <article class="modal-box story">
+      <button type="button" class="modal-x" data-close aria-label="Close" data-ar-label="إغلاق"><svg class="i" aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <div class="meta"><span class="tagc" id="stTag"></span><span id="stDate"></span></div>
+      <h2 id="stTitle"></h2>
+      <div class="story-b" id="stBody"></div>
+    </article>
   </div>
 
   <footer id="siteFooter"></footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/shared.js"></script>
   <script>
     (() => {
-      // Category filter
-      document.querySelectorAll('#newsFilters .news-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#newsFilters .news-filter-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const cat = btn.dataset.cat;
-          document.querySelectorAll('#newsGrid .news-item').forEach((card) => {
-            card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
-          });
-        });
-      });
-
-      const stories = {
+      const { t } = IntishaarI18n;
+      const $ = (id) => document.getElementById(id);
+      const q = (s) => `<blockquote class="quote" lang="ar" data-latin>${s}</blockquote>`;
+      const STORIES = {
         sitex: {
-          tag: 'SITEX 2018 • Pavilion 2',
-          title: 'Intishaar & ANKAGEO Showcase Mobile Advertising & Khartoum360 at SITEX 2018',
-          date: 'November 27 – December 1, 2018 • Burri Exhibition Grounds, Khartoum',
-          html: `
-            <p style="margin-bottom:12px;">Intishaar Electronic Service officially participated in <strong>SITEX 2018</strong> — Sudan's premier annual Information &amp; Communications Technology exhibition organized by the Sudanese Free Zones &amp; Markets Company under the Ministry of Information, Communications &amp; IT in coordination with the National Information Center (NIC).</p>
-            <p style="margin-bottom:12px;">Positioned in the heart of <strong>Pavilion 2</strong> right next to Zain, Sudani, MTN, and Nile Center for Technology Research, Intishaar partnered with Turkish geospatial leader <strong>ANKAGEO</strong> to demonstrate both GPS-tracked on-vehicle advertising and the <strong>Khartoum360</strong> panoramic mobile mapping vehicle.</p>
-            <div class="fb-quote-box">«يسرنا إعلان مشاركة خدمة إنتشار الإلكترونية في معرض sitex بالتعاون مع شركة ANKAGEO التركية... Great work Intishaar Team we have accomplished a lot in sitex made a lot of friends and deals!!! #إنتشار_في_كل_مكان #مع_إنتشار_إنت_الكسبان»</div>
-          `,
+          tag: ['Exhibition', 'معرض'],
+          title: ['Vehicle advertising and Khartoum360 at SITEX 2018', 'إعلانات المركبات وKhartoum360 في سيتكس 2018'],
+          date: ['27 Nov – 1 Dec 2018, Burri Exhibition Grounds', '27 نوفمبر – 1 ديسمبر 2018، أرض المعارض ببري'],
+          body: () => `<p>${t('Intishaar took part in SITEX 2018, Sudan’s annual information and communications technology exhibition. It was organised by the Sudanese Free Zones and Markets Company under the Ministry of Information, Communications and IT, with the National Information Center.', 'شاركت إنتشار في سيتكس 2018، المعرض السنوي لتقنية المعلومات والاتصالات في السودان، الذي نظمته الشركة السودانية للمناطق والأسواق الحرة تحت إشراف وزارة الإعلام والاتصالات وتقنية المعلومات وبالتنسيق مع المركز القومي للمعلومات.')}</p>
+            <p>${t('Our stand was in Pavilion 2, next to Zain, Sudani, MTN and the Nile Center for Technology Research. With our Turkish partner ANKAGEO we showed GPS-tracked vehicle advertising and the Khartoum360 panoramic mapping car.', 'كان جناحنا في الصالة الثانية بجوار زين وسوداني وMTN ومركز النيل لأبحاث التقنية. وعرضنا مع شريكنا التركي ANKAGEO إعلانات المركبات المتتبعة عبر GPS وسيارة Khartoum360 للتصوير البانورامي.')}</p>
+            ${q('«يسرنا إعلان مشاركة خدمة إنتشار الإلكترونية في معرض sitex بالتعاون مع شركة ANKAGEO التركية... #إنتشار_في_كل_مكان #مع_إنتشار_إنت_الكسبان»')}
+            <p>${t('After the show the team posted: “Great work Intishaar Team, we have accomplished a lot in SITEX, made a lot of friends and deals!”', 'وبعد المعرض كتب الفريق أننا أنجزنا الكثير في سيتكس وكسبنا أصدقاء كثيرين وصفقات عديدة.')}</p>
+            <p><a class="btn btn-line" href="https://www.facebook.com/photo?fbid=489629444863242&amp;set=a.517910913669672" target="_blank" rel="noopener">${t('Original Facebook post', 'المنشور الأصلي على فيسبوك')}${IntishaarUI.icon('external')}</a></p>`,
         },
         app: {
-          tag: 'Product Announcement',
-          title: 'Intishaar Mobile App Coming Soon to Apple App Store & Google Play',
-          date: '2026 Product Roadmap • iOS & Android',
-          html: `
-            <p style="margin-bottom:12px;">We are preparing to launch the official <strong>Intishaar Driver &amp; Field Agent App</strong> on both the Apple App Store and Google Play Store. Built with Google Material Design 3, the app lets drivers pair their BLE D15N vehicle sensor, browse paid car wraps, accept Event Swarm surge bonuses, and earn extra income completing GPS-verified Field Data Collection missions.</p>
-            <p><a href="index.html#mobile-app" class="btn btn-primary btn-sm" style="margin-top:8px;">Preview App Screenshots &amp; Join Waitlist</a></p>
-          `,
+          tag: ['App', 'التطبيق'],
+          title: ['The Intishaar app is coming to iOS and Android', 'تطبيق إنتشار قادم إلى iOS وأندرويد'],
+          date: ['2026', '2026'],
+          body: () => `<p>${t('We are preparing the Intishaar app for drivers and field agents, for the App Store and Google Play.', 'نستعد لإطلاق تطبيق إنتشار للسائقين والباحثين الميدانيين على App Store وGoogle Play.')}</p>
+            <p>${t('Drivers will pair their BLE D15N beacon, browse paid wraps, accept swarm bonuses and earn more by completing GPS-verified field data missions.', 'سيتمكن السائق من ربط حساس BLE D15N وتصفح عروض التغليف وقبول مكافآت المواكب وزيادة دخله بتنفيذ مهام بيانات موثقة بالموقع.')}</p>
+            <p><a class="btn btn-pink" href="drivers.html#app-preview">${t('See the app and join the list', 'شاهد التطبيق وانضم إلى القائمة')}</a></p>`,
         },
         tracking: {
-          tag: 'Official Facebook Archive',
-          title: 'Geo-Targeted Mobile Campaigns & Live Vehicle Route Tracking',
-          date: 'January 5, 2019 • @IntishaarTech',
-          html: `
-            <p style="margin-bottom:12px;">In January 2019, Intishaar rolled out full geographic zone targeting and real-time route monitoring for advertisers across Greater Khartoum:</p>
-            <div class="fb-quote-box">«نضمن لك سرعة انتشار إعلانك ووصولها لأكبر عدد من المشاهدين عن طريق الإعلانات المتجولة على المركبات، مع ميزة اختيار المكان الجغرافي للحملة وإمكانية متابعة المركبات التي تحمل إعلانك وخط سيرها. مع #انتشار انت الكسبان.»</div>
-          `,
+          tag: ['Platform', 'المنصة'],
+          title: ['Choose the campaign area and follow every route', 'اختيار منطقة الحملة وتتبع مسار المركبات'],
+          date: ['5 January 2019, on Facebook', '5 يناير 2019، على فيسبوك'],
+          body: () => `<p>${t('In January 2019 we introduced geographic targeting and route monitoring for advertisers across Greater Khartoum.', 'في يناير 2019 قدمنا للمعلنين في الخرطوم الكبرى اختيار المنطقة الجغرافية ومتابعة خط سير المركبات.')}</p>
+            ${q('«نضمن لك سرعة انتشار إعلانك ووصولها لأكبر عدد من المشاهدين عن طريق الإعلانات المتجولة على المركبات، مع ميزة اختيار المكان الجغرافي للحملة وإمكانية متابعة المركبات التي تحمل إعلانك وخط سيرها. مع #انتشار انت الكسبان.»')}
+            ${t('<p>In English: we get your ad in front of the most people quickly through adverts that move on vehicles. You choose the area, and you can follow the vehicles carrying your ad and their routes.</p>', '')}`,
         },
         drivers: {
-          tag: 'Driver Community Launch',
-          title: '#لصق_وسوق_إنت_الكسبان — Empowering Everyday Drivers',
-          date: 'November 24, 2018 • @IntishaarTech',
-          html: `
-            <p style="margin-bottom:12px;">Our landmark driver recruitment campaign invited everyday car owners and taxi drivers across Khartoum to turn their regular commutes into effortless extra income:</p>
-            <div class="fb-quote-box">«لو عندك عربية وعايزة تشتغل ليك وتزيد من دخلك من دون تعب إتواصل أو تعال عندنا في إنتشار وإختار الإعلان البعجبك من مجموعة مميزة من الإعلانات وتعال بعد أسبوع إستلم الكاش بس كدة بكل بساطة! #لصق_وسوق_إنت_الكسبان #إنتشار_في_كل_مكان»</div>
-          `,
+          tag: ['Drivers', 'السائقون'],
+          title: ['“Stick it, drive it, you win”', '«لصق وسوق، إنت الكسبان»'],
+          date: ['24 November 2018, on Facebook', '24 نوفمبر 2018، على فيسبوك'],
+          body: () => `<p>${t('Our first driver campaign invited car owners and taxi drivers across Khartoum to earn from the trips they already make.', 'دعت حملتنا الأولى أصحاب السيارات وسائقي الأجرة في الخرطوم إلى الكسب من مشاويرهم المعتادة.')}</p>
+            ${q('«لو عندك عربية وعايزة تشتغل ليك وتزيد من دخلك من دون تعب إتواصل أو تعال عندنا في إنتشار وإختار الإعلان البعجبك من مجموعة مميزة من الإعلانات وتعال بعد أسبوع إستلم الكاش بس كدة بكل بساطة! #لصق_وسوق_إنت_الكسبان #إنتشار_في_كل_مكان»')}
+            ${t('<p>In English: if you have a car and want it to work for you, come to Intishaar, choose the ad you like, and come back in a week for your cash. As simple as that.</p>', '')}
+            <p><a class="btn btn-navy" href="drivers.html#driver-signup">${t('Register your car', 'سجّل سيارتك')}</a></p>`,
         },
       };
+      let current = null;
+      function fill() {
+        if (!current) return;
+        $('stTag').textContent = t(...current.tag);
+        $('stTitle').textContent = t(...current.title);
+        $('stDate').textContent = t(...current.date);
+        $('stBody').innerHTML = current.body();
+      }
+      document.querySelectorAll('[data-story]').forEach((b) => b.addEventListener('click', () => { current = STORIES[b.dataset.story]; fill(); IntishaarUI.openDialog($('storyModal')); }));
+      addEventListener('intishaar:langchange', fill);
 
-      const modal = document.getElementById('storyModal');
-      document.querySelectorAll('.read-story-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const s = stories[btn.dataset.story];
-          if (!s) return;
-          document.getElementById('smTag').textContent = s.tag;
-          document.getElementById('smTitle').textContent = s.title;
-          document.getElementById('smDate').textContent = s.date;
-          document.getElementById('smBody').innerHTML = s.html;
-          modal.classList.remove('hidden');
-        });
+      $('filters').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cat]');
+        if (!b) return;
+        const cat = b.dataset.cat;
+        $('filters').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let n = 0;
+        document.querySelectorAll('#posts .post').forEach((p) => { p.hidden = cat !== 'all' && p.dataset.cat !== cat; n += !p.hidden; });
+        $('posts').classList.toggle('flat', cat !== 'all');
+        $('filterStatus').textContent = t(`${n} stories shown`, `عدد الأخبار المعروضة: ${n}`);
       });
-      document.getElementById('closeStoryModal').addEventListener('click', () => modal.classList.add('hidden'));
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
     })();
   </script>
 </body>
