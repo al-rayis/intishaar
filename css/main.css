@@ -650,7 +650,7 @@ html[lang="ar"] .led-face { letter-spacing: 0; line-height: 1.45; font-family: v
 .modal-x:hover { background: var(--mist); }
 .modal form { display: grid; gap: 16px; }
 .roles { margin: 24px 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.roles legend { font-weight: 600; font-size: .875rem; margin-bottom: 6px; }
+.roles legend { grid-column: 1 / -1; font-weight: 600; font-size: .875rem; margin-bottom: 6px; }
 .roles input { position: absolute; opacity: 0; }
 .roles span { display: grid; place-items: center; min-height: 44px; padding: 4px 8px; text-align: center; border: 1px solid var(--line-2); border-radius: var(--r-s); font-weight: 600; font-size: .9375rem; cursor: pointer; }
 .roles input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
@@ -784,6 +784,7 @@ html[lang="ar"] .led-face { letter-spacing: 0; line-height: 1.45; font-family: v
 
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
+  .nav { background: #fff; backdrop-filter: none; }
   .sec { padding: 56px 0; }
   .head { margin-bottom: 28px; gap: 12px; }
   .ph { padding-bottom: 40px; }

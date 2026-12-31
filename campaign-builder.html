@@ -76,7 +76,7 @@
             <div class="range"><div class="range-top"><label for="cbCars" data-ar="عدد السيارات">Cars</label><output id="cbCarsVal">30</output></div><input type="range" id="cbCars" min="10" max="100" step="5" value="30" /></div>
             <div class="range"><div class="range-top"><label for="cbMonths" data-ar="المدة بالأشهر">Months</label><output id="cbMonthsVal">3</output></div><input type="range" id="cbMonths" min="1" max="12" value="3" /></div>
             <div class="field"><label for="cbSector" data-ar="نوع المركبات">Vehicle type</label><select id="cbSector">
-              <option value="Airport & City Taxis" data-ar="تاكسي المطار والمدينة (أعلى مسافات)">Airport and city taxis (highest mileage)</option>
+              <option value="Airport & City Taxis" data-ar="تاكسي المطار والمدينة (أعلى مسافات)">Airport and city taxis (most km)</option>
               <option value="Private Commuters" data-ar="سيارات خاصة (انتشار في الأحياء)">Private commuters (neighbourhood reach)</option>
               <option value="Delivery & Commercial Vans" data-ar="عربات التوصيل والنقل (مساحة كبيرة)">Delivery and commercial vans (large format)</option>
               <option value="Mixed Mobility Fleet" data-ar="أسطول متنوع">Mixed fleet</option>
@@ -186,7 +186,7 @@
         if (focus) {
           document.querySelector(`.pane[data-pane="${state.step}"] h2`).focus({ preventScroll: true });
           const top = $('wizardTabs').getBoundingClientRect().top;
-          if (top < 70 || top > innerHeight * 0.6) scrollBy({ top: top - 110, behavior: IntishaarUI.REDUCED ? 'auto' : 'smooth' });
+          if (top < 70 || top > innerHeight * (innerWidth < 761 ? 0.25 : 0.6)) scrollBy({ top: top - 110, behavior: IntishaarUI.REDUCED ? 'auto' : 'smooth' });
         }
       }
       document.querySelectorAll('#wizardTabs button').forEach((b) => b.addEventListener('click', () => show(+b.dataset.step, true)));

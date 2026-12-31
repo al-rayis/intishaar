@@ -94,7 +94,8 @@ window.IntishaarUI = (() => {
       btn.setAttribute('aria-expanded', String(open));
       btn.innerHTML = icon(open ? 'cross' : 'menu');
     };
-    btn.addEventListener('click', () => toggle(!links.classList.contains('open')));
+    // Safari does not focus a tapped button, and Escape needs the focus in here
+    btn.addEventListener('click', () => { toggle(!links.classList.contains('open')); btn.focus(); });
     mount.onkeydown = (e) => { if (e.key === 'Escape' && links.classList.contains('open')) { toggle(false); btn.focus(); } };
     mount.querySelector('#langToggle').addEventListener('click', () => {
       setLang(isAr() ? 'en' : 'ar');
